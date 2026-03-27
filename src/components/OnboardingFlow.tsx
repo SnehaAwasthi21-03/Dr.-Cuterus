@@ -8,9 +8,13 @@ import HowFoundUsScreen from "./onboarding/HowFoundUsScreen";
 import BirthYearScreen from "./onboarding/BirthYearScreen";
 import GoalsScreen from "./onboarding/GoalsScreen";
 import HelpScreen from "./onboarding/HelpScreen";
+import GotItScreen from "./onboarding/GotItScreen";
+import CyclePhaseScreen from "./onboarding/CyclePhaseScreen";
 import PeriodFeelingsScreen from "./onboarding/PeriodFeelingsScreen";
+import CycleMoodScreen from "./onboarding/CycleMoodScreen";
 import RegularPeriodsScreen from "./onboarding/RegularPeriodsScreen";
 import LastPeriodCalendar from "./onboarding/LastPeriodCalendar";
+import LutealPhaseScreen from "./onboarding/LutealPhaseScreen";
 import HealthConditionsScreen from "./onboarding/HealthConditionsScreen";
 import SymptomsScreen from "./onboarding/SymptomsScreen";
 import CalculatingScreen from "./onboarding/CalculatingScreen";
@@ -18,8 +22,10 @@ import Dashboard from "./Dashboard";
 
 const screens = [
   "splash", "signin", "create-account", "for-yourself", "how-found",
-  "birth-year", "goals", "help", "period-feelings", "regular-periods",
-  "last-period", "health-conditions", "symptoms", "calculating", "dashboard"
+  "birth-year", "goals", "help", "got-it", "cycle-phase",
+  "period-feelings", "cycle-mood", "regular-periods",
+  "last-period", "luteal-phase", "health-conditions", "symptoms",
+  "calculating", "dashboard"
 ] as const;
 
 type Screen = typeof screens[number];
@@ -43,9 +49,13 @@ const OnboardingFlow = () => {
       case "birth-year": return <BirthYearScreen onNext={next} />;
       case "goals": return <GoalsScreen onNext={next} />;
       case "help": return <HelpScreen onNext={next} />;
+      case "got-it": return <GotItScreen onNext={next} />;
+      case "cycle-phase": return <CyclePhaseScreen onNext={next} />;
       case "period-feelings": return <PeriodFeelingsScreen onNext={next} />;
+      case "cycle-mood": return <CycleMoodScreen onNext={next} />;
       case "regular-periods": return <RegularPeriodsScreen onNext={next} />;
       case "last-period": return <LastPeriodCalendar onNext={next} />;
+      case "luteal-phase": return <LutealPhaseScreen onNext={next} />;
       case "health-conditions": return <HealthConditionsScreen onNext={next} />;
       case "symptoms": return <SymptomsScreen onNext={next} />;
       case "calculating": return <CalculatingScreen onComplete={() => goTo("dashboard")} />;

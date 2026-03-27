@@ -1,55 +1,175 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { ChevronLeft, ChevronRight, Check } from "lucide-react";
+import { motion } from "framer-motion";
 
 const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
-  const [selectedDate, setSelectedDate] = useState<number | null>(null);
-  const [month, setMonth] = useState(2); // March 2026
-  const monthNames = ["January", "February", "March"];
-  const daysInMonth = [31, 28, 31];
-  const startDays = [3, 6, 6]; // 2026 start days (0=Sun)
+  const today = new Date();
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [viewMonth, setViewMonth] = useState(today.getMonth());
+  const [viewYear, setViewYear] = useState(today.getFullYear());
 
-  const days = Array.from({ length: daysInMonth[month] }, (_, i) => i + 1);
-  const blanks = Array.from({ length: startDays[month] }, (_, i) => i);
+  // Allow 12 months back and 2 months forward
+  const minDate = new Date(today.getFullYear() - 1, today.getMonth(), 1);
+  const maxDate = new Date(today.getFullYear(), today.getMonth() + 2, 0);
+
+  const monthNames = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+
+  const canGoPrev = viewYear > minDate.getFullYear() || (viewYear === minDate.getFullYear() && viewMonth > minDate.getMonth());
+  const canGoNext = viewYear < maxDate.getFullYear() || (viewYear === maxDate.getFullYear() && viewMonth < maxDate.getMonth());
+
+  const prevMonth = () => {
+    if (!canGoPrev) return;
+    if (viewMonth === 0) { setViewMonth(11); setViewYear(y => y - 1); }
+    else setViewMonth(m => m - 1);
+  };
+
+  const nextMonth = () => {
+    if (!canGoNext) return;
+    if (viewMonth === 11) { setViewMonth(0); setViewYear(y => y + 1); }
+    else setViewMonth(m => m + 1);
+  };
+
+  const { days, blanks, daysInMonth } = useMemo(() => {
+    const dim = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const startDay = new Date(viewYear, viewMonth, 1).getDay();
+    return {
+      daysInMonth: dim,
+      days: Array.from({ length: dim }, (_, i) => i + 1),
+      blanks: Array.from({ length: startDay }, (_, i) => i),
+    };
+  }, [viewMonth, viewYear]);
+
+  const isSelected = (day: number) =>
+    selectedDate &&
+    selectedDate.getDate() === day &&
+    selectedDate.getMonth() === viewMonth &&
+    selectedDate.getFullYear() === viewYear;
+
+  const isToday = (day: number) =>
+    today.getDate() === day &&
+    today.getMonth() === viewMonth &&
+    today.getFullYear() === viewYear;
+
+  const isFuture = (day: number) => {
+    const d = new Date(viewYear, viewMonth, day);
+    return d > today;
+  };
 
   return (
-    <div className="min-h-screen dc-gradient-warm flex flex-col px-6 pt-14 pb-8">
-      <h2 className="dc-heading text-xl font-semibold text-center mb-2">When did your last period start?</h2>
-      <p className="text-muted-foreground text-sm text-center mb-6">Select the first day of your last period</p>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="min-h-screen dc-gradient-warm flex flex-col px-6 pt-14 pb-8"
+    >
+      <motion.h2
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="dc-heading text-xl font-bold text-center mb-2"
+      >
+        When did your last period start?
+      </motion.h2>
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.1 }}
+        className="text-muted-foreground text-sm text-center mb-6"
+      >
+        Select the first day of your last period
+      </motion.p>
 
-      <div className="dc-glass-strong rounded-2xl p-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="dc-glass-strong rounded-2xl p-4"
+      >
+        {/* Month navigation */}
         <div className="flex items-center justify-between mb-4">
-          <button onClick={() => setMonth(m => Math.max(0, m - 1))} className="p-1 text-dc-pink-deep"><ChevronLeft size={18} /></button>
-          <span className="font-semibold text-sm">{monthNames[month]} 2026</span>
-          <button onClick={() => setMonth(m => Math.min(2, m + 1))} className="p-1 text-dc-pink-deep"><ChevronRight size={18} /></button>
+          <button
+            onClick={prevMonth}
+            disabled={!canGoPrev}
+            className="p-2 rounded-full hover:bg-muted/50 transition-colors disabled:opacity-20"
+          >
+            <ChevronLeft size={18} className="text-dc-pink-deep" />
+          </button>
+          <span className="font-semibold text-sm">
+            {monthNames[viewMonth]} {viewYear}
+          </span>
+          <button
+            onClick={nextMonth}
+            disabled={!canGoNext}
+            className="p-2 rounded-full hover:bg-muted/50 transition-colors disabled:opacity-20"
+          >
+            <ChevronRight size={18} className="text-dc-pink-deep" />
+          </button>
         </div>
 
-        <div className="grid grid-cols-7 gap-1 text-center">
+        {/* Day headers */}
+        <div className="grid grid-cols-7 gap-1 text-center mb-1">
           {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
-            <div key={i} className="text-xs text-muted-foreground font-medium py-1">{d}</div>
-          ))}
-          {blanks.map(i => <div key={`b${i}`} />)}
-          {days.map(day => (
-            <button
-              key={day}
-              onClick={() => setSelectedDate(day)}
-              className={`w-9 h-9 rounded-full text-xs font-medium flex items-center justify-center mx-auto transition-all ${
-                selectedDate === day
-                  ? "dc-btn-primary !p-0 !shadow-md"
-                  : "hover:bg-dc-pink/50"
-              }`}
-            >
-              {selectedDate === day ? <Check size={14} /> : day}
-            </button>
+            <div key={i} className="text-xs text-muted-foreground font-medium py-1">
+              {d}
+            </div>
           ))}
         </div>
-      </div>
 
-      <button className="text-xs text-dc-pink-deep font-medium mt-4 text-center">I don't remember</button>
+        {/* Day grid */}
+        <div className="grid grid-cols-7 gap-1 text-center">
+          {blanks.map((i) => (
+            <div key={`b${i}`} />
+          ))}
+          {days.map((day) => {
+            const selected = isSelected(day);
+            const future = isFuture(day);
+            const todayMark = isToday(day);
 
-      <button onClick={onNext} disabled={!selectedDate} className="w-full dc-btn-primary text-sm mt-auto disabled:opacity-40">
+            return (
+              <button
+                key={day}
+                disabled={future}
+                onClick={() =>
+                  setSelectedDate(new Date(viewYear, viewMonth, day))
+                }
+                className={`w-9 h-9 rounded-full text-xs font-medium flex items-center justify-center mx-auto transition-all ${
+                  selected
+                    ? "dc-btn-primary !p-0 !shadow-md"
+                    : future
+                    ? "text-muted-foreground/25 cursor-not-allowed"
+                    : todayMark
+                    ? "ring-2 ring-dc-pink-deep/40 text-dc-pink-deep font-bold"
+                    : "hover:bg-dc-pink/50"
+                }`}
+              >
+                {selected ? <Check size={14} /> : day}
+              </button>
+            );
+          })}
+        </div>
+      </motion.div>
+
+      <motion.button
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+        className="text-xs text-dc-pink-deep font-medium mt-4 text-center"
+      >
+        I don't remember
+      </motion.button>
+
+      <motion.button
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        onClick={onNext}
+        disabled={!selectedDate}
+        className="w-full dc-btn-primary text-sm mt-auto disabled:opacity-40"
+      >
         Next
-      </button>
-    </div>
+      </motion.button>
+    </motion.div>
   );
 };
 
