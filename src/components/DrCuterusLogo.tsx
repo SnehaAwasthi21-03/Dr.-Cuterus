@@ -9,7 +9,7 @@ const Sparkle = ({ delay, x, y, size = 12 }: { delay: number; x: string; y: stri
     transition={{ duration: 2, delay, repeat: Infinity, repeatDelay: 1 }}
   >
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="rgba(232,116,158,0.6)" />
+      <path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5L12 0Z" fill="white" fillOpacity="0.85" />
     </svg>
   </motion.div>
 );
@@ -26,25 +26,26 @@ export const SparkleGroup = () => (
 );
 
 export const Logo = ({ size = 80, className = "" }: { size?: number; className?: string }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100" fill="none" className={className}>
+  <svg width={size} height={size} viewBox="0 0 140 140" fill="none" className={className}>
     <defs>
-      <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#e8749e" />
-        <stop offset="100%" stopColor="#b87fd4" />
+      <linearGradient id="logoMoonBody" x1="30" y1="20" x2="100" y2="120" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="hsl(0, 0%, 100%)" />
+        <stop offset="40%" stopColor="hsl(280, 40%, 92%)" />
+        <stop offset="100%" stopColor="hsl(300, 30%, 88%)" />
       </linearGradient>
+      <filter id="logoGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
     </defs>
-    {/* Crescent / womb-inspired shape */}
     <path
-      d="M50 10C30 10 15 28 15 50C15 72 30 90 50 90C38 82 30 67 30 50C30 33 38 18 50 10Z"
-      fill="url(#logoGrad)"
-      opacity="0.9"
+      d="M 85 18 A 52 52 0 1 0 85 122 A 40 40 0 1 1 85 18 Z"
+      fill="url(#logoMoonBody)"
+      filter="url(#logoGlow)"
     />
-    {/* Flower petal */}
-    <ellipse cx="58" cy="38" rx="18" ry="10" transform="rotate(-30 58 38)" fill="url(#logoGrad)" opacity="0.5" />
-    <ellipse cx="65" cy="52" rx="16" ry="9" transform="rotate(15 65 52)" fill="url(#logoGrad)" opacity="0.4" />
-    <ellipse cx="55" cy="62" rx="14" ry="8" transform="rotate(45 55 62)" fill="url(#logoGrad)" opacity="0.35" />
-    {/* Center dot */}
-    <circle cx="48" cy="50" r="5" fill="url(#logoGrad)" opacity="0.8" />
+    <circle cx="45" cy="55" r="3" fill="hsl(280, 20%, 85%)" opacity="0.3" />
+    <circle cx="55" cy="80" r="4" fill="hsl(280, 20%, 85%)" opacity="0.2" />
+    <circle cx="38" cy="72" r="2" fill="hsl(280, 20%, 85%)" opacity="0.25" />
   </svg>
 );
 
