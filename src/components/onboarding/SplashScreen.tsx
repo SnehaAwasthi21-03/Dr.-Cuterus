@@ -126,42 +126,40 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
               <stop offset="55%" stopColor="#e8d5f5" />
               <stop offset="100%" stopColor="#dcc5ed" />
             </linearGradient>
+            <mask id="crescentMask">
+              <rect width="200" height="200" fill="white" />
+              <circle cx="128" cy="88" r="54" fill="black" />
+            </mask>
             <filter id="outerGlow" x="-100%" y="-100%" width="300%" height="300%">
               <feGaussianBlur in="SourceGraphic" stdDeviation="18" />
             </filter>
             <filter id="midGlow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="8" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="10" />
+            </filter>
+            <filter id="edgeGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="3" />
             </filter>
           </defs>
 
           {/* Outer soft glow */}
-          <circle cx="100" cy="100" r="62" fill="white" opacity="0.3" filter="url(#outerGlow)" />
+          <circle cx="90" cy="100" r="64" fill="white" opacity="0.35" filter="url(#outerGlow)" mask="url(#crescentMask)" />
 
-          {/* Mid glow following crescent shape */}
-          <circle cx="100" cy="100" r="62" fill="white" opacity="0.25" filter="url(#midGlow)" />
+          {/* Mid glow */}
+          <circle cx="90" cy="100" r="64" fill="white" opacity="0.5" filter="url(#midGlow)" mask="url(#crescentMask)" />
 
-          {/* Full circle base (visible part of the moon) */}
-          <circle cx="100" cy="100" r="62" fill="url(#moonBody)" />
+          {/* Main crescent body */}
+          <circle cx="90" cy="100" r="64" fill="url(#moonBody)" mask="url(#crescentMask)" />
 
-          {/* Shadow circle to create crescent — positioned to carve out the right side */}
-          <circle cx="130" cy="90" r="52" fill="url(#bgMask)" />
+          {/* Bright white edge glow */}
+          <circle cx="90" cy="100" r="64" fill="white" opacity="0.6" filter="url(#edgeGlow)" mask="url(#crescentMask)" />
 
-          {/* We use the background color to mask — define inline */}
-          <defs>
-            <radialGradient id="bgMask" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="hsl(330, 70%, 75%)" />
-              <stop offset="100%" stopColor="hsl(310, 55%, 72%)" />
-            </radialGradient>
-          </defs>
+          {/* Crisp crescent edge */}
+          <circle cx="90" cy="100" r="64" fill="none" stroke="white" strokeWidth="1.5" opacity="0.7" mask="url(#crescentMask)" />
 
-          {/* Bright crescent edge highlight */}
-          <circle cx="100" cy="100" r="62" fill="none" stroke="white" strokeWidth="1.2" opacity="0.5" />
-
-          {/* Surface texture on the visible crescent */}
-          <circle cx="62" cy="80" r="4" fill="#d8c0e8" opacity="0.3" />
-          <circle cx="72" cy="115" r="5" fill="#d8c0e8" opacity="0.2" />
-          <circle cx="55" cy="100" r="3" fill="#d8c0e8" opacity="0.25" />
-          <circle cx="80" cy="65" r="2.5" fill="#d8c0e8" opacity="0.18" />
+          {/* Surface texture */}
+          <circle cx="55" cy="85" r="4" fill="#d0b8e0" opacity="0.3" mask="url(#crescentMask)" />
+          <circle cx="65" cy="118" r="5" fill="#d0b8e0" opacity="0.2" mask="url(#crescentMask)" />
+          <circle cx="48" cy="105" r="3" fill="#d0b8e0" opacity="0.25" mask="url(#crescentMask)" />
         </svg>
       </motion.div>
 
