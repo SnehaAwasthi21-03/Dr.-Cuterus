@@ -58,8 +58,6 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
   );
 
   const hasData = sorted.length >= 2 && cycles.length > 0;
-  const todayDate = today.getDate();
-  const monthName = today.toLocaleString("default", { month: "long" });
 
   return (
     <div className="flex-1 overflow-y-auto pb-24">
@@ -264,7 +262,7 @@ const Dashboard = () => {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.2 }}
         >
-          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} />}
+          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} periodDates={periodDates} />}
           {activeTab === "Insights" && <InsightsSection periodDates={periodDates} />}
           {activeTab !== "Today" && activeTab !== "Insights" && <PlaceholderSection title={activeTab} />}
         </motion.div>
