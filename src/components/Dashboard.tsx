@@ -4,7 +4,9 @@ import {
   CalendarDays, Lightbulb, Heart, MessageCircle, Settings,
   Calendar, Info, Plus, Moon, FileText, ChevronRight
 } from "lucide-react";
+import { isSameDay } from "date-fns";
 import DrCuterusLogo from "./DrCuterusLogo";
+import PeriodCalendar from "./PeriodCalendar";
 
 const DAYS_OF_WEEK = ["S", "M", "T", "W", "T", "F", "S"];
 
