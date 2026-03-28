@@ -89,34 +89,91 @@ const TodaySection = ({ onOpenCalendar }: { onOpenCalendar: () => void }) => {
         </div>
       </div>
 
-      {/* Sleep & Reports */}
+      {/* Upcoming Predictions */}
       <div className="mt-6 mx-5">
         <motion.div
-          className="rounded-2xl p-5 relative overflow-hidden"
-          style={{ background: "linear-gradient(135deg, hsl(270 50% 35%), hsl(330 40% 30%))" }}
+          className="dc-glass-strong rounded-2xl p-5"
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
         >
-          {/* Sparkle decorations */}
-          <div className="absolute top-3 right-8 text-white/30 dc-sparkle">✦</div>
-          <div className="absolute top-6 right-20 text-white/20 dc-sparkle" style={{ animationDelay: "0.5s" }}>✦</div>
-          <div className="absolute bottom-8 left-10 text-white/15 dc-sparkle" style={{ animationDelay: "1s" }}>✦</div>
+          <h3 className="font-bold text-base mb-4">Upcoming Predictions</h3>
+          <div className="flex items-center gap-4">
+            {/* Donut Chart */}
+            <div className="relative w-32 h-32 flex-shrink-0">
+              <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+                {/* Menstrual - dark/black */}
+                <circle cx="50" cy="50" r="40" fill="none" stroke="hsl(0 0% 20%)" strokeWidth="12"
+                  strokeDasharray={`${0.18 * 251.3} ${251.3 - 0.18 * 251.3}`} strokeDashoffset="0" strokeLinecap="round" />
+                {/* Follicular - light pink */}
+                <circle cx="50" cy="50" r="40" fill="none" stroke="hsl(340 80% 85%)" strokeWidth="12"
+                  strokeDasharray={`${0.32 * 251.3} ${251.3 - 0.32 * 251.3}`} strokeDashoffset={`${-0.18 * 251.3}`} strokeLinecap="round" />
+                {/* Ovulatory - pink */}
+                <circle cx="50" cy="50" r="40" fill="none" stroke="hsl(340 70% 65%)" strokeWidth="12"
+                  strokeDasharray={`${0.14 * 251.3} ${251.3 - 0.14 * 251.3}`} strokeDashoffset={`${-0.50 * 251.3}`} strokeLinecap="round" />
+                {/* Luteal - orange */}
+                <circle cx="50" cy="50" r="40" fill="none" stroke="hsl(30 85% 55%)" strokeWidth="12"
+                  strokeDasharray={`${0.36 * 251.3} ${251.3 - 0.36 * 251.3}`} strokeDashoffset={`${-0.64 * 251.3}`} strokeLinecap="round" />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-2xl font-black">4</span>
+                <span className="text-[9px] font-semibold text-muted-foreground tracking-wider">PHASES</span>
+              </div>
+            </div>
 
-          <div className="flex gap-2 mb-4">
-            <button className="flex items-center gap-1.5 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1.5 text-white text-xs font-medium">
-              <Moon size={12} /> Sleep
-            </button>
-            <button className="flex items-center gap-1.5 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1.5 text-white text-xs font-medium">
-              <FileText size={12} /> Reports
-            </button>
+            {/* Phase list */}
+            <div className="flex-1 space-y-2.5">
+              <p className="text-xs text-muted-foreground leading-snug mb-3">
+                Your cycle is expected to transition into the Follicular phase in 4 days.
+              </p>
+              {[
+                { name: "Follicular", color: "bg-pink-200", info: "In 4 Days" },
+                { name: "Ovulatory", color: "bg-pink-400", info: "In 12 Days" },
+                { name: "Luteal", color: "bg-orange-400", info: "In 15 Days" },
+                { name: "Menstrual", color: "bg-gray-800", info: "Current", isCurrent: true },
+              ].map(({ name, color, info, isCurrent }) => (
+                <div key={name} className="flex items-center gap-2">
+                  <div className={`w-2.5 h-2.5 rounded-full ${color}`} />
+                  <span className="text-xs font-semibold flex-1">{name}</span>
+                  <span className={`text-[10px] font-medium ${isCurrent ? "text-dc-pink-deep" : "text-muted-foreground"}`}>{info}</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <p className="text-white/80 text-xs leading-relaxed">
-            Track your sleep patterns and view detailed cycle reports to better understand your body.
-          </p>
-          <button className="mt-3 flex items-center gap-1 text-white text-xs font-semibold">
-            Explore <ChevronRight size={14} />
-          </button>
+        </motion.div>
+      </div>
+
+      {/* Daily Routine Symptoms */}
+      <div className="mt-4 mx-5 mb-4">
+        <motion.div
+          className="dc-glass-strong rounded-2xl p-5"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+        >
+          <h3 className="font-bold text-base mb-4">Daily Routine Symptoms</h3>
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-pink-100 flex items-center justify-center">
+                <span className="text-lg">💧</span>
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-semibold">Light Spotting</p>
+                <p className="text-[10px] text-muted-foreground">Typical for early luteal</p>
+              </div>
+              <span className="text-[10px] text-muted-foreground font-medium">LOGGED 8:00 AM</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
+                <span className="text-lg">😐</span>
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-semibold">Mild Mood Swings</p>
+                <p className="text-[10px] text-muted-foreground">Hormonal shift detected</p>
+              </div>
+              <span className="text-[10px] text-muted-foreground font-medium">LOGGED 10:30 AM</span>
+            </div>
+          </div>
         </motion.div>
       </div>
     </div>
