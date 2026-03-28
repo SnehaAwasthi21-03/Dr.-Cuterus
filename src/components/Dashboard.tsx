@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback } from "./ui/avatar";
 import { User } from "lucide-react";
 import DrCuterusLogo from "./DrCuterusLogo";
 import PeriodCalendar from "./PeriodCalendar";
+import InsightsSection from "./InsightsSection";
 
 const TodaySection = ({ onOpenCalendar }: { onOpenCalendar: () => void }) => {
   const today = new Date();
@@ -220,7 +221,8 @@ const Dashboard = () => {
           transition={{ duration: 0.2 }}
         >
           {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} />}
-          {activeTab !== "Today" && <PlaceholderSection title={activeTab} />}
+          {activeTab === "Insights" && <InsightsSection periodDates={periodDates} />}
+          {activeTab !== "Today" && activeTab !== "Insights" && <PlaceholderSection title={activeTab} />}
         </motion.div>
       </AnimatePresence>
 
