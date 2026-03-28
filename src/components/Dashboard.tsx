@@ -5,38 +5,26 @@ import {
   Calendar, Info, Plus, Moon, FileText, ChevronRight
 } from "lucide-react";
 import { isSameDay } from "date-fns";
+import { Avatar, AvatarFallback } from "./ui/avatar";
+import { User } from "lucide-react";
 import DrCuterusLogo from "./DrCuterusLogo";
 import PeriodCalendar from "./PeriodCalendar";
 
-const DAYS_OF_WEEK = ["S", "M", "T", "W", "T", "F", "S"];
-
-const getWeekDates = () => {
-  const today = new Date();
-  const dayOfWeek = today.getDay();
-  const dates = [];
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - dayOfWeek + i);
-    dates.push(d);
-  }
-  return dates;
-};
-
 const TodaySection = ({ onOpenCalendar }: { onOpenCalendar: () => void }) => {
   const today = new Date();
-  const weekDates = getWeekDates();
   const periodInDays = 10;
   const todayDate = today.getDate();
-
   const monthName = today.toLocaleString("default", { month: "long" });
 
   return (
     <div className="flex-1 overflow-y-auto pb-24">
       {/* Header */}
       <div className="flex items-center justify-between px-5 pt-6 pb-3">
-        <div className="w-10 h-10">
-          <DrCuterusLogo />
-        </div>
+        <Avatar className="w-10 h-10 border-2 border-dc-pink">
+          <AvatarFallback className="bg-dc-lavender">
+            <User size={18} className="text-dc-pink-deep" />
+          </AvatarFallback>
+        </Avatar>
         <h2 className="dc-heading text-lg font-semibold">
           {todayDate} {monthName}
         </h2>
@@ -46,40 +34,6 @@ const TodaySection = ({ onOpenCalendar }: { onOpenCalendar: () => void }) => {
         >
           <Calendar size={18} className="text-dc-pink-deep" />
         </button>
-      </div>
-
-      {/* Week Strip */}
-      <div className="px-4 py-3">
-        <div className="flex justify-between items-center">
-          {weekDates.map((date, i) => {
-            const isToday = date.getDate() === todayDate;
-            const isPast = date < today && !isToday;
-            return (
-              <div key={i} className="flex flex-col items-center gap-1.5">
-                <span className={`text-[10px] font-medium ${isToday ? "text-foreground font-bold" : "text-muted-foreground"}`}>
-                  {isToday ? "TODAY" : DAYS_OF_WEEK[i]}
-                </span>
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all
-                  ${isToday
-                    ? "bg-muted text-foreground shadow-md"
-                    : isPast
-                      ? "text-dc-teal"
-                      : "text-muted-foreground"
-                  }`}
-                  style={
-                    isPast
-                      ? { border: "2px dashed hsl(var(--dc-teal))" }
-                      : isToday
-                        ? {}
-                        : { border: "2px solid transparent" }
-                  }
-                >
-                  {date.getDate()}
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
       {/* Period Countdown Card */}
