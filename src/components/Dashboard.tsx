@@ -4,7 +4,9 @@ import {
   CalendarDays, Lightbulb, Heart, MessageCircle, Settings,
   Calendar, Info, Plus, Moon, FileText, ChevronRight
 } from "lucide-react";
+import { isSameDay } from "date-fns";
 import DrCuterusLogo from "./DrCuterusLogo";
+import PeriodCalendar from "./PeriodCalendar";
 
 const DAYS_OF_WEEK = ["S", "M", "T", "W", "T", "F", "S"];
 
@@ -20,7 +22,7 @@ const getWeekDates = () => {
   return dates;
 };
 
-const TodaySection = () => {
+const TodaySection = ({ onOpenCalendar }: { onOpenCalendar: () => void }) => {
   const today = new Date();
   const weekDates = getWeekDates();
   const periodInDays = 10;
@@ -38,7 +40,10 @@ const TodaySection = () => {
         <h2 className="dc-heading text-lg font-semibold">
           {todayDate} {monthName}
         </h2>
-        <button className="w-10 h-10 flex items-center justify-center rounded-xl dc-glass">
+        <button
+          onClick={onOpenCalendar}
+          className="w-10 h-10 flex items-center justify-center rounded-xl dc-glass"
+        >
           <Calendar size={18} className="text-dc-pink-deep" />
         </button>
       </div>
@@ -183,6 +188,16 @@ const NAV_ITEMS = [
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState("Today");
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [periodDates, setPeriodDates] = useState<Date[]>([]);
+
+  const togglePeriodDate = (date: Date) => {
+    setPeriodDates((prev) =>
+      prev.some((d) => isSameDay(d, date))
+        ? prev.filter((d) => !isSameDay(d, date))
+        : [...prev, date]
+    );
+  };
 
   return (
     <div className="min-h-screen dc-gradient-warm flex flex-col">
@@ -195,10 +210,17 @@ const Dashboard = () => {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.2 }}
         >
-          {activeTab === "Today" && <TodaySection />}
+          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} />}
           {activeTab !== "Today" && <PlaceholderSection title={activeTab} />}
         </motion.div>
       </AnimatePresence>
+
+      <PeriodCalendar
+        open={calendarOpen}
+        onClose={() => setCalendarOpen(false)}
+        periodDates={periodDates}
+        onTogglePeriodDate={togglePeriodDate}
+      />
 
       {/* Bottom Navigation */}
       <div className="fixed bottom-0 left-0 right-0 dc-glass-strong border-t border-white/30 z-50">
