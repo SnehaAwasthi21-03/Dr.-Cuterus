@@ -13,7 +13,7 @@ const GotItScreen = ({ onNext }: { onNext: () => void }) => (
     animate={{ opacity: 1 }}
     className="min-h-screen dc-gradient-warm flex flex-col items-center px-8 pt-16 pb-8"
   >
-    {/* Illustration placeholder */}
+    {/* Feminine energy illustration */}
     <motion.div
       initial={{ scale: 0.8, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
@@ -21,13 +21,26 @@ const GotItScreen = ({ onNext }: { onNext: () => void }) => (
       className="w-48 h-48 flex items-center justify-center mb-6"
     >
       <div className="relative">
-        <span className="text-8xl">💪</span>
         <motion.span
-          className="absolute -top-2 -right-2 text-3xl"
-          animate={{ rotate: [0, 15, -15, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
+          className="text-8xl"
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ duration: 3, repeat: Infinity }}
         >
-          📱
+          🌸
+        </motion.span>
+        <motion.span
+          className="absolute -top-3 -right-3 text-3xl"
+          animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.1, 1] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
+        >
+          ✨
+        </motion.span>
+        <motion.span
+          className="absolute -bottom-1 -left-3 text-2xl"
+          animate={{ opacity: [0.6, 1, 0.6] }}
+          transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
+        >
+          🦋
         </motion.span>
       </div>
     </motion.div>
