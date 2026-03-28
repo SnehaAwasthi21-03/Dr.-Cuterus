@@ -33,7 +33,7 @@ const screens = [
   "splash", "signin", "create-account",
   // Auth gate: screens below only accessible after sign-in
   "for-yourself", "how-found", "birth-year", "goals", "help", "got-it",
-  "cycle-phase", "period-feelings", "cycle-mood",
+  "for-yourself", "how-found", "birth-year", "goals", "help", "got-it",
   "regular-periods", "last-period", "luteal-phase",
   "discharge-decoder", "health-conditions", "symptoms", "cycle-symptoms",
   "height", "weight",
