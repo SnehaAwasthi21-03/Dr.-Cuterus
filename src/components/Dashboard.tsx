@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CalendarDays, Lightbulb, Heart, MessageCircle, Settings,
-  Calendar, Info, Plus, Moon, FileText, ChevronRight
+  Calendar, Info, Plus
 } from "lucide-react";
 import { isSameDay } from "date-fns";
 import { Avatar, AvatarFallback } from "./ui/avatar";
