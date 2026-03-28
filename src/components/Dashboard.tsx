@@ -153,26 +153,24 @@ const TodaySection = ({ onOpenCalendar }: { onOpenCalendar: () => void }) => {
         >
           <h3 className="font-bold text-base mb-4">Daily Routine Symptoms</h3>
           <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-pink-100 flex items-center justify-center">
-                <span className="text-lg">💧</span>
+            {[
+              { emoji: "💧", title: "Light Spotting", desc: "Typical for early luteal", bg: "bg-pink-100" },
+              { emoji: "😐", title: "Mild Mood Swings", desc: "Hormonal shift detected", bg: "bg-blue-100" },
+              { emoji: "🤕", title: "Cramps", desc: "Lower abdomen discomfort", bg: "bg-orange-100" },
+              { emoji: "😴", title: "Fatigue", desc: "Low energy throughout the day", bg: "bg-purple-100" },
+              { emoji: "🍫", title: "Cravings", desc: "Sugar & comfort food urges", bg: "bg-amber-100" },
+              { emoji: "💆", title: "Headache", desc: "Mild tension headache", bg: "bg-teal-100" },
+            ].map(({ emoji, title, desc, bg }) => (
+              <div key={title} className="flex items-center gap-3">
+                <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center`}>
+                  <span className="text-lg">{emoji}</span>
+                </div>
+                <div className="flex-1">
+                  <p className="text-sm font-semibold">{title}</p>
+                  <p className="text-[10px] text-muted-foreground">{desc}</p>
+                </div>
               </div>
-              <div className="flex-1">
-                <p className="text-sm font-semibold">Light Spotting</p>
-                <p className="text-[10px] text-muted-foreground">Typical for early luteal</p>
-              </div>
-              <span className="text-[10px] text-muted-foreground font-medium">LOGGED 8:00 AM</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
-                <span className="text-lg">😐</span>
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-semibold">Mild Mood Swings</p>
-                <p className="text-[10px] text-muted-foreground">Hormonal shift detected</p>
-              </div>
-              <span className="text-[10px] text-muted-foreground font-medium">LOGGED 10:30 AM</span>
-            </div>
+            ))}
           </div>
         </motion.div>
       </div>
