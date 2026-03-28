@@ -14,7 +14,7 @@ import PeriodFeelingsScreen from "./onboarding/PeriodFeelingsScreen";
 import CycleMoodScreen from "./onboarding/CycleMoodScreen";
 import RegularPeriodsScreen from "./onboarding/RegularPeriodsScreen";
 import LastPeriodCalendar from "./onboarding/LastPeriodCalendar";
-import LutealPhaseScreen from "./onboarding/LutealPhaseScreen";
+
 import DischargeDecoderScreen from "./onboarding/DischargeDecoderScreen";
 import HealthConditionsScreen from "./onboarding/HealthConditionsScreen";
 import SymptomsScreen from "./onboarding/SymptomsScreen";
@@ -34,7 +34,7 @@ const screens = [
   // Auth gate: screens below only accessible after sign-in
   "for-yourself", "how-found", "birth-year", "goals", "help", "got-it",
   "period-feelings", "cycle-mood",
-  "regular-periods", "last-period", "luteal-phase",
+  "regular-periods", "last-period",
   "discharge-decoder", "health-conditions", "symptoms", "cycle-symptoms",
   "height", "weight",
   "energy-impact", "sleep-impact", "mental-health",
@@ -110,7 +110,7 @@ const OnboardingFlow = () => {
       case "cycle-mood": return <CycleMoodScreen onNext={next} />;
       case "regular-periods": return <RegularPeriodsScreen onNext={next} />;
       case "last-period": return <LastPeriodCalendar onNext={next} />;
-      case "luteal-phase": return <LutealPhaseScreen onNext={next} />;
+      
       case "discharge-decoder": return <DischargeDecoderScreen onNext={next} />;
       case "health-conditions": return <HealthConditionsScreen onNext={next} />;
       case "symptoms": return <SymptomsScreen onNext={next} />;
