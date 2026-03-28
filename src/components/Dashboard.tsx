@@ -22,7 +22,7 @@ const getWeekDates = () => {
   return dates;
 };
 
-const TodaySection = () => {
+const TodaySection = ({ onOpenCalendar }: { onOpenCalendar: () => void }) => {
   const today = new Date();
   const weekDates = getWeekDates();
   const periodInDays = 10;
@@ -40,7 +40,10 @@ const TodaySection = () => {
         <h2 className="dc-heading text-lg font-semibold">
           {todayDate} {monthName}
         </h2>
-        <button className="w-10 h-10 flex items-center justify-center rounded-xl dc-glass">
+        <button
+          onClick={onOpenCalendar}
+          className="w-10 h-10 flex items-center justify-center rounded-xl dc-glass"
+        >
           <Calendar size={18} className="text-dc-pink-deep" />
         </button>
       </div>
