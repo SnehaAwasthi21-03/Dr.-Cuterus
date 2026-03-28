@@ -101,76 +101,81 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
         initial={{ scale: 0.4, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1, ease: "easeOut" }}
-        className="relative"
+        className="relative z-10"
+        style={{ width: 180, height: 180 }}
       >
-        <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+        {/* Breathing glow behind moon */}
+        <motion.div
+          className="absolute rounded-full"
+          style={{
+            width: 240,
+            height: 240,
+            top: -30,
+            left: -30,
+            background: "radial-gradient(circle, rgba(255,255,255,0.45) 0%, rgba(255,220,240,0.25) 35%, rgba(255,200,230,0.1) 55%, transparent 75%)",
+          }}
+          animate={{ scale: [1, 1.12, 1], opacity: [0.6, 0.9, 0.6] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+
+        <svg width="180" height="180" viewBox="0 0 180 180" fill="none" className="relative z-10">
           <defs>
-            <linearGradient id="moonBody" x1="30" y1="20" x2="110" y2="130" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="hsl(0, 0%, 100%)" />
-              <stop offset="35%" stopColor="hsl(270, 50%, 95%)" />
-              <stop offset="70%" stopColor="hsl(280, 40%, 90%)" />
-              <stop offset="100%" stopColor="hsl(300, 35%, 88%)" />
+            <linearGradient id="moonBody" x1="30" y1="15" x2="120" y2="150" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#ffffff" />
+              <stop offset="30%" stopColor="#f0e6ff" />
+              <stop offset="60%" stopColor="#e8d5f5" />
+              <stop offset="100%" stopColor="#e0c8f0" />
             </linearGradient>
-            <filter id="moonGlow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+            <filter id="moonGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>
             <filter id="outerGlow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="18" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="20" />
             </filter>
-            <filter id="strongGlow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="10" />
+            <filter id="midGlow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="12" />
             </filter>
           </defs>
 
-          {/* Wide soft outer glow */}
+          {/* Soft wide outer glow */}
           <path
-            d="M 90 15 A 58 58 0 1 0 90 145 A 44 44 0 1 1 90 15 Z"
+            d="M 100 12 A 65 65 0 1 0 100 168 A 50 50 0 1 1 100 12 Z"
             fill="white"
-            opacity="0.35"
+            opacity="0.4"
             filter="url(#outerGlow)"
           />
 
-          {/* Medium glow layer */}
+          {/* Medium glow */}
           <path
-            d="M 90 15 A 58 58 0 1 0 90 145 A 44 44 0 1 1 90 15 Z"
+            d="M 100 12 A 65 65 0 1 0 100 168 A 50 50 0 1 1 100 12 Z"
             fill="white"
-            opacity="0.5"
-            filter="url(#strongGlow)"
+            opacity="0.6"
+            filter="url(#midGlow)"
           />
 
-          {/* Main crescent shape */}
+          {/* Main crescent body */}
           <path
-            d="M 90 15 A 58 58 0 1 0 90 145 A 44 44 0 1 1 90 15 Z"
+            d="M 100 12 A 65 65 0 1 0 100 168 A 50 50 0 1 1 100 12 Z"
             fill="url(#moonBody)"
             filter="url(#moonGlow)"
           />
 
-          {/* Inner highlight edge */}
+          {/* Bright inner edge highlight */}
           <path
-            d="M 90 15 A 58 58 0 1 0 90 145 A 44 44 0 1 1 90 15 Z"
+            d="M 100 12 A 65 65 0 1 0 100 168 A 50 50 0 1 1 100 12 Z"
             fill="none"
             stroke="white"
-            strokeWidth="1"
-            opacity="0.6"
+            strokeWidth="1.5"
+            opacity="0.8"
           />
 
-          {/* Surface texture */}
-          <circle cx="48" cy="60" r="3.5" fill="hsl(280, 25%, 88%)" opacity="0.25" />
-          <circle cx="58" cy="88" r="4.5" fill="hsl(280, 25%, 88%)" opacity="0.18" />
-          <circle cx="40" cy="78" r="2.5" fill="hsl(280, 25%, 88%)" opacity="0.2" />
-          <circle cx="65" cy="48" r="2" fill="hsl(280, 25%, 88%)" opacity="0.15" />
+          {/* Surface texture for realism */}
+          <circle cx="50" cy="65" r="4" fill="#ddc8ee" opacity="0.3" />
+          <circle cx="62" cy="95" r="5" fill="#ddc8ee" opacity="0.2" />
+          <circle cx="42" cy="85" r="3" fill="#ddc8ee" opacity="0.25" />
+          <circle cx="70" cy="50" r="2.5" fill="#ddc8ee" opacity="0.2" />
         </svg>
-
-        {/* Breathing glow ring */}
-        <motion.div
-          className="absolute inset-[-20px] rounded-full"
-          style={{
-            background: "radial-gradient(circle, rgba(255,255,255,0.2) 20%, rgba(255,200,230,0.1) 50%, transparent 70%)",
-          }}
-          animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.7, 0.4] }}
-          transition={{ duration: 3, repeat: Infinity }}
-        />
       </motion.div>
 
       {/* App name */}
