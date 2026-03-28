@@ -15,9 +15,49 @@ import DrCuterusLogo from "./DrCuterusLogo";
 import PeriodCalendar from "./PeriodCalendar";
 import InsightsSection from "./InsightsSection";
 
-const TodaySection = ({ onOpenCalendar }: { onOpenCalendar: () => void }) => {
+const CYCLE_LENGTH_DEFAULT = 28;
+
+const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => void; periodDates: Date[] }) => {
   const today = new Date();
   const periodInDays = 10;
+  const todayDate = today.getDate();
+  const monthName = today.toLocaleString("default", { month: "long" });
+
+  const sorted = useMemo(
+    () => [...periodDates].sort((a, b) => a.getTime() - b.getTime()),
+    [periodDates]
+  );
+
+  const cycles = useMemo(() => {
+    if (sorted.length < 2) return [];
+    const result: { start: Date; length: number }[] = [];
+    for (let i = 1; i < sorted.length; i++) {
+      const len = differenceInCalendarDays(sorted[i], sorted[i - 1]);
+      if (len > 15 && len < 60) result.push({ start: sorted[i - 1], length: len });
+    }
+    return result;
+  }, [sorted]);
+
+  const avgCycleLength = useMemo(() => {
+    if (cycles.length === 0) return CYCLE_LENGTH_DEFAULT;
+    return Math.round(cycles.reduce((s, c) => s + c.length, 0) / cycles.length);
+  }, [cycles]);
+
+  const cycleVariation = useMemo(() => {
+    if (cycles.length < 2) return null;
+    const min = Math.min(...cycles.map((c) => c.length));
+    const max = Math.max(...cycles.map((c) => c.length));
+    return { min, max };
+  }, [cycles]);
+
+  const isNormal = (len: number) => len >= 21 && len <= 35;
+
+  const chartData = useMemo(
+    () => cycles.map((c) => ({ date: format(c.start, "MMM dd"), length: c.length })),
+    [cycles]
+  );
+
+  const hasData = sorted.length >= 2 && cycles.length > 0;
   const todayDate = today.getDate();
   const monthName = today.toLocaleString("default", { month: "long" });
 
