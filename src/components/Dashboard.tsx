@@ -5,22 +5,10 @@ import {
   Calendar, Info, Plus, Moon, FileText, ChevronRight
 } from "lucide-react";
 import { isSameDay } from "date-fns";
+import { Avatar, AvatarFallback } from "./ui/avatar";
+import { User } from "lucide-react";
 import DrCuterusLogo from "./DrCuterusLogo";
 import PeriodCalendar from "./PeriodCalendar";
-
-const DAYS_OF_WEEK = ["S", "M", "T", "W", "T", "F", "S"];
-
-const getWeekDates = () => {
-  const today = new Date();
-  const dayOfWeek = today.getDay();
-  const dates = [];
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() - dayOfWeek + i);
-    dates.push(d);
-  }
-  return dates;
-};
 
 const TodaySection = ({ onOpenCalendar }: { onOpenCalendar: () => void }) => {
   const today = new Date();
