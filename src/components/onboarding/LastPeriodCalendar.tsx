@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
   const today = new Date();
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [dontRemember, setDontRemember] = useState(false);
   const [viewMonth, setViewMonth] = useState(today.getMonth());
   const [viewYear, setViewYear] = useState(today.getFullYear());
 
@@ -154,6 +155,7 @@ const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
+        onClick={() => { setSelectedDate(null); setDontRemember(true); }}
         className="text-xs text-dc-pink-deep font-medium mt-4 text-center"
       >
         I don't remember
@@ -164,7 +166,7 @@ const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
         onClick={onNext}
-        disabled={!selectedDate}
+        disabled={!selectedDate && !dontRemember}
         className="w-full dc-btn-primary text-sm mt-auto disabled:opacity-40"
       >
         Next
