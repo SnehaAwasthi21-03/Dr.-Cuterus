@@ -102,79 +102,53 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1, ease: "easeOut" }}
         className="relative z-10"
-        style={{ width: 180, height: 180 }}
+        style={{ width: 220, height: 220 }}
       >
         {/* Breathing glow behind moon */}
         <motion.div
           className="absolute rounded-full"
           style={{
-            width: 240,
-            height: 240,
+            width: 280,
+            height: 280,
             top: -30,
             left: -30,
-            background: "radial-gradient(circle, rgba(255,255,255,0.45) 0%, rgba(255,220,240,0.25) 35%, rgba(255,200,230,0.1) 55%, transparent 75%)",
+            background: "radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,220,240,0.2) 40%, transparent 70%)",
           }}
-          animate={{ scale: [1, 1.12, 1], opacity: [0.6, 0.9, 0.6] }}
+          animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.85, 0.5] }}
           transition={{ duration: 3, repeat: Infinity }}
         />
 
-        <svg width="180" height="180" viewBox="0 0 180 180" fill="none" className="relative z-10">
+        <svg width="220" height="220" viewBox="0 0 220 220" fill="none" className="relative z-10">
           <defs>
-            <linearGradient id="moonBody" x1="30" y1="15" x2="120" y2="150" gradientUnits="userSpaceOnUse">
+            <linearGradient id="moonBody" x1="30" y1="10" x2="150" y2="200" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="30%" stopColor="#f0e6ff" />
-              <stop offset="60%" stopColor="#e8d5f5" />
-              <stop offset="100%" stopColor="#e0c8f0" />
+              <stop offset="30%" stopColor="#f0e4ff" />
+              <stop offset="65%" stopColor="#e2ccf5" />
+              <stop offset="100%" stopColor="#d8bfec" />
             </linearGradient>
-            <filter id="moonGlow" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
+            <mask id="crescentMask">
+              <rect width="220" height="220" fill="white" />
+              <circle cx="140" cy="95" r="62" fill="black" />
+            </mask>
             <filter id="outerGlow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="20" />
-            </filter>
-            <filter id="midGlow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="12" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="16" />
             </filter>
           </defs>
 
-          {/* Soft wide outer glow */}
-          <path
-            d="M 100 12 A 65 65 0 1 0 100 168 A 50 50 0 1 1 100 12 Z"
-            fill="white"
-            opacity="0.4"
-            filter="url(#outerGlow)"
-          />
+          {/* Soft outer glow */}
+          <circle cx="100" cy="110" r="72" fill="white" opacity="0.4" filter="url(#outerGlow)" mask="url(#crescentMask)" />
 
-          {/* Medium glow */}
-          <path
-            d="M 100 12 A 65 65 0 1 0 100 168 A 50 50 0 1 1 100 12 Z"
-            fill="white"
-            opacity="0.6"
-            filter="url(#midGlow)"
-          />
+          {/* Main crescent body - solid and visible */}
+          <circle cx="100" cy="110" r="72" fill="url(#moonBody)" mask="url(#crescentMask)" />
 
-          {/* Main crescent body */}
-          <path
-            d="M 100 12 A 65 65 0 1 0 100 168 A 50 50 0 1 1 100 12 Z"
-            fill="url(#moonBody)"
-            filter="url(#moonGlow)"
-          />
+          {/* White edge highlight for sharp crescent edges */}
+          <circle cx="100" cy="110" r="72" fill="none" stroke="white" strokeWidth="2" opacity="0.9" mask="url(#crescentMask)" />
 
-          {/* Bright inner edge highlight */}
-          <path
-            d="M 100 12 A 65 65 0 1 0 100 168 A 50 50 0 1 1 100 12 Z"
-            fill="none"
-            stroke="white"
-            strokeWidth="1.5"
-            opacity="0.8"
-          />
-
-          {/* Surface texture for realism */}
-          <circle cx="50" cy="65" r="4" fill="#ddc8ee" opacity="0.3" />
-          <circle cx="62" cy="95" r="5" fill="#ddc8ee" opacity="0.2" />
-          <circle cx="42" cy="85" r="3" fill="#ddc8ee" opacity="0.25" />
-          <circle cx="70" cy="50" r="2.5" fill="#ddc8ee" opacity="0.2" />
+          {/* Surface texture */}
+          <circle cx="58" cy="90" r="4" fill="#cbb0dd" opacity="0.35" mask="url(#crescentMask)" />
+          <circle cx="70" cy="130" r="5.5" fill="#cbb0dd" opacity="0.25" mask="url(#crescentMask)" />
+          <circle cx="50" cy="115" r="3" fill="#cbb0dd" opacity="0.3" mask="url(#crescentMask)" />
+          <circle cx="80" cy="70" r="2.5" fill="#cbb0dd" opacity="0.2" mask="url(#crescentMask)" />
         </svg>
       </motion.div>
 
