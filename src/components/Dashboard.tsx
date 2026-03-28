@@ -1,139 +1,229 @@
-import { motion } from "framer-motion";
-import { Home, Activity, Compass, Users, User, Droplets, Heart, Zap, Moon, BookOpen } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  CalendarDays, Lightbulb, Heart, MessageCircle, Settings,
+  Calendar, Info, Plus, Moon, FileText, ChevronRight
+} from "lucide-react";
+import DrCuterusLogo from "./DrCuterusLogo";
 
-const Dashboard = () => {
-  const cycleDay = 19;
-  const totalDays = 28;
-  const phase = "Luteal Phase";
+const DAYS_OF_WEEK = ["S", "M", "T", "W", "T", "F", "S"];
+
+const getWeekDates = () => {
+  const today = new Date();
+  const dayOfWeek = today.getDay();
+  const dates = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - dayOfWeek + i);
+    dates.push(d);
+  }
+  return dates;
+};
+
+const TodaySection = () => {
+  const today = new Date();
+  const weekDates = getWeekDates();
+  const periodInDays = 10;
+  const todayDate = today.getDate();
+
+  const monthName = today.toLocaleString("default", { month: "long" });
 
   return (
-    <div className="min-h-screen dc-gradient-warm flex flex-col pb-20">
+    <div className="flex-1 overflow-y-auto pb-24">
       {/* Header */}
-      <div className="px-6 pt-10 pb-4">
-        <p className="text-sm text-muted-foreground">Good morning</p>
-        <h1 className="dc-heading text-2xl font-semibold">Sneha ✨</h1>
+      <div className="flex items-center justify-between px-5 pt-6 pb-3">
+        <div className="w-10 h-10">
+          <DrCuterusLogo />
+        </div>
+        <h2 className="dc-heading text-lg font-semibold">
+          {todayDate} {monthName}
+        </h2>
+        <button className="w-10 h-10 flex items-center justify-center rounded-xl dc-glass">
+          <Calendar size={18} className="text-dc-pink-deep" />
+        </button>
       </div>
 
-      {/* Cycle Phase Card */}
-      <div className="px-6 mb-4">
-        <div className="dc-glass-strong rounded-2xl p-5">
-          <div className="flex items-center gap-5">
-            {/* Circular progress */}
-            <div className="relative w-20 h-20 flex-shrink-0">
-              <svg width="80" height="80" viewBox="0 0 80 80" className="-rotate-90">
-                <circle cx="40" cy="40" r="34" fill="none" stroke="hsl(var(--dc-pink))" strokeWidth="6" />
-                <circle
-                  cx="40" cy="40" r="34" fill="none"
-                  stroke="url(#progressGrad)" strokeWidth="6"
-                  strokeDasharray={`${(cycleDay / totalDays) * 213.6} 213.6`}
-                  strokeLinecap="round"
-                />
-                <defs>
-                  <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#e8749e" />
-                    <stop offset="100%" stopColor="#b87fd4" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-lg font-bold dc-text-gradient">Day {cycleDay}</span>
+      {/* Week Strip */}
+      <div className="px-4 py-3">
+        <div className="flex justify-between items-center">
+          {weekDates.map((date, i) => {
+            const isToday = date.getDate() === todayDate;
+            const isPast = date < today && !isToday;
+            return (
+              <div key={i} className="flex flex-col items-center gap-1.5">
+                <span className={`text-[10px] font-medium ${isToday ? "text-foreground font-bold" : "text-muted-foreground"}`}>
+                  {isToday ? "TODAY" : DAYS_OF_WEEK[i]}
+                </span>
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all
+                  ${isToday
+                    ? "bg-muted text-foreground shadow-md"
+                    : isPast
+                      ? "text-dc-teal"
+                      : "text-muted-foreground"
+                  }`}
+                  style={
+                    isPast
+                      ? { border: "2px dashed hsl(var(--dc-teal))" }
+                      : isToday
+                        ? {}
+                        : { border: "2px solid transparent" }
+                  }
+                >
+                  {date.getDate()}
+                </div>
               </div>
-            </div>
-
-            <div>
-              <h3 className="font-semibold text-sm">Today is Day {cycleDay}</h3>
-              <p className="dc-text-gradient font-bold text-sm">{phase}</p>
-              <p className="text-xs text-muted-foreground mt-1">Next period in ~9 days</p>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* Quick Log Buttons */}
-      <div className="px-6 mb-4">
-        <div className="grid grid-cols-4 gap-2">
-          {[
-            { icon: <Droplets size={18} />, label: "Period" },
-            { icon: <Heart size={18} />, label: "Symptoms" },
-            { icon: <Activity size={18} />, label: "Discharge" },
-            { icon: <span className="text-lg">😊</span>, label: "Mood" },
-          ].map(({ icon, label }) => (
-            <button key={label} className="dc-glass rounded-xl py-3 flex flex-col items-center gap-1.5 transition-all hover:scale-[1.03]">
-              <span className="text-dc-pink-deep">{icon}</span>
-              <span className="text-[10px] font-medium">{label}</span>
-            </button>
-          ))}
+      {/* Period Countdown Card */}
+      <motion.div
+        className="mx-5 mt-4 dc-glass-strong rounded-3xl p-8 text-center"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+      >
+        <p className="text-sm font-semibold text-foreground mb-1">Period in</p>
+        <h1 className="text-6xl font-black dc-text-gradient leading-tight">
+          {periodInDays} days
+        </h1>
+        <div className="flex items-center justify-center gap-1.5 mt-3 mb-5">
+          <p className="text-sm text-muted-foreground">Low chances of getting pregnant</p>
+          <Info size={14} className="text-muted-foreground" />
         </div>
-      </div>
+        <button className="dc-btn-primary !rounded-full !px-8 !py-3 text-sm">
+          Log period
+        </button>
+      </motion.div>
 
-      {/* Today's Insights */}
-      <div className="px-6 mb-4">
-        <h3 className="font-semibold text-sm mb-3">Today's Insights</h3>
-        <div className="space-y-2.5">
+      {/* My Daily Insights */}
+      <div className="mt-8 px-5">
+        <h3 className="font-semibold text-base mb-4">My daily insights</h3>
+        <div className="flex gap-3 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
+          {/* Log symptoms card */}
+          <motion.div
+            className="flex-shrink-0 w-36 h-44 dc-glass-strong rounded-2xl p-4 flex flex-col items-center justify-center gap-3"
+            whileHover={{ scale: 1.03 }}
+          >
+            <p className="text-xs font-semibold text-center">Log your symptoms</p>
+            <div className="w-10 h-10 rounded-full bg-dc-pink flex items-center justify-center">
+              <Plus size={20} className="text-dc-pink-deep" />
+            </div>
+          </motion.div>
+
+          {/* Insight cards */}
           {[
-            { icon: <Zap size={16} />, title: "Energy Level", desc: "Moderate — winding down phase", color: "text-dc-gold" },
-            { icon: <Moon size={16} />, title: "Sleep Quality", desc: "May need extra rest tonight", color: "text-dc-lavender-deep" },
-            { icon: <Heart size={16} />, title: "Mood Forecast", desc: "PMS symptoms may begin soon", color: "text-dc-coral" },
-          ].map(({ icon, title, desc, color }) => (
-            <motion.div key={title} className="dc-glass rounded-xl px-4 py-3 flex items-center gap-3" whileHover={{ scale: 1.01 }}>
-              <span className={color}>{icon}</span>
-              <div>
-                <p className="text-xs font-semibold">{title}</p>
-                <p className="text-[10px] text-muted-foreground">{desc}</p>
-              </div>
+            { title: "Mood & Energy Tracker", bg: "from-dc-lavender to-dc-pink", emoji: "🌸" },
+            { title: "Relationships and Mood Swings", bg: "from-dc-coral/30 to-dc-peach", emoji: "💫" },
+            { title: "Let's talk about discharge", bg: "from-dc-teal-light to-dc-lavender", emoji: "🦋" },
+          ].map(({ title, bg, emoji }) => (
+            <motion.div
+              key={title}
+              className={`flex-shrink-0 w-40 h-44 rounded-2xl p-4 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40`}
+              whileHover={{ scale: 1.03 }}
+            >
+              <p className="text-xs font-bold text-foreground leading-tight">{title}</p>
+              <span className="text-3xl self-end">{emoji}</span>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Health Tips */}
-      <div className="px-6 mb-4">
-        <h3 className="font-semibold text-sm mb-3">Health Tips</h3>
-        <div className="dc-glass-strong rounded-2xl p-4">
-          <div className="flex items-start gap-3">
-            <BookOpen size={18} className="text-dc-pink-deep mt-0.5" />
-            <div>
-              <p className="text-xs font-semibold">Luteal Phase Nutrition</p>
-              <p className="text-[10px] text-muted-foreground mt-1 leading-relaxed">
-                Focus on complex carbs and magnesium-rich foods. Dark chocolate, leafy greens, and sweet potatoes can help manage PMS symptoms.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Sleep & Reports */}
+      <div className="mt-6 mx-5">
+        <motion.div
+          className="rounded-2xl p-5 relative overflow-hidden"
+          style={{ background: "linear-gradient(135deg, hsl(270 50% 35%), hsl(330 40% 30%))" }}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+        >
+          {/* Sparkle decorations */}
+          <div className="absolute top-3 right-8 text-white/30 dc-sparkle">✦</div>
+          <div className="absolute top-6 right-20 text-white/20 dc-sparkle" style={{ animationDelay: "0.5s" }}>✦</div>
+          <div className="absolute bottom-8 left-10 text-white/15 dc-sparkle" style={{ animationDelay: "1s" }}>✦</div>
 
-      {/* Messages & Partner */}
-      <div className="px-6 mb-4">
-        <h3 className="font-semibold text-sm mb-3">Messages & Partner</h3>
-        <div className="dc-glass rounded-xl p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-dc-lavender flex items-center justify-center">
-              <Users size={16} className="text-dc-lavender-deep" />
-            </div>
-            <div className="flex-1">
-              <p className="text-xs font-semibold">Invite your partner</p>
-              <p className="text-[10px] text-muted-foreground">Share cycle insights & stay connected</p>
-            </div>
-            <button className="dc-btn-primary !py-1.5 !px-3 text-[10px]">Invite</button>
+          <div className="flex gap-2 mb-4">
+            <button className="flex items-center gap-1.5 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1.5 text-white text-xs font-medium">
+              <Moon size={12} /> Sleep
+            </button>
+            <button className="flex items-center gap-1.5 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1.5 text-white text-xs font-medium">
+              <FileText size={12} /> Reports
+            </button>
           </div>
-        </div>
+          <p className="text-white/80 text-xs leading-relaxed">
+            Track your sleep patterns and view detailed cycle reports to better understand your body.
+          </p>
+          <button className="mt-3 flex items-center gap-1 text-white text-xs font-semibold">
+            Explore <ChevronRight size={14} />
+          </button>
+        </motion.div>
       </div>
+    </div>
+  );
+};
+
+const PlaceholderSection = ({ title }: { title: string }) => (
+  <div className="flex-1 flex items-center justify-center pb-24">
+    <div className="text-center">
+      <h2 className="dc-heading text-xl font-semibold mb-2">{title}</h2>
+      <p className="text-sm text-muted-foreground">Coming soon ✨</p>
+    </div>
+  </div>
+);
+
+const NAV_ITEMS = [
+  { icon: CalendarDays, label: "Today" },
+  { icon: Lightbulb, label: "Insights" },
+  { icon: Heart, label: "Health Tips" },
+  { icon: MessageCircle, label: "Messages" },
+  { icon: Settings, label: "Settings" },
+];
+
+const Dashboard = () => {
+  const [activeTab, setActiveTab] = useState("Today");
+
+  return (
+    <div className="min-h-screen dc-gradient-warm flex flex-col">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          className="flex-1 flex flex-col"
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -20 }}
+          transition={{ duration: 0.2 }}
+        >
+          {activeTab === "Today" && <TodaySection />}
+          {activeTab !== "Today" && <PlaceholderSection title={activeTab} />}
+        </motion.div>
+      </AnimatePresence>
 
       {/* Bottom Navigation */}
-      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[375px] dc-glass-strong border-t border-white/30">
-        <div className="flex justify-around py-3">
-          {[
-            { icon: <Home size={18} />, label: "Home", active: true },
-            { icon: <Activity size={18} />, label: "Cycle" },
-            { icon: <Compass size={18} />, label: "Discover" },
-            { icon: <Users size={18} />, label: "Community" },
-            { icon: <User size={18} />, label: "Me" },
-          ].map(({ icon, label, active }) => (
-            <button key={label} className={`flex flex-col items-center gap-0.5 ${active ? "text-dc-pink-deep" : "text-muted-foreground"}`}>
-              {icon}
-              <span className="text-[9px] font-medium">{label}</span>
-            </button>
-          ))}
+      <div className="fixed bottom-0 left-0 right-0 dc-glass-strong border-t border-white/30 z-50">
+        <div className="max-w-lg mx-auto flex justify-around py-2.5 px-2">
+          {NAV_ITEMS.map(({ icon: Icon, label }) => {
+            const isActive = activeTab === label;
+            return (
+              <button
+                key={label}
+                onClick={() => setActiveTab(label)}
+                className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl transition-all ${
+                  isActive ? "text-dc-pink-deep" : "text-muted-foreground"
+                }`}
+              >
+                <Icon size={20} strokeWidth={isActive ? 2.5 : 1.5} />
+                <span className={`text-[9px] ${isActive ? "font-bold" : "font-medium"}`}>{label}</span>
+                {isActive && (
+                  <motion.div
+                    className="w-1 h-1 rounded-full bg-dc-pink-deep"
+                    layoutId="navDot"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
