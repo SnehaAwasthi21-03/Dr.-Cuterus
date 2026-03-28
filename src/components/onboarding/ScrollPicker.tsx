@@ -1,4 +1,4 @@
-import { useRef, useEffect, useCallback, useState, useMemo } from "react";
+import { useRef, useEffect, useCallback, useMemo } from "react";
 
 interface ScrollPickerProps {
   items: (string | number)[];
@@ -35,36 +35,29 @@ const ScrollPicker = ({ items, selected, onSelect, suffix, itemHeight = 56, visi
       const idx = Math.round(scrollRef.current.scrollTop / itemHeight);
       const clamped = Math.max(0, Math.min(items.length - 1, idx));
       if (items[clamped] !== selected) onSelect(items[clamped]);
-      // Snap to nearest
       scrollRef.current.scrollTo({ top: clamped * itemHeight, behavior: "smooth" });
     }, 80);
   };
 
   const getItemStyle = (idx: number) => {
     const distance = Math.abs(idx - selectedIdx);
-    if (distance === 0) return { opacity: 1, scale: 1.15, blur: 0 };
-    if (distance === 1) return { opacity: 0.55, scale: 0.95, blur: 0 };
-    if (distance === 2) return { opacity: 0.3, scale: 0.85, blur: 0.5 };
-    return { opacity: 0.15, scale: 0.8, blur: 1 };
+    if (distance === 0) return { opacity: 1, scale: 1.3, fontWeight: 800 };
+    if (distance === 1) return { opacity: 0.45, scale: 1, fontWeight: 600 };
+    if (distance === 2) return { opacity: 0.25, scale: 0.9, fontWeight: 500 };
+    return { opacity: 0.12, scale: 0.8, fontWeight: 400 };
   };
 
   return (
     <div className="relative w-full" style={{ height: visibleItems * itemHeight }}>
       {/* Top fade */}
-      <div 
+      <div
         className="absolute top-0 left-0 right-0 z-20 pointer-events-none"
-        style={{ 
-          height: centerOffset,
-          background: "linear-gradient(to bottom, hsl(var(--dc-warm-start)), transparent)"
-        }} 
+        style={{ height: centerOffset, background: "linear-gradient(to bottom, hsl(var(--dc-warm-start)), transparent)" }}
       />
       {/* Bottom fade */}
-      <div 
+      <div
         className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none"
-        style={{ 
-          height: centerOffset,
-          background: "linear-gradient(to top, hsl(var(--dc-warm-start)), transparent)"
-        }} 
+        style={{ height: centerOffset, background: "linear-gradient(to top, hsl(var(--dc-warm-start)), transparent)" }}
       />
 
       {/* Selection highlight band */}
@@ -75,50 +68,68 @@ const ScrollPicker = ({ items, selected, onSelect, suffix, itemHeight = 56, visi
           height: itemHeight,
           background: "linear-gradient(135deg, rgba(255,228,240,0.6), rgba(240,228,255,0.6))",
           backdropFilter: "blur(12px)",
-          border: "1px solid rgba(255,255,255,0.5)",
-          boxShadow: "0 4px 20px rgba(219,112,147,0.15), inset 0 1px 0 rgba(255,255,255,0.4)",
+          border: "1.5px solid rgba(255,255,255,0.6)",
+          boxShadow: "0 4px 20px rgba(219,112,147,0.15), inset 0 1px 0 rgba(255,255,255,0.5)",
         }}
       />
 
-      {/* Scrollable items */}
+      {/* Scrollable items — NO SCROLLBAR */}
       <div
         ref={scrollRef}
-        className="h-full overflow-y-auto scrollbar-hide"
-        style={{ paddingTop: centerOffset, paddingBottom: centerOffset }}
+        className="h-full overflow-y-scroll"
+        style={{
+          paddingTop: centerOffset,
+          paddingBottom: centerOffset,
+          scrollbarWidth: "none",
+          msOverflowStyle: "none",
+          WebkitOverflowScrolling: "touch",
+        }}
         onScroll={handleScroll}
       >
-        {items.map((item, idx) => {
-          const style = getItemStyle(idx);
-          return (
-            <div
-              key={item}
-              className="flex items-center justify-center gap-2 cursor-pointer"
-              style={{ height: itemHeight }}
-              onClick={() => { onSelect(item); scrollToItem(item, true); }}
-            >
-              <span
-                className="font-semibold transition-all duration-300 ease-out"
-                style={{
-                  opacity: style.opacity,
-                  transform: `scale(${style.scale})`,
-                  filter: style.blur > 0 ? `blur(${style.blur}px)` : "none",
-                  fontSize: idx === selectedIdx ? "1.75rem" : "1.1rem",
-                  color: idx === selectedIdx ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))",
-                }}
+        <style>{`
+          .scroll-picker-no-bar::-webkit-scrollbar { display: none; }
+        `}</style>
+        <div ref={(el) => { if (el) el.parentElement?.classList.add("scroll-picker-no-bar"); }}>
+          {items.map((item, idx) => {
+            const s = getItemStyle(idx);
+            const isSelected = idx === selectedIdx;
+            return (
+              <div
+                key={item}
+                className="flex items-center justify-center gap-2 cursor-pointer select-none"
+                style={{ height: itemHeight }}
+                onClick={() => { onSelect(item); scrollToItem(item, true); }}
               >
-                {item}
-              </span>
-              {suffix && idx === selectedIdx && (
                 <span
-                  className="text-base font-medium transition-all duration-300"
-                  style={{ color: "hsl(var(--muted-foreground))", opacity: 0.8 }}
+                  style={{
+                    opacity: s.opacity,
+                    transform: `scale(${s.scale})`,
+                    fontWeight: s.fontWeight,
+                    fontSize: isSelected ? "2rem" : "1.1rem",
+                    color: isSelected ? "#1a1a2e" : "hsl(var(--muted-foreground))",
+                    transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)",
+                    letterSpacing: isSelected ? "0.02em" : "0",
+                  }}
                 >
-                  {suffix}
+                  {item}
                 </span>
-              )}
-            </div>
-          );
-        })}
+                {suffix && isSelected && (
+                  <span
+                    style={{
+                      fontSize: "1.1rem",
+                      fontWeight: 600,
+                      color: "hsl(var(--muted-foreground))",
+                      opacity: 0.7,
+                      transition: "all 0.3s ease",
+                    }}
+                  >
+                    {suffix}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
