@@ -1,97 +1,18 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { Info, CheckCircle, AlertTriangle, Heart, Shield, Stethoscope } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { differenceInCalendarDays, format } from "date-fns";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ReferenceLine, ResponsiveContainer, Label
 } from "recharts";
+import HealthKnowledgeSection from "./HealthKnowledgeSection";
 
 interface InsightsSectionProps {
   periodDates: Date[];
 }
 
 const PERIOD_DURATION_DEFAULT = 5;
-
-const healthTopics = [
-  {
-    icon: "🔄",
-    title: "Normal Cycle",
-    desc: "A healthy cycle lasts 21–35 days. Variations within this range are perfectly normal.",
-    color: "bg-dc-lavender",
-    border: "border-dc-lavender-medium",
-  },
-  {
-    icon: "🩸",
-    title: "Period Duration",
-    desc: "Periods typically last 2–8 days. Flow can vary from light to heavy across days.",
-    color: "bg-dc-pink",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "🌙",
-    title: "Cycle Phases",
-    desc: "Your cycle has 4 phases: Menstrual → Follicular → Ovulation → Luteal. Each affects energy & mood differently.",
-    color: "bg-dc-lavender",
-    border: "border-dc-lavender-medium",
-  },
-  {
-    icon: "😣",
-    title: "Common Symptoms",
-    desc: "Cramps, mood swings, bloating, breast tenderness and fatigue are common and usually manageable.",
-    color: "bg-dc-peach",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "⚠️",
-    title: "PCOS",
-    desc: "Polycystic Ovary Syndrome causes irregular periods, acne, and weight gain. Affects 1 in 10 women.",
-    color: "bg-dc-pink",
-    border: "border-dc-coral",
-  },
-  {
-    icon: "💜",
-    title: "Endometriosis",
-    desc: "Tissue similar to the uterine lining grows outside the uterus, causing severe pain and heavy bleeding.",
-    color: "bg-dc-lavender",
-    border: "border-dc-lavender-deep",
-  },
-  {
-    icon: "🔴",
-    title: "Fibroids",
-    desc: "Non-cancerous growths in the uterus that can cause heavy, prolonged periods and pelvic pressure.",
-    color: "bg-dc-pink",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "😔",
-    title: "PMS",
-    desc: "Premenstrual Syndrome causes mood changes, irritability and cravings 1–2 weeks before your period.",
-    color: "bg-dc-peach",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "💊",
-    title: "Contraception",
-    desc: "Hormonal contraceptives can regulate periods, reduce cramps and manage conditions like PCOS.",
-    color: "bg-dc-teal-light",
-    border: "border-dc-teal",
-  },
-  {
-    icon: "💕",
-    title: "Sex During Period",
-    desc: "Safe for most people. May even help relieve cramps. Use protection to prevent infections & pregnancy.",
-    color: "bg-dc-pink",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "🩺",
-    title: "When to See a Doctor",
-    desc: "Consult a doctor for irregular cycles, very painful periods, extremely heavy bleeding or periods lasting >8 days.",
-    color: "bg-dc-lavender",
-    border: "border-dc-coral",
-  },
-];
 
 const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
   const sorted = useMemo(
