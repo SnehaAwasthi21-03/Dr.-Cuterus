@@ -159,28 +159,10 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
       {/* Health Knowledge Section */}
       <div className="px-5 mt-6 mb-3">
         <h3 className="dc-heading text-base font-semibold">Health Knowledge 💡</h3>
-        <p className="text-xs text-muted-foreground mt-1">Essential info about your cycle & reproductive health</p>
+        <p className="text-xs text-muted-foreground mt-1">Tap any topic to learn more</p>
       </div>
 
-      <div className="px-5 space-y-3 pb-4">
-        {healthTopics.map((topic, i) => (
-          <motion.div
-            key={topic.title}
-            className={`${topic.color} rounded-2xl p-4 border ${topic.border}`}
-            initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.05 }}
-          >
-            <div className="flex items-start gap-3">
-              <span className="text-2xl mt-0.5 shrink-0">{topic.icon}</span>
-              <div className="flex-1 min-w-0">
-                <h4 className="font-bold text-sm text-foreground">{topic.title}</h4>
-                <p className="text-xs text-foreground/70 leading-relaxed mt-1">{topic.desc}</p>
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      <HealthKnowledgeSection />
     </div>
   );
 };
