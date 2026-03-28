@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
   const today = new Date();
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [viewMonth, setViewMonth] = useState(today.getMonth());
+  const [dontRemember, setDontRemember] = useState(false);
   const [viewYear, setViewYear] = useState(today.getFullYear());
 
   // Allow 12 months back and 2 months forward
@@ -165,7 +165,7 @@ const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
         onClick={onNext}
-        disabled={!selectedDate}
+        disabled={!selectedDate && !dontRemember}
         className="w-full dc-btn-primary text-sm mt-auto disabled:opacity-40"
       >
         Next
