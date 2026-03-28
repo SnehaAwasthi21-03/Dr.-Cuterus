@@ -154,6 +154,7 @@ const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
+        onClick={() => { setSelectedDate(null); setDontRemember(true); }}
         className="text-xs text-dc-pink-deep font-medium mt-4 text-center"
       >
         I don't remember
