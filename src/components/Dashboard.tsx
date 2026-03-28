@@ -217,6 +217,93 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
           </div>
         </motion.div>
       </div>
+
+      {/* My Cycles & Trends */}
+      {hasData && (
+        <>
+          <motion.div
+            className="mx-5 mt-4 dc-glass-strong rounded-2xl p-5"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+          >
+            <h3 className="font-bold text-base mb-4">My cycles</h3>
+            <div className="space-y-0">
+              <div className="flex items-center justify-between py-4 border-b border-border/30">
+                <div>
+                  <p className="text-xs text-muted-foreground">Previous cycle length</p>
+                  <p className="text-xl font-bold mt-0.5">{cycles[cycles.length - 1].length} days</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle size={20} className="text-green-500 fill-green-500" />
+                  <span className="text-xs font-bold">
+                    {isNormal(cycles[cycles.length - 1].length) ? "NORMAL" : "IRREGULAR"}
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between py-4 border-b border-border/30">
+                <div>
+                  <p className="text-xs text-muted-foreground">Average cycle length</p>
+                  <p className="text-xl font-bold mt-0.5">{avgCycleLength} days</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle size={20} className="text-green-500 fill-green-500" />
+                  <span className="text-xs font-bold">
+                    {isNormal(avgCycleLength) ? "NORMAL" : "IRREGULAR"}
+                  </span>
+                </div>
+              </div>
+              {cycleVariation && (
+                <div className="flex items-center justify-between py-4">
+                  <div>
+                    <p className="text-xs text-muted-foreground">Cycle length variation</p>
+                    <p className="text-xl font-bold mt-0.5">{cycleVariation.min}-{cycleVariation.max} days</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle size={20} className="text-green-500 fill-green-500" />
+                    <span className="text-xs font-bold">
+                      {cycleVariation.max - cycleVariation.min <= 7 ? "REGULAR" : "IRREGULAR"}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="mx-5 mt-4 mb-4 dc-glass-strong rounded-2xl p-5"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
+          >
+            <h3 className="font-bold text-base mb-2">Cycle trends</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+              Your last {cycles.length} cycle{cycles.length > 1 ? "s" : ""} tracked below.
+            </p>
+            <div className="w-full h-48">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(0 0% 85%)" />
+                  <XAxis dataKey="date" tick={{ fontSize: 10, fill: "hsl(0 0% 50%)" }} axisLine={false} tickLine={false}>
+                    <Label value="Cycle start" position="bottom" offset={5} style={{ fontSize: 10, fill: "hsl(0 0% 60%)" }} />
+                  </XAxis>
+                  <YAxis domain={[15, 45]} tick={{ fontSize: 10, fill: "hsl(0 0% 50%)" }} axisLine={false} tickLine={false}>
+                    <Label value="Days" angle={-90} position="insideLeft" offset={20} style={{ fontSize: 10, fill: "hsl(0 0% 60%)" }} />
+                  </YAxis>
+                  <Tooltip contentStyle={{ fontSize: 12, borderRadius: 12, border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.1)" }} formatter={(value: number) => [`${value} days`, "Cycle length"]} />
+                  <ReferenceLine y={21} stroke="hsl(0 0% 80%)" strokeDasharray="4 4" />
+                  <ReferenceLine y={35} stroke="hsl(0 0% 80%)" strokeDasharray="4 4" />
+                  <Line type="monotone" dataKey="length" stroke="hsl(340 70% 55%)" strokeWidth={2.5} dot={{ r: 5, fill: "hsl(340 70% 55%)", stroke: "hsl(340 70% 55%)" }} activeDot={{ r: 7 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="flex items-center gap-2 mt-2">
+              <div className="w-4 h-3 rounded-sm bg-muted" />
+              <span className="text-[10px] text-muted-foreground">Normal range (21-35 days)</span>
+            </div>
+          </motion.div>
+        </>
+      )}
     </div>
   );
 };
