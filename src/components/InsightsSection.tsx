@@ -1,97 +1,18 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { Info, CheckCircle, AlertTriangle, Heart, Shield, Stethoscope } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { differenceInCalendarDays, format } from "date-fns";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ReferenceLine, ResponsiveContainer, Label
 } from "recharts";
+import HealthKnowledgeSection from "./HealthKnowledgeSection";
 
 interface InsightsSectionProps {
   periodDates: Date[];
 }
 
 const PERIOD_DURATION_DEFAULT = 5;
-
-const healthTopics = [
-  {
-    icon: "🔄",
-    title: "Normal Cycle",
-    desc: "A healthy cycle lasts 21–35 days. Variations within this range are perfectly normal.",
-    color: "bg-dc-lavender",
-    border: "border-dc-lavender-medium",
-  },
-  {
-    icon: "🩸",
-    title: "Period Duration",
-    desc: "Periods typically last 2–8 days. Flow can vary from light to heavy across days.",
-    color: "bg-dc-pink",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "🌙",
-    title: "Cycle Phases",
-    desc: "Your cycle has 4 phases: Menstrual → Follicular → Ovulation → Luteal. Each affects energy & mood differently.",
-    color: "bg-dc-lavender",
-    border: "border-dc-lavender-medium",
-  },
-  {
-    icon: "😣",
-    title: "Common Symptoms",
-    desc: "Cramps, mood swings, bloating, breast tenderness and fatigue are common and usually manageable.",
-    color: "bg-dc-peach",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "⚠️",
-    title: "PCOS",
-    desc: "Polycystic Ovary Syndrome causes irregular periods, acne, and weight gain. Affects 1 in 10 women.",
-    color: "bg-dc-pink",
-    border: "border-dc-coral",
-  },
-  {
-    icon: "💜",
-    title: "Endometriosis",
-    desc: "Tissue similar to the uterine lining grows outside the uterus, causing severe pain and heavy bleeding.",
-    color: "bg-dc-lavender",
-    border: "border-dc-lavender-deep",
-  },
-  {
-    icon: "🔴",
-    title: "Fibroids",
-    desc: "Non-cancerous growths in the uterus that can cause heavy, prolonged periods and pelvic pressure.",
-    color: "bg-dc-pink",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "😔",
-    title: "PMS",
-    desc: "Premenstrual Syndrome causes mood changes, irritability and cravings 1–2 weeks before your period.",
-    color: "bg-dc-peach",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "💊",
-    title: "Contraception",
-    desc: "Hormonal contraceptives can regulate periods, reduce cramps and manage conditions like PCOS.",
-    color: "bg-dc-teal-light",
-    border: "border-dc-teal",
-  },
-  {
-    icon: "💕",
-    title: "Sex During Period",
-    desc: "Safe for most people. May even help relieve cramps. Use protection to prevent infections & pregnancy.",
-    color: "bg-dc-pink",
-    border: "border-dc-pink-medium",
-  },
-  {
-    icon: "🩺",
-    title: "When to See a Doctor",
-    desc: "Consult a doctor for irregular cycles, very painful periods, extremely heavy bleeding or periods lasting >8 days.",
-    color: "bg-dc-lavender",
-    border: "border-dc-coral",
-  },
-];
 
 const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
   const sorted = useMemo(
@@ -238,28 +159,10 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
       {/* Health Knowledge Section */}
       <div className="px-5 mt-6 mb-3">
         <h3 className="dc-heading text-base font-semibold">Health Knowledge 💡</h3>
-        <p className="text-xs text-muted-foreground mt-1">Essential info about your cycle & reproductive health</p>
+        <p className="text-xs text-muted-foreground mt-1">Tap any topic to learn more</p>
       </div>
 
-      <div className="px-5 space-y-3 pb-4">
-        {healthTopics.map((topic, i) => (
-          <motion.div
-            key={topic.title}
-            className={`${topic.color} rounded-2xl p-4 border ${topic.border}`}
-            initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.05 }}
-          >
-            <div className="flex items-start gap-3">
-              <span className="text-2xl mt-0.5 shrink-0">{topic.icon}</span>
-              <div className="flex-1 min-w-0">
-                <h4 className="font-bold text-sm text-foreground">{topic.title}</h4>
-                <p className="text-xs text-foreground/70 leading-relaxed mt-1">{topic.desc}</p>
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      <HealthKnowledgeSection />
     </div>
   );
 };
