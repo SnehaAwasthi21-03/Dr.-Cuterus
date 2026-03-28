@@ -1,0 +1,362 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+
+import menstrualImg from "@/assets/phases/menstrual.jpg";
+import follicularImg from "@/assets/phases/follicular.jpg";
+import ovulationImg from "@/assets/phases/ovulation.jpg";
+import lutealImg from "@/assets/phases/luteal.jpg";
+import ayurMenstrualImg from "@/assets/phases/ayurveda-menstrual.jpg";
+import ayurFollicularImg from "@/assets/phases/ayurveda-follicular.jpg";
+import ayurOvulationImg from "@/assets/phases/ayurveda-ovulation.jpg";
+import ayurLutealImg from "@/assets/phases/ayurveda-luteal.jpg";
+
+interface Tip {
+  emoji: string;
+  text: string;
+}
+
+interface PhaseData {
+  name: string;
+  days: string;
+  tagline: string;
+  heroImage: string;
+  color: string;
+  border: string;
+  accent: string;
+  basicRituals: Tip[];
+  empoweringRituals: Tip[];
+  ayurvedicImage: string;
+  ayurvedicRemedies: Tip[];
+}
+
+const phases: PhaseData[] = [
+  {
+    name: "Menstrual Phase",
+    days: "Days 1–5",
+    tagline: "Rest, Release & Restore",
+    heroImage: menstrualImg,
+    color: "bg-dc-pink",
+    border: "border-dc-pink-medium",
+    accent: "bg-dc-pink-deep/20",
+    basicRituals: [
+      { emoji: "😴", text: "Prioritize 8-9 hours of sleep — your body is healing" },
+      { emoji: "🫖", text: "Drink warm ginger or chamomile tea to ease cramps" },
+      { emoji: "🛁", text: "Take warm baths with Epsom salt for muscle relaxation" },
+      { emoji: "🧘", text: "Practice gentle yoga — child's pose & supine twists" },
+      { emoji: "📖", text: "Journal your feelings — emotional release is powerful" },
+      { emoji: "🍲", text: "Eat warm, cooked meals — soups, stews, and porridge" },
+      { emoji: "💧", text: "Stay hydrated — warm water with lemon is ideal" },
+      { emoji: "🫂", text: "Say no to overcommitments — rest is productive" },
+    ],
+    empoweringRituals: [
+      { emoji: "🕯️", text: "Create a cozy sanctuary — candles, soft music, dim lights" },
+      { emoji: "🎨", text: "Express through art — painting, coloring, or crafting" },
+      { emoji: "🌙", text: "Moon gazing meditation — connect with your inner cycles" },
+      { emoji: "💌", text: "Write a love letter to your body — gratitude practice" },
+      { emoji: "📵", text: "Digital detox for at least 2 hours before bed" },
+      { emoji: "🧣", text: "Keep your lower belly & feet warm for comfort" },
+      { emoji: "🎵", text: "Listen to healing frequency music (432Hz / 528Hz)" },
+      { emoji: "🌸", text: "Practice womb breathing — deep belly breaths" },
+    ],
+    ayurvedicImage: ayurMenstrualImg,
+    ayurvedicRemedies: [
+      { emoji: "🌿", text: "Ajwain water — boil ajwain seeds, sip warm for cramp relief" },
+      { emoji: "🍯", text: "Turmeric milk (Haldi Doodh) — anti-inflammatory & soothing" },
+      { emoji: "🫚", text: "Ginger-jaggery decoction — eases pain and boosts circulation" },
+      { emoji: "🌺", text: "Hibiscus tea — supports healthy menstrual flow" },
+      { emoji: "💆", text: "Warm sesame oil massage on lower abdomen" },
+      { emoji: "🍃", text: "Ashoka bark tea — traditional uterine tonic" },
+      { emoji: "🥛", text: "Shatavari with warm milk — hormonal balance support" },
+      { emoji: "🧂", text: "Avoid cold foods & drinks — stick to warm, grounding meals" },
+    ],
+  },
+  {
+    name: "Follicular Phase",
+    days: "Days 6–13",
+    tagline: "Energize, Create & Bloom",
+    heroImage: follicularImg,
+    color: "bg-dc-teal-light",
+    border: "border-dc-teal",
+    accent: "bg-dc-teal/20",
+    basicRituals: [
+      { emoji: "🏃‍♀️", text: "Increase exercise intensity — HIIT, running, dance cardio" },
+      { emoji: "🥗", text: "Eat fresh, light foods — salads, sprouts, fermented foods" },
+      { emoji: "🧠", text: "Start new projects — your brain is sharpest now" },
+      { emoji: "🌅", text: "Wake up early — your energy peaks in the morning" },
+      { emoji: "🥑", text: "Eat estrogen-supporting foods — flaxseeds, avocado, berries" },
+      { emoji: "💪", text: "Try strength training — your muscles recover faster now" },
+      { emoji: "📝", text: "Plan and organize your month — peak mental clarity" },
+      { emoji: "🤝", text: "Schedule social activities — you're naturally more outgoing" },
+    ],
+    empoweringRituals: [
+      { emoji: "🎯", text: "Set bold intentions for the month — write 3 power goals" },
+      { emoji: "💃", text: "Dance freely — move your body to upbeat music" },
+      { emoji: "🌱", text: "Plant seeds (literally or metaphorically) — growth energy" },
+      { emoji: "📸", text: "Document your creative ideas — they flow easily now" },
+      { emoji: "🗣️", text: "Have important conversations — your communication is strong" },
+      { emoji: "👗", text: "Experiment with style — try bold colors and new looks" },
+      { emoji: "📚", text: "Learn something new — your brain absorbs information faster" },
+      { emoji: "✨", text: "Affirmation: 'I am creative, capable, and full of energy'" },
+    ],
+    ayurvedicImage: ayurFollicularImg,
+    ayurvedicRemedies: [
+      { emoji: "🌿", text: "Triphala — gentle detox and digestive support" },
+      { emoji: "🍵", text: "Green tea with tulsi — boosts metabolism and clarity" },
+      { emoji: "🥒", text: "Cooling foods — cucumber, mint, coconut water" },
+      { emoji: "🌻", text: "Sunflower & pumpkin seeds — support rising estrogen" },
+      { emoji: "🍋", text: "Warm lemon water on waking — stimulates Agni (digestive fire)" },
+      { emoji: "💐", text: "Aromatherapy with jasmine or ylang ylang" },
+      { emoji: "🧘", text: "Surya Namaskar (Sun Salutations) — energizing flow" },
+      { emoji: "🌾", text: "Include whole grains — quinoa, millet, brown rice" },
+    ],
+  },
+  {
+    name: "Ovulation Phase",
+    days: "Days 14–16",
+    tagline: "Radiate, Connect & Shine",
+    heroImage: ovulationImg,
+    color: "bg-dc-peach",
+    border: "border-dc-pink-medium",
+    accent: "bg-dc-coral/20",
+    basicRituals: [
+      { emoji: "☀️", text: "Get morning sunlight — boosts vitamin D and mood" },
+      { emoji: "💃", text: "High-energy workouts — your stamina is at its peak" },
+      { emoji: "🥦", text: "Eat cruciferous veggies — broccoli, cauliflower, kale" },
+      { emoji: "💧", text: "Drink extra water — cervical fluid production increases" },
+      { emoji: "🤸", text: "Try challenging exercises — rock climbing, kickboxing, sprints" },
+      { emoji: "🐟", text: "Omega-3 rich foods — salmon, walnuts, chia seeds" },
+      { emoji: "🫐", text: "Antioxidant-rich fruits — berries, pomegranate, citrus" },
+      { emoji: "😊", text: "Schedule important meetings — you're magnetic right now" },
+    ],
+    empoweringRituals: [
+      { emoji: "👑", text: "Dress to feel powerful — this is your queen energy phase" },
+      { emoji: "❤️", text: "Deepen relationships — your empathy and charm are heightened" },
+      { emoji: "🎤", text: "Speak up — pitch ideas, negotiate, present with confidence" },
+      { emoji: "📷", text: "Capture your glow — take photos, you're radiating" },
+      { emoji: "🌹", text: "Practice self-love rituals — skincare, pampering, grooming" },
+      { emoji: "🎉", text: "Celebrate small wins — gratitude amplifies this phase" },
+      { emoji: "💝", text: "Express love openly — write notes, give compliments" },
+      { emoji: "✨", text: "Affirmation: 'I am radiant, confident, and magnetic'" },
+    ],
+    ayurvedicImage: ayurOvulationImg,
+    ayurvedicRemedies: [
+      { emoji: "🌹", text: "Rose water — cooling, balances Pitta energy" },
+      { emoji: "🥥", text: "Coconut oil pulling — oral health and detox" },
+      { emoji: "🍃", text: "Brahmi tea — supports mental clarity and calm" },
+      { emoji: "🧊", text: "Cooling foods — watermelon, coconut, fennel" },
+      { emoji: "🌺", text: "Sandalwood paste on wrists — cooling and calming" },
+      { emoji: "🥛", text: "Aloe vera juice — supports reproductive health" },
+      { emoji: "💆", text: "Shirodhara-inspired self-massage — pour warm oil on forehead" },
+      { emoji: "🪷", text: "Practice Chandra Namaskar (Moon Salutations) in evening" },
+    ],
+  },
+  {
+    name: "Luteal Phase",
+    days: "Days 17–28",
+    tagline: "Slow Down, Nourish & Reflect",
+    heroImage: lutealImg,
+    color: "bg-dc-lavender",
+    border: "border-dc-lavender-medium",
+    accent: "bg-dc-lavender-deep/20",
+    basicRituals: [
+      { emoji: "🧘", text: "Switch to gentle exercise — yoga, pilates, walking" },
+      { emoji: "🍫", text: "Dark chocolate — magnesium eases PMS and cravings" },
+      { emoji: "🫘", text: "Eat complex carbs — sweet potato, oats, lentils" },
+      { emoji: "😌", text: "Reduce commitments — honor your need to slow down" },
+      { emoji: "🛌", text: "Earlier bedtime — progesterone makes you sleepier" },
+      { emoji: "🥜", text: "Magnesium-rich foods — nuts, seeds, leafy greens" },
+      { emoji: "🚫", text: "Limit caffeine & alcohol — they worsen PMS symptoms" },
+      { emoji: "🧹", text: "Declutter your space — nesting instinct is real" },
+    ],
+    empoweringRituals: [
+      { emoji: "📓", text: "Reflect and review — journal about the month's progress" },
+      { emoji: "🕯️", text: "Evening rituals — candlelight, warm drinks, soft blankets" },
+      { emoji: "🎶", text: "Create a calming playlist — lo-fi, nature sounds, mantras" },
+      { emoji: "🧺", text: "Prepare for your period — stock up on comfort items" },
+      { emoji: "💭", text: "Practice letting go — release what no longer serves you" },
+      { emoji: "🎨", text: "Color or doodle — low-effort creativity soothes the mind" },
+      { emoji: "🤗", text: "Ask for help without guilt — vulnerability is strength" },
+      { emoji: "✨", text: "Affirmation: 'I honor my body's rhythm and wisdom'" },
+    ],
+    ayurvedicImage: ayurLutealImg,
+    ayurvedicRemedies: [
+      { emoji: "🌿", text: "Ashwagandha — adaptogen for stress & hormonal balance" },
+      { emoji: "🫚", text: "Ginger & cinnamon tea — warms and reduces bloating" },
+      { emoji: "💆", text: "Abhyanga — warm oil self-massage before bath" },
+      { emoji: "🍯", text: "Warm milk with nutmeg & cardamom — promotes deep sleep" },
+      { emoji: "🌙", text: "Chyawanprash — Ayurvedic jam for immunity & vitality" },
+      { emoji: "🪔", text: "Light a ghee lamp — calming evening ritual" },
+      { emoji: "🧂", text: "Black salt (Kala Namak) in water — reduces gas & bloating" },
+      { emoji: "🍃", text: "Dashamoola tea — traditional blend for Vata balance" },
+    ],
+  },
+];
+
+type SectionType = "basic" | "empowering" | "ayurvedic";
+
+const SectionToggle = ({ active, onChange }: { active: SectionType; onChange: (s: SectionType) => void }) => (
+  <div className="flex gap-1.5 p-1 bg-background/30 rounded-xl">
+    {([
+      { key: "basic" as SectionType, label: "🌿 Basic", },
+      { key: "empowering" as SectionType, label: "✨ Empowering" },
+      { key: "ayurvedic" as SectionType, label: "🕉️ Ayurvedic" },
+    ]).map(({ key, label }) => (
+      <button
+        key={key}
+        onClick={() => onChange(key)}
+        className={`flex-1 text-[10px] font-semibold py-2 px-2 rounded-lg transition-all ${
+          active === key
+            ? "bg-background shadow-sm text-foreground"
+            : "text-foreground/50"
+        }`}
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+);
+
+const TipCard = ({ tip, index }: { tip: Tip; index: number }) => (
+  <motion.div
+    className="flex items-start gap-2.5 bg-background/40 rounded-xl p-3"
+    initial={{ opacity: 0, y: 8 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: index * 0.03 }}
+  >
+    <span className="text-lg shrink-0 mt-0.5">{tip.emoji}</span>
+    <p className="text-xs text-foreground/80 leading-relaxed">{tip.text}</p>
+  </motion.div>
+);
+
+const HealthTipsSection = () => {
+  const [expandedPhase, setExpandedPhase] = useState<number | null>(0);
+  const [sectionType, setSectionType] = useState<Record<number, SectionType>>({});
+
+  const getSection = (idx: number) => sectionType[idx] || "basic";
+
+  return (
+    <div className="flex-1 overflow-y-auto pb-24">
+      <div className="px-5 pt-6 pb-2">
+        <h2 className="dc-heading text-lg font-semibold">Health Tips</h2>
+        <p className="text-xs text-muted-foreground mt-1">
+          Phase-wise rituals & Ayurvedic remedies for your cycle
+        </p>
+      </div>
+
+      <div className="px-4 space-y-3 pb-4 mt-2">
+        {phases.map((phase, i) => {
+          const isExpanded = expandedPhase === i;
+          const currentSection = getSection(i);
+
+          const tips =
+            currentSection === "basic"
+              ? phase.basicRituals
+              : currentSection === "empowering"
+              ? phase.empoweringRituals
+              : phase.ayurvedicRemedies;
+
+          const sectionImage =
+            currentSection === "ayurvedic" ? phase.ayurvedicImage : phase.heroImage;
+
+          return (
+            <motion.div
+              key={phase.name}
+              className={`${phase.color} rounded-2xl border ${phase.border} overflow-hidden`}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.08 }}
+            >
+              {/* Phase Header */}
+              <button
+                onClick={() => setExpandedPhase(isExpanded ? null : i)}
+                className="w-full text-left"
+              >
+                <div className="relative h-36 overflow-hidden rounded-t-2xl">
+                  <img
+                    src={sectionImage}
+                    alt={phase.name}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <div className="flex items-end justify-between">
+                      <div>
+                        <span className="text-[10px] font-bold text-white/70 uppercase tracking-wider">
+                          {phase.days}
+                        </span>
+                        <h3 className="font-bold text-white text-lg leading-tight drop-shadow-md">
+                          {phase.name}
+                        </h3>
+                        <p className="text-[11px] text-white/80 mt-0.5 italic">
+                          {phase.tagline}
+                        </p>
+                      </div>
+                      <motion.div
+                        animate={{ rotate: isExpanded ? 180 : 0 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <ChevronDown size={22} className="text-white drop-shadow-md" />
+                      </motion.div>
+                    </div>
+                  </div>
+                </div>
+              </button>
+
+              {/* Expandable Content */}
+              <AnimatePresence>
+                {isExpanded && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="p-4 space-y-3">
+                      <SectionToggle
+                        active={currentSection}
+                        onChange={(s) =>
+                          setSectionType((prev) => ({ ...prev, [i]: s }))
+                        }
+                      />
+
+                      {currentSection === "ayurvedic" && (
+                        <div className="rounded-xl overflow-hidden h-28">
+                          <img
+                            src={phase.ayurvedicImage}
+                            alt="Ayurvedic remedies"
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={currentSection}
+                          className="space-y-2"
+                          initial={{ opacity: 0, x: 10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -10 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          {tips.map((tip, j) => (
+                            <TipCard key={j} tip={tip} index={j} />
+                          ))}
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default HealthTipsSection;
