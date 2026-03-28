@@ -14,6 +14,7 @@ import { User } from "lucide-react";
 import DrCuterusLogo from "./DrCuterusLogo";
 import PeriodCalendar from "./PeriodCalendar";
 import InsightsSection from "./InsightsSection";
+import HealthTipsSection from "./HealthTipsSection";
 
 const CYCLE_LENGTH_DEFAULT = 28;
 
