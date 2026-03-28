@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CalendarDays, Lightbulb, Heart, MessageCircle, Settings,
-  Calendar, Info, Plus
+  Calendar, Info, Plus, CheckCircle
 } from "lucide-react";
-import { isSameDay } from "date-fns";
+import { isSameDay, differenceInCalendarDays, format } from "date-fns";
+import {
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
+  ReferenceLine, ResponsiveContainer, Label
+} from "recharts";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { User } from "lucide-react";
 import DrCuterusLogo from "./DrCuterusLogo";
