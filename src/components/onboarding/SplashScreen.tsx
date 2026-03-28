@@ -103,45 +103,63 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
         transition={{ duration: 1, ease: "easeOut" }}
         className="relative"
       >
-        <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+        <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
           <defs>
-            {/* Moon body gradient - white/lavender like the reference */}
-            <linearGradient id="moonBody" x1="30" y1="20" x2="100" y2="120" gradientUnits="userSpaceOnUse">
+            <linearGradient id="moonBody" x1="30" y1="20" x2="110" y2="130" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="hsl(0, 0%, 100%)" />
-              <stop offset="40%" stopColor="hsl(280, 40%, 92%)" />
-              <stop offset="100%" stopColor="hsl(300, 30%, 88%)" />
+              <stop offset="35%" stopColor="hsl(270, 50%, 95%)" />
+              <stop offset="70%" stopColor="hsl(280, 40%, 90%)" />
+              <stop offset="100%" stopColor="hsl(300, 35%, 88%)" />
             </linearGradient>
-            {/* Glow filter */}
-            <filter id="moonGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+            <filter id="moonGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>
-            {/* Outer glow only */}
-            <filter id="outerGlow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="12" />
+            <filter id="outerGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="18" />
+            </filter>
+            <filter id="strongGlow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="10" />
             </filter>
           </defs>
 
-          {/* Outer white glow behind moon */}
+          {/* Wide soft outer glow */}
           <path
-            d="M 85 18 A 52 52 0 1 0 85 122 A 40 40 0 1 1 85 18 Z"
+            d="M 90 15 A 58 58 0 1 0 90 145 A 44 44 0 1 1 90 15 Z"
             fill="white"
-            opacity="0.4"
+            opacity="0.35"
             filter="url(#outerGlow)"
+          />
+
+          {/* Medium glow layer */}
+          <path
+            d="M 90 15 A 58 58 0 1 0 90 145 A 44 44 0 1 1 90 15 Z"
+            fill="white"
+            opacity="0.5"
+            filter="url(#strongGlow)"
           />
 
           {/* Main crescent shape */}
           <path
-            d="M 85 18 A 52 52 0 1 0 85 122 A 40 40 0 1 1 85 18 Z"
+            d="M 90 15 A 58 58 0 1 0 90 145 A 44 44 0 1 1 90 15 Z"
             fill="url(#moonBody)"
             filter="url(#moonGlow)"
           />
 
-          {/* Surface texture dots */}
-          <circle cx="45" cy="55" r="3" fill="hsl(280, 20%, 85%)" opacity="0.3" />
-          <circle cx="55" cy="80" r="4" fill="hsl(280, 20%, 85%)" opacity="0.2" />
-          <circle cx="38" cy="72" r="2" fill="hsl(280, 20%, 85%)" opacity="0.25" />
-          <circle cx="60" cy="45" r="2.5" fill="hsl(280, 20%, 85%)" opacity="0.2" />
+          {/* Inner highlight edge */}
+          <path
+            d="M 90 15 A 58 58 0 1 0 90 145 A 44 44 0 1 1 90 15 Z"
+            fill="none"
+            stroke="white"
+            strokeWidth="1"
+            opacity="0.6"
+          />
+
+          {/* Surface texture */}
+          <circle cx="48" cy="60" r="3.5" fill="hsl(280, 25%, 88%)" opacity="0.25" />
+          <circle cx="58" cy="88" r="4.5" fill="hsl(280, 25%, 88%)" opacity="0.18" />
+          <circle cx="40" cy="78" r="2.5" fill="hsl(280, 25%, 88%)" opacity="0.2" />
+          <circle cx="65" cy="48" r="2" fill="hsl(280, 25%, 88%)" opacity="0.15" />
         </svg>
 
         {/* Breathing glow ring */}
