@@ -6,6 +6,7 @@ const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
   const today = new Date();
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [dontRemember, setDontRemember] = useState(false);
+  const [viewMonth, setViewMonth] = useState(today.getMonth());
   const [viewYear, setViewYear] = useState(today.getFullYear());
 
   // Allow 12 months back and 2 months forward
