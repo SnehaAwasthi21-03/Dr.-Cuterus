@@ -1,0 +1,294 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+
+import pcosImg from "@/assets/health/pcos.jpg";
+import dischargeImg from "@/assets/health/discharge.jpg";
+import fibroidsImg from "@/assets/health/fibroids.jpg";
+import heavyImg from "@/assets/health/heavy-periods.jpg";
+import absentImg from "@/assets/health/absent-periods.jpg";
+import contraceptionImg from "@/assets/health/contraception.jpg";
+import sexualImg from "@/assets/health/sexual-wellness.jpg";
+import hygieneImg from "@/assets/health/hygiene.jpg";
+import nutritionImg from "@/assets/health/nutrition.jpg";
+import menopauseImg from "@/assets/health/menopause.jpg";
+import doctorImg from "@/assets/health/doctor.jpg";
+
+interface TopicItem {
+  emoji: string;
+  text: string;
+}
+
+interface HealthTopic {
+  title: string;
+  image: string;
+  color: string;
+  border: string;
+  headerEmoji: string;
+  items: TopicItem[];
+}
+
+const topics: HealthTopic[] = [
+  {
+    title: "PCOD / PCOS",
+    image: pcosImg,
+    color: "bg-dc-lavender",
+    border: "border-dc-lavender-medium",
+    headerEmoji: "🔬",
+    items: [
+      { emoji: "🔄", text: "Irregular or missed periods due to hormonal imbalance" },
+      { emoji: "⚖️", text: "Unexplained weight gain, especially around the belly" },
+      { emoji: "😣", text: "Acne, oily skin, and excess facial or body hair (hirsutism)" },
+      { emoji: "🥚", text: "Ovaries develop small fluid-filled sacs (cysts)" },
+      { emoji: "🩸", text: "Can cause heavy bleeding when periods do occur" },
+      { emoji: "🍽️", text: "Insulin resistance is common — diet & exercise help manage it" },
+      { emoji: "💊", text: "Treatment includes hormonal pills, metformin & lifestyle changes" },
+      { emoji: "👩‍⚕️", text: "Affects 1 in 10 women — early diagnosis is key" },
+    ],
+  },
+  {
+    title: "Discharge & Types",
+    image: dischargeImg,
+    color: "bg-dc-peach",
+    border: "border-dc-pink-medium",
+    headerEmoji: "💧",
+    items: [
+      { emoji: "⚪", text: "White & thick — normal before/after period (progesterone phase)" },
+      { emoji: "🫧", text: "Clear & stretchy — fertile window, indicates ovulation" },
+      { emoji: "🟡", text: "Yellow/green with odor — possible infection (see a doctor)" },
+      { emoji: "🟤", text: "Brown discharge — old blood, common at start/end of period" },
+      { emoji: "🩸", text: "Pink discharge — light bleeding, implantation or hormonal shifts" },
+      { emoji: "🧼", text: "Cottage cheese texture — may indicate yeast infection" },
+      { emoji: "🐟", text: "Fishy smell with gray discharge — could be Bacterial Vaginosis" },
+      { emoji: "✅", text: "Discharge is normal! It keeps the vagina clean & healthy" },
+    ],
+  },
+  {
+    title: "Uterine Fibroids",
+    image: fibroidsImg,
+    color: "bg-dc-pink",
+    border: "border-dc-pink-medium",
+    headerEmoji: "🔴",
+    items: [
+      { emoji: "🧬", text: "Non-cancerous growths in or on the uterus wall" },
+      { emoji: "🩸", text: "Can cause very heavy or prolonged menstrual bleeding" },
+      { emoji: "😖", text: "Pelvic pain, pressure, and frequent urination" },
+      { emoji: "📏", text: "Range from tiny seedlings to large masses" },
+      { emoji: "👶", text: "May affect fertility or cause complications in pregnancy" },
+      { emoji: "💊", text: "Managed with medication, hormonal therapy or surgery" },
+    ],
+  },
+  {
+    title: "Heavy Periods",
+    image: heavyImg,
+    color: "bg-dc-pink",
+    border: "border-dc-coral",
+    headerEmoji: "🩸",
+    items: [
+      { emoji: "⏱️", text: "Bleeding lasting more than 7 days is considered heavy" },
+      { emoji: "🔄", text: "Soaking through a pad/tampon every 1-2 hours" },
+      { emoji: "🫧", text: "Passing blood clots larger than a coin" },
+      { emoji: "😴", text: "Can cause fatigue, dizziness, and anemia (low iron)" },
+      { emoji: "⚠️", text: "Causes include fibroids, PCOS, thyroid issues, or clotting disorders" },
+      { emoji: "🍎", text: "Iron-rich foods and supplements help manage anemia" },
+      { emoji: "💊", text: "Hormonal treatments, IUDs, or surgery may help" },
+      { emoji: "👩‍⚕️", text: "Always consult a doctor if bleeding disrupts daily life" },
+    ],
+  },
+  {
+    title: "Absent Periods",
+    image: absentImg,
+    color: "bg-dc-lavender",
+    border: "border-dc-lavender-deep",
+    headerEmoji: "❌",
+    items: [
+      { emoji: "🤰", text: "First rule out pregnancy — the most common cause" },
+      { emoji: "⚖️", text: "Extreme weight loss, stress, or over-exercising can stop periods" },
+      { emoji: "🧠", text: "Hypothalamic amenorrhea — brain signals to ovaries are disrupted" },
+      { emoji: "🦋", text: "Thyroid disorders (hypo/hyperthyroidism) affect cycles" },
+      { emoji: "💊", text: "Certain medications or birth control may suppress periods" },
+      { emoji: "🩺", text: "Missing 3+ periods in a row (amenorrhea) needs medical evaluation" },
+    ],
+  },
+  {
+    title: "Contraception",
+    image: contraceptionImg,
+    color: "bg-dc-teal-light",
+    border: "border-dc-teal",
+    headerEmoji: "💊",
+    items: [
+      { emoji: "💊", text: "Birth control pills — taken daily, regulate hormones & periods" },
+      { emoji: "🔗", text: "IUD (Copper/Hormonal) — long-term, placed inside the uterus" },
+      { emoji: "💉", text: "Depo shot — injection every 3 months" },
+      { emoji: "🩹", text: "Patch — worn on skin, changed weekly" },
+      { emoji: "🛡️", text: "Condoms — also protect against STIs" },
+      { emoji: "📅", text: "Fertility awareness — tracking ovulation (less reliable)" },
+      { emoji: "⚡", text: "Emergency contraception — within 72 hours of unprotected sex" },
+      { emoji: "👩‍⚕️", text: "Consult a doctor to find the best method for you" },
+    ],
+  },
+  {
+    title: "Sexual Wellness",
+    image: sexualImg,
+    color: "bg-dc-peach",
+    border: "border-dc-pink-medium",
+    headerEmoji: "💕",
+    items: [
+      { emoji: "🛡️", text: "Use protection — condoms prevent STIs and pregnancy" },
+      { emoji: "🩸", text: "Sex during period is safe — may relieve cramps" },
+      { emoji: "💧", text: "Vaginal dryness is normal — use water-based lubricants" },
+      { emoji: "😣", text: "Pain during sex (dyspareunia) — don't ignore it, see a doctor" },
+      { emoji: "🧼", text: "Urinate after sex to reduce UTI risk" },
+      { emoji: "🗣️", text: "Open communication with partner about comfort & consent" },
+      { emoji: "🩺", text: "Regular STI screenings are important for sexual health" },
+    ],
+  },
+  {
+    title: "Menstrual Hygiene",
+    image: hygieneImg,
+    color: "bg-dc-pink",
+    border: "border-dc-pink-medium",
+    headerEmoji: "🧼",
+    items: [
+      { emoji: "🩹", text: "Change pads every 4-6 hours to prevent bacterial growth" },
+      { emoji: "🫧", text: "Tampons should be changed every 4-8 hours (avoid TSS risk)" },
+      { emoji: "🥤", text: "Menstrual cups — reusable, eco-friendly, lasts up to 12 hours" },
+      { emoji: "🩲", text: "Period underwear — comfortable backup or standalone option" },
+      { emoji: "🚿", text: "Wash genital area with plain water — avoid scented products" },
+      { emoji: "🚫", text: "Never use douches or vaginal deodorants — they disrupt pH" },
+      { emoji: "🗑️", text: "Dispose of products hygienically — wrap and bin, never flush" },
+    ],
+  },
+  {
+    title: "Nutrition & Lifestyle",
+    image: nutritionImg,
+    color: "bg-dc-teal-light",
+    border: "border-dc-teal",
+    headerEmoji: "🥗",
+    items: [
+      { emoji: "🥬", text: "Iron-rich foods (spinach, lentils) combat period-related anemia" },
+      { emoji: "🐟", text: "Omega-3 fatty acids (fish, flaxseed) reduce inflammation & cramps" },
+      { emoji: "🍫", text: "Dark chocolate — magnesium helps with cramps & mood" },
+      { emoji: "💧", text: "Stay hydrated — water reduces bloating and headaches" },
+      { emoji: "🏃‍♀️", text: "Light exercise (yoga, walking) eases cramps & boosts mood" },
+      { emoji: "😴", text: "Sleep 7-9 hours — poor sleep worsens PMS symptoms" },
+      { emoji: "☕", text: "Limit caffeine & salt — they increase bloating & breast tenderness" },
+      { emoji: "🧘", text: "Stress management (meditation) helps regulate hormones" },
+    ],
+  },
+  {
+    title: "Menopause",
+    image: menopauseImg,
+    color: "bg-dc-lavender",
+    border: "border-dc-lavender-medium",
+    headerEmoji: "🌸",
+    items: [
+      { emoji: "📅", text: "Menopause = no periods for 12 consecutive months (avg age 51)" },
+      { emoji: "🔥", text: "Hot flashes & night sweats are the most common symptoms" },
+      { emoji: "😴", text: "Sleep disturbances and mood changes are very common" },
+      { emoji: "🦴", text: "Bone density decreases — increased risk of osteoporosis" },
+      { emoji: "💧", text: "Vaginal dryness and decreased libido may occur" },
+      { emoji: "🔄", text: "Perimenopause (transition) can last 4-8 years before menopause" },
+      { emoji: "💊", text: "HRT (Hormone Replacement Therapy) helps manage severe symptoms" },
+      { emoji: "🏋️‍♀️", text: "Weight-bearing exercise & calcium protect bone health" },
+    ],
+  },
+  {
+    title: "When to See a Doctor",
+    image: doctorImg,
+    color: "bg-dc-pink",
+    border: "border-dc-coral",
+    headerEmoji: "🩺",
+    items: [
+      { emoji: "🔴", text: "Periods lasting more than 8 days or extremely heavy flow" },
+      { emoji: "❌", text: "Missing 3+ periods in a row (not pregnant)" },
+      { emoji: "😖", text: "Severe pain that doesn't improve with OTC painkillers" },
+      { emoji: "🩸", text: "Bleeding between periods or after sex" },
+      { emoji: "🟡", text: "Unusual discharge with strong odor or color changes" },
+      { emoji: "🔄", text: "Sudden changes in cycle length or flow pattern" },
+      { emoji: "🤒", text: "Fever, chills, or nausea during your period" },
+      { emoji: "💊", text: "If symptoms significantly affect your daily life or mental health" },
+    ],
+  },
+];
+
+const HealthKnowledgeSection = () => {
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+
+  return (
+    <div className="px-4 space-y-3 pb-4">
+      {topics.map((topic, i) => {
+        const isExpanded = expandedIndex === i;
+        return (
+          <motion.div
+            key={topic.title}
+            className={`${topic.color} rounded-2xl border ${topic.border} overflow-hidden`}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.04 }}
+          >
+            {/* Header with image */}
+            <button
+              onClick={() => setExpandedIndex(isExpanded ? null : i)}
+              className="w-full text-left"
+            >
+              <div className="relative h-32 overflow-hidden rounded-t-2xl">
+                <img
+                  src={topic.image}
+                  alt={topic.title}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-3 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl">{topic.headerEmoji}</span>
+                    <h4 className="font-bold text-white text-base drop-shadow-md">
+                      {topic.title}
+                    </h4>
+                  </div>
+                  <motion.div
+                    animate={{ rotate: isExpanded ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <ChevronDown size={20} className="text-white drop-shadow-md" />
+                  </motion.div>
+                </div>
+              </div>
+            </button>
+
+            {/* Expandable content */}
+            <AnimatePresence>
+              {isExpanded && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="overflow-hidden"
+                >
+                  <div className="p-4 space-y-2.5">
+                    {topic.items.map((item, j) => (
+                      <motion.div
+                        key={j}
+                        className="flex items-start gap-2.5 bg-background/40 rounded-xl p-3"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: j * 0.04 }}
+                      >
+                        <span className="text-lg shrink-0 mt-0.5">{item.emoji}</span>
+                        <p className="text-xs text-foreground/80 leading-relaxed">{item.text}</p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+};
+
+export default HealthKnowledgeSection;
