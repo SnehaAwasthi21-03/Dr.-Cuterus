@@ -188,6 +188,16 @@ const NAV_ITEMS = [
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState("Today");
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [periodDates, setPeriodDates] = useState<Date[]>([]);
+
+  const togglePeriodDate = (date: Date) => {
+    setPeriodDates((prev) =>
+      prev.some((d) => isSameDay(d, date))
+        ? prev.filter((d) => !isSameDay(d, date))
+        : [...prev, date]
+    );
+  };
 
   return (
     <div className="min-h-screen dc-gradient-warm flex flex-col">
@@ -200,10 +210,17 @@ const Dashboard = () => {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.2 }}
         >
-          {activeTab === "Today" && <TodaySection />}
+          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} />}
           {activeTab !== "Today" && <PlaceholderSection title={activeTab} />}
         </motion.div>
       </AnimatePresence>
+
+      <PeriodCalendar
+        open={calendarOpen}
+        onClose={() => setCalendarOpen(false)}
+        periodDates={periodDates}
+        onTogglePeriodDate={togglePeriodDate}
+      />
 
       {/* Bottom Navigation */}
       <div className="fixed bottom-0 left-0 right-0 dc-glass-strong border-t border-white/30 z-50">
