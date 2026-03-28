@@ -128,7 +128,7 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
             </linearGradient>
             <mask id="crescentMask">
               <rect width="220" height="220" fill="white" />
-              <circle cx="140" cy="95" r="62" fill="black" />
+              <circle cx="130" cy="100" r="65" fill="black" />
             </mask>
             <filter id="outerGlow" x="-100%" y="-100%" width="300%" height="300%">
               <feGaussianBlur in="SourceGraphic" stdDeviation="16" />
