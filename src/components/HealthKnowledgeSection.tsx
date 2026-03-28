@@ -13,6 +13,9 @@ import hygieneImg from "@/assets/health/hygiene.jpg";
 import nutritionImg from "@/assets/health/nutrition.jpg";
 import menopauseImg from "@/assets/health/menopause.jpg";
 import doctorImg from "@/assets/health/doctor.jpg";
+import yeastImg from "@/assets/health/yeast-infection.jpg";
+import utisImg from "@/assets/health/utis.jpg";
+import bvImg from "@/assets/health/bv.jpg";
 
 interface TopicItem {
   emoji: string;
