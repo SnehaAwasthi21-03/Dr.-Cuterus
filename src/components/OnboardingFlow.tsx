@@ -9,7 +9,7 @@ import BirthYearScreen from "./onboarding/BirthYearScreen";
 import GoalsScreen from "./onboarding/GoalsScreen";
 import HelpScreen from "./onboarding/HelpScreen";
 import GotItScreen from "./onboarding/GotItScreen";
-import CyclePhaseScreen from "./onboarding/CyclePhaseScreen";
+
 import PeriodFeelingsScreen from "./onboarding/PeriodFeelingsScreen";
 import CycleMoodScreen from "./onboarding/CycleMoodScreen";
 import RegularPeriodsScreen from "./onboarding/RegularPeriodsScreen";
