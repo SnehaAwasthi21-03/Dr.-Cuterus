@@ -13,6 +13,9 @@ import hygieneImg from "@/assets/health/hygiene.jpg";
 import nutritionImg from "@/assets/health/nutrition.jpg";
 import menopauseImg from "@/assets/health/menopause.jpg";
 import doctorImg from "@/assets/health/doctor.jpg";
+import yeastImg from "@/assets/health/yeast-infection.jpg";
+import utisImg from "@/assets/health/utis.jpg";
+import bvImg from "@/assets/health/bv.jpg";
 
 interface TopicItem {
   emoji: string;
@@ -208,6 +211,57 @@ const topics: HealthTopic[] = [
       { emoji: "🔄", text: "Sudden changes in cycle length or flow pattern" },
       { emoji: "🤒", text: "Fever, chills, or nausea during your period" },
       { emoji: "💊", text: "If symptoms significantly affect your daily life or mental health" },
+    ],
+  },
+  {
+    title: "Yeast Infections",
+    image: yeastImg,
+    color: "bg-dc-peach",
+    border: "border-dc-pink-medium",
+    headerEmoji: "🍞",
+    items: [
+      { emoji: "🔬", text: "Caused by overgrowth of Candida fungus in the vagina" },
+      { emoji: "🔥", text: "Itching, burning, and irritation around the vulva" },
+      { emoji: "⚪", text: "Thick, white, cottage cheese-like discharge (usually odorless)" },
+      { emoji: "😖", text: "Pain or burning during urination or intercourse" },
+      { emoji: "💊", text: "Treated with antifungal creams, suppositories, or oral medication" },
+      { emoji: "🍬", text: "High sugar diets and antibiotics can trigger yeast infections" },
+      { emoji: "👗", text: "Wear breathable cotton underwear and avoid tight clothing" },
+      { emoji: "🔄", text: "Recurring infections (4+ per year) need medical evaluation" },
+    ],
+  },
+  {
+    title: "Urinary Tract Infections (UTIs)",
+    image: utisImg,
+    color: "bg-dc-teal-light",
+    border: "border-dc-teal",
+    headerEmoji: "💦",
+    items: [
+      { emoji: "🔥", text: "Burning or stinging sensation when urinating" },
+      { emoji: "🚽", text: "Frequent urge to urinate, even when bladder is empty" },
+      { emoji: "🌡️", text: "Cloudy, dark, or strong-smelling urine" },
+      { emoji: "😖", text: "Pelvic pain or pressure in the lower abdomen" },
+      { emoji: "🦠", text: "Usually caused by E. coli bacteria entering the urethra" },
+      { emoji: "💧", text: "Drink plenty of water to flush out bacteria" },
+      { emoji: "🧼", text: "Wipe front to back and urinate after intercourse" },
+      { emoji: "💊", text: "Antibiotics are the standard treatment — don't delay" },
+    ],
+  },
+  {
+    title: "Bacterial Vaginosis (BV)",
+    image: bvImg,
+    color: "bg-dc-lavender",
+    border: "border-dc-lavender-deep",
+    headerEmoji: "🦠",
+    items: [
+      { emoji: "⚖️", text: "Caused by imbalance of natural vaginal bacteria" },
+      { emoji: "🐟", text: "Fishy odor, especially after intercourse" },
+      { emoji: "🩶", text: "Thin, grayish-white discharge" },
+      { emoji: "🔥", text: "May cause itching or burning (but often no symptoms)" },
+      { emoji: "💊", text: "Treated with antibiotics (metronidazole or clindamycin)" },
+      { emoji: "🚫", text: "Douching and scented products increase BV risk" },
+      { emoji: "🔄", text: "Can recur — probiotics may help maintain healthy flora" },
+      { emoji: "⚠️", text: "Untreated BV increases risk of STIs and pregnancy complications" },
     ],
   },
 ];
