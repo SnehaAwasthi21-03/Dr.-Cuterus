@@ -41,10 +41,10 @@ const ScrollPicker = ({ items, selected, onSelect, suffix, itemHeight = 56, visi
 
   const getItemStyle = (idx: number) => {
     const distance = Math.abs(idx - selectedIdx);
-    if (distance === 0) return { opacity: 1, scale: 1.3, fontWeight: 800 };
-    if (distance === 1) return { opacity: 0.45, scale: 1, fontWeight: 600 };
-    if (distance === 2) return { opacity: 0.25, scale: 0.9, fontWeight: 500 };
-    return { opacity: 0.12, scale: 0.8, fontWeight: 400 };
+    if (distance === 0) return { opacity: 1, scale: 1.35, fontWeight: 900 };
+    if (distance === 1) return { opacity: 0.35, scale: 0.95, fontWeight: 500 };
+    if (distance === 2) return { opacity: 0.18, scale: 0.85, fontWeight: 400 };
+    return { opacity: 0.08, scale: 0.75, fontWeight: 400 };
   };
 
   return (
@@ -105,10 +105,11 @@ const ScrollPicker = ({ items, selected, onSelect, suffix, itemHeight = 56, visi
                     opacity: s.opacity,
                     transform: `scale(${s.scale})`,
                     fontWeight: s.fontWeight,
-                    fontSize: isSelected ? "2rem" : "1.1rem",
+                    fontSize: isSelected ? "2.4rem" : "1rem",
                     color: isSelected ? "#1a1a2e" : "hsl(var(--muted-foreground))",
                     transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)",
-                    letterSpacing: isSelected ? "0.02em" : "0",
+                    letterSpacing: isSelected ? "0.04em" : "0",
+                    textShadow: isSelected ? "0 1px 2px rgba(0,0,0,0.08)" : "none",
                   }}
                 >
                   {item}
