@@ -7,6 +7,7 @@ import {
   ReferenceLine, ResponsiveContainer, Label
 } from "recharts";
 import HealthKnowledgeSection from "./HealthKnowledgeSection";
+import BacterialHealthSection from "./BacterialHealthSection";
 import LifeStagesSection from "./LifeStagesSection";
 import DischargeDecoderSection from "./DischargeDecoderSection";
 
