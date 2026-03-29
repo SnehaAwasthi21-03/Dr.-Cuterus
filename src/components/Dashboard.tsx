@@ -123,7 +123,7 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
           ].map(({ title, bg, emoji }) => (
             <motion.div
               key={title}
-              className={`flex-shrink-0 w-32 h-32 rounded-2xl p-3 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40`}
+              className={`h-32 rounded-2xl p-3 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40`}
               whileHover={{ scale: 1.03 }}
             >
               <p className="text-[10px] font-bold text-foreground leading-tight">{title}</p>
