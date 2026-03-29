@@ -266,13 +266,24 @@ const topics: HealthTopic[] = [
   },
 ];
 
-const HealthKnowledgeSection = () => {
+const HealthKnowledgeSection = ({ searchQuery = "" }: { searchQuery?: string }) => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+
+  const filtered = searchQuery
+    ? topics.filter(t =>
+        t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        t.items.some(item => item.text.toLowerCase().includes(searchQuery.toLowerCase()))
+      )
+    : topics;
 
   return (
     <div className="px-4 space-y-3 pb-4">
-      {topics.map((topic, i) => {
-        const isExpanded = expandedIndex === i;
+      {filtered.length === 0 && searchQuery && (
+        <p className="text-xs text-muted-foreground text-center py-4">No health topics match "{searchQuery}"</p>
+      )}
+      {filtered.map((topic, i) => {
+        const origIndex = topics.indexOf(topic);
+        const isExpanded = expandedIndex === origIndex;
         return (
           <motion.div
             key={topic.title}
@@ -283,7 +294,7 @@ const HealthKnowledgeSection = () => {
           >
             {/* Header with image */}
             <button
-              onClick={() => setExpandedIndex(isExpanded ? null : i)}
+              onClick={() => setExpandedIndex(isExpanded ? null : origIndex)}
               className="w-full text-left"
             >
               <div className="relative h-32 overflow-hidden rounded-t-2xl">

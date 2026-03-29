@@ -102,13 +102,25 @@ const stages: LifeStage[] = [
   },
 ];
 
-const LifeStagesSection = () => {
+const LifeStagesSection = ({ searchQuery = "" }: { searchQuery?: string }) => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+
+  const filtered = searchQuery
+    ? stages.filter(s =>
+        s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        s.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        s.items.some(item => item.text.toLowerCase().includes(searchQuery.toLowerCase()))
+      )
+    : stages;
 
   return (
     <div className="px-4 space-y-3 pb-4">
-      {stages.map((stage, i) => {
-        const isExpanded = expandedIndex === i;
+      {filtered.length === 0 && searchQuery && (
+        <p className="text-xs text-muted-foreground text-center py-4">No life stages match "{searchQuery}"</p>
+      )}
+      {filtered.map((stage, i) => {
+        const origIndex = stages.indexOf(stage);
+        const isExpanded = expandedIndex === origIndex;
         return (
           <motion.div
             key={stage.title}
@@ -118,7 +130,7 @@ const LifeStagesSection = () => {
             transition={{ delay: i * 0.05 }}
           >
             <button
-              onClick={() => setExpandedIndex(isExpanded ? null : i)}
+              onClick={() => setExpandedIndex(isExpanded ? null : origIndex)}
               className="w-full text-left"
             >
               <div className="relative h-36 overflow-hidden rounded-t-2xl">
