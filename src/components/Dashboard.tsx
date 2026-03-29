@@ -21,6 +21,7 @@ import { User } from "lucide-react";
 import DrCuterusLogo from "./DrCuterusLogo";
 import PeriodCalendar from "./PeriodCalendar";
 import InsightsSection from "./InsightsSection";
+import MessagesSection from "./MessagesSection";
 import HealthTipsSection from "./HealthTipsSection";
 
 const CYCLE_LENGTH_DEFAULT = 28;
@@ -365,7 +366,8 @@ const Dashboard = () => {
           {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} periodDates={periodDates} />}
           {activeTab === "Insights" && <InsightsSection periodDates={periodDates} />}
           {activeTab === "Health Tips" && <HealthTipsSection />}
-          {activeTab !== "Today" && activeTab !== "Insights" && activeTab !== "Health Tips" && <PlaceholderSection title={activeTab} />}
+          {activeTab === "Messages" && <MessagesSection />}
+          {activeTab !== "Today" && activeTab !== "Insights" && activeTab !== "Health Tips" && activeTab !== "Messages" && <PlaceholderSection title={activeTab} />}
         </motion.div>
       </AnimatePresence>
 
