@@ -291,12 +291,6 @@ const phases: PhaseData[] = [
   },
 ];
 
-import painReliefImg from "@/assets/tips/pain-relief.jpg";
-import hygieneEssImg from "@/assets/tips/hygiene-essentials.jpg";
-import nutritionPhasesImg from "@/assets/tips/nutrition-phases.jpg";
-import skinExMindImg from "@/assets/tips/skin-exercise-mind.jpg";
-import irregularImg from "@/assets/tips/irregular-periods.jpg";
-import seeDoctorImg from "@/assets/tips/see-doctor.jpg";
 
 const practicalTips: (PracticalTip & { image: string })[] = [
   {
