@@ -57,6 +57,28 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   
 
+  // Determine which sections match the search
+  const q = searchQuery.toLowerCase().trim();
+  const sectionMatches = useMemo(() => {
+    if (!q) return { cycles: true, knowledge: true, bacterial: true, discharge: true, lifeStages: true };
+    const keywords: Record<string, string[]> = {
+      cycles: ["cycle", "period", "trend", "length", "irregular", "normal", "variation"],
+      knowledge: ["menstrual", "hormone", "symptom", "nutrition", "hygiene", "fertility", "pregnancy", "sexual", "contraception", "menopause", "discharge", "pcos", "fibroid", "heavy", "absent", "doctor", "mental", "skin", "yeast", "uti", "bv", "basics"],
+      bacterial: ["bacteria", "intimate", "infection", "vaginal", "ph", "probiotic", "lactobacillus"],
+      discharge: ["discharge", "hygiene", "clean", "soap", "douche", "underwear"],
+      lifeStages: ["puberty", "teen", "pregnancy", "menopause", "postpartum", "aging", "life stage", "adolescent"],
+    };
+    return {
+      cycles: keywords.cycles.some(k => k.includes(q) || q.includes(k)),
+      knowledge: keywords.knowledge.some(k => k.includes(q) || q.includes(k)),
+      bacterial: keywords.bacterial.some(k => k.includes(q) || q.includes(k)),
+      discharge: keywords.discharge.some(k => k.includes(q) || q.includes(k)),
+      lifeStages: keywords.lifeStages.some(k => k.includes(q) || q.includes(k)),
+    };
+  }, [q]);
+
+  const anyMatch = !q || Object.values(sectionMatches).some(v => v);
+
   return (
     <div className="flex-1 overflow-y-auto pb-24">
       {/* Header with profile & search */}
@@ -76,10 +98,27 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
             />
           </div>
         </div>
+
+        {/* Section intro below search */}
+        <div className="mt-4">
+          <h2 className="text-xl font-extrabold tracking-tight dc-text-gradient leading-tight">Insights</h2>
+          <p className="text-[11px] text-muted-foreground mt-0.5 italic">
+            Your health knowledge hub — cycles, wellness & more ✨
+          </p>
+        </div>
+
+        {/* No results */}
+        {q && !anyMatch && (
+          <div className="mt-6 text-center py-8">
+            <p className="text-3xl mb-2">🔍</p>
+            <p className="text-sm font-semibold text-muted-foreground">No topics found for "{searchQuery}"</p>
+            <p className="text-xs text-muted-foreground mt-1">Try searching for cycles, hormones, discharge, hygiene...</p>
+          </div>
+        )}
       </div>
 
       {/* Cycle Data Section */}
-      {hasData && (
+      {hasData && (!q || sectionMatches.cycles) && (
         <>
           <motion.div
             className="mx-5 mt-2 dc-glass-strong rounded-2xl p-5"
@@ -177,22 +216,30 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
       )}
 
       {/* Health Knowledge Section */}
-
-      <HealthKnowledgeSection searchQuery={searchQuery} />
+      {(!q || sectionMatches.knowledge) && (
+        <HealthKnowledgeSection searchQuery={searchQuery} />
+      )}
 
       {/* Bacterial & Intimate Health */}
-      <BacterialHealthSection searchQuery={searchQuery} />
+      {(!q || sectionMatches.bacterial) && (
+        <BacterialHealthSection searchQuery={searchQuery} />
+      )}
 
       {/* Discharge Decoder */}
-      <DischargeDecoderSection />
+      {(!q || sectionMatches.discharge) && (
+        <DischargeDecoderSection />
+      )}
 
       {/* Life Stages Section */}
-      <div className="px-5 mt-6 mb-3">
-        <h3 className="dc-heading text-base font-semibold">Life Stages 🌿</h3>
-        <p className="text-xs text-muted-foreground mt-1">Understanding your body through every phase of life</p>
-      </div>
-
-      <LifeStagesSection searchQuery={searchQuery} />
+      {(!q || sectionMatches.lifeStages) && (
+        <>
+          <div className="px-5 mt-6 mb-3">
+            <h3 className="dc-heading text-base font-semibold">Life Stages 🌿</h3>
+            <p className="text-xs text-muted-foreground mt-1">Understanding your body through every phase of life</p>
+          </div>
+          <LifeStagesSection searchQuery={searchQuery} />
+        </>
+      )}
     </div>
   );
 };
