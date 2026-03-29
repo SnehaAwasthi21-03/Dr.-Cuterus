@@ -353,31 +353,6 @@ const practicalTips: PracticalTip[] = [
   },
 ];
 
-type SectionType = "basic" | "empowering" | "bodycare" | "ayurvedic";
-
-const SectionToggle = ({ active, onChange }: { active: SectionType; onChange: (s: SectionType) => void }) => (
-  <div className="flex gap-1 p-1 bg-background/30 rounded-xl">
-    {([
-      { key: "basic" as SectionType, label: "🌿 Rituals" },
-      { key: "empowering" as SectionType, label: "✨ Empower" },
-      { key: "bodycare" as SectionType, label: "🍽️ Body & Food" },
-      { key: "ayurvedic" as SectionType, label: "🕉️ Ayurveda" },
-    ]).map(({ key, label }) => (
-      <button
-        key={key}
-        onClick={() => onChange(key)}
-        className={`flex-1 text-[9px] font-semibold py-2 px-1.5 rounded-lg transition-all ${
-          active === key
-            ? "bg-background shadow-sm text-foreground"
-            : "text-foreground/50"
-        }`}
-      >
-        {label}
-      </button>
-    ))}
-  </div>
-);
-
 const TipCard = ({ tip, index }: { tip: Tip; index: number }) => (
   <motion.div
     className="flex items-start gap-2.5 bg-background/40 rounded-xl p-3"
@@ -390,12 +365,86 @@ const TipCard = ({ tip, index }: { tip: Tip; index: number }) => (
   </motion.div>
 );
 
+const AyurvedicCard = ({ phase }: { phase: PhaseData }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between p-3">
+        <div className="flex items-center gap-2">
+          <span className="text-lg">🕉️</span>
+          <h4 className="font-bold text-[11px] text-foreground">Ayurvedic Remedies</h4>
+          <span className="text-[9px] text-muted-foreground">({phase.ayurvedicRemedies.length})</span>
+        </div>
+        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+          <ChevronDown size={16} className="text-muted-foreground" />
+        </motion.div>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <div className="px-3 pb-3 space-y-1.5">
+              <div className="rounded-xl overflow-hidden h-24 mb-2">
+                <img src={phase.ayurvedicImage} alt="Ayurvedic" className="w-full h-full object-cover" loading="lazy" />
+              </div>
+              {phase.ayurvedicRemedies.map((tip, j) => (
+                <TipCard key={j} tip={tip} index={j} />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+const CategoryCard = ({ title, emoji, tips, bgClass }: { title: string; emoji: string; tips: Tip[]; bgClass: string }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <motion.div
+      className={`${bgClass} rounded-2xl overflow-hidden`}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between p-3">
+        <div className="flex items-center gap-2">
+          <span className="text-lg">{emoji}</span>
+          <h4 className="font-bold text-[11px] text-foreground">{title}</h4>
+          <span className="text-[9px] text-muted-foreground">({tips.length})</span>
+        </div>
+        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+          <ChevronDown size={16} className="text-muted-foreground" />
+        </motion.div>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <div className="px-3 pb-3 space-y-1.5">
+              {tips.map((tip, j) => (
+                <TipCard key={j} tip={tip} index={j} />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
+
 const HealthTipsSection = () => {
   const [expandedPhase, setExpandedPhase] = useState<number | null>(0);
-  const [sectionType, setSectionType] = useState<Record<number, SectionType>>({});
   const [expandedPractical, setExpandedPractical] = useState<number | null>(null);
-
-  const getSection = (idx: number) => sectionType[idx] || "basic";
 
   return (
     <div className="flex-1 overflow-y-auto pb-24">
@@ -410,19 +459,6 @@ const HealthTipsSection = () => {
       <div className="px-4 space-y-3 pb-4 mt-2">
         {phases.map((phase, i) => {
           const isExpanded = expandedPhase === i;
-          const currentSection = getSection(i);
-
-          const tips =
-            currentSection === "basic"
-              ? phase.basicRituals
-              : currentSection === "empowering"
-              ? phase.empoweringRituals
-              : currentSection === "ayurvedic"
-              ? phase.ayurvedicRemedies
-              : null; // bodycare handled separately
-
-          const sectionImage =
-            currentSection === "ayurvedic" ? phase.ayurvedicImage : phase.heroImage;
 
           return (
             <motion.div
@@ -439,7 +475,7 @@ const HealthTipsSection = () => {
               >
                 <div className="relative h-36 overflow-hidden rounded-t-2xl">
                   <img
-                    src={sectionImage}
+                    src={phase.heroImage}
                     alt={phase.name}
                     className="w-full h-full object-cover"
                     loading="lazy"
@@ -469,7 +505,7 @@ const HealthTipsSection = () => {
                 </div>
               </button>
 
-              {/* Expandable Content */}
+              {/* Expandable Content — All 4 categories as cards */}
               <AnimatePresence>
                 {isExpanded && (
                   <motion.div
@@ -479,71 +515,38 @@ const HealthTipsSection = () => {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <div className="p-4 space-y-3">
-                      <SectionToggle
-                        active={currentSection}
-                        onChange={(s) =>
-                          setSectionType((prev) => ({ ...prev, [i]: s }))
-                        }
+                    <div className="p-3 space-y-2.5">
+                      <CategoryCard
+                        title="Rituals"
+                        emoji="🌿"
+                        tips={phase.basicRituals}
+                        bgClass="bg-background/30"
+                      />
+                      <CategoryCard
+                        title="Empowering"
+                        emoji="✨"
+                        tips={phase.empoweringRituals}
+                        bgClass="bg-background/30"
+                      />
+                      <CategoryCard
+                        title="Body Care, Hygiene & Food"
+                        emoji="🍽️"
+                        tips={[
+                          ...phase.bodyCareTips,
+                          ...phase.hygieneTips,
+                          ...phase.foodTips,
+                        ]}
+                        bgClass="bg-background/30"
                       />
 
-                      {currentSection === "ayurvedic" && (
-                        <div className="rounded-xl overflow-hidden h-28">
-                          <img
-                            src={phase.ayurvedicImage}
-                            alt="Ayurvedic remedies"
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                          />
-                        </div>
-                      )}
-
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={currentSection}
-                          className="space-y-2"
-                          initial={{ opacity: 0, x: 10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -10 }}
-                          transition={{ duration: 0.2 }}
-                        >
-                          {currentSection === "bodycare" ? (
-                            <>
-                              {/* Body Care */}
-                              <div className="mb-3">
-                                <p className="text-[10px] font-bold text-foreground/70 mb-2 flex items-center gap-1.5">
-                                  <span className="text-sm">💆</span> Body Care
-                                </p>
-                                {phase.bodyCareTips.map((tip, j) => (
-                                  <TipCard key={`bc-${j}`} tip={tip} index={j} />
-                                ))}
-                              </div>
-                              {/* Hygiene */}
-                              <div className="mb-3">
-                                <p className="text-[10px] font-bold text-foreground/70 mb-2 flex items-center gap-1.5">
-                                  <span className="text-sm">🧼</span> Hygiene
-                                </p>
-                                {phase.hygieneTips.map((tip, j) => (
-                                  <TipCard key={`hy-${j}`} tip={tip} index={j} />
-                                ))}
-                              </div>
-                              {/* Food Tips */}
-                              <div>
-                                <p className="text-[10px] font-bold text-foreground/70 mb-2 flex items-center gap-1.5">
-                                  <span className="text-sm">🍽️</span> Food Tips
-                                </p>
-                                {phase.foodTips.map((tip, j) => (
-                                  <TipCard key={`fd-${j}`} tip={tip} index={j} />
-                                ))}
-                              </div>
-                            </>
-                          ) : (
-                            tips?.map((tip, j) => (
-                              <TipCard key={j} tip={tip} index={j} />
-                            ))
-                          )}
-                        </motion.div>
-                      </AnimatePresence>
+                      {/* Ayurvedic with image */}
+                      <motion.div
+                        className="bg-background/30 rounded-2xl overflow-hidden"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                      >
+                        <AyurvedicCard phase={phase} />
+                      </motion.div>
                     </div>
                   </motion.div>
                 )}
