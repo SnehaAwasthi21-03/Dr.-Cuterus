@@ -464,7 +464,7 @@ const HealthTipsSection = () => {
       >
         <h3 className="font-bold text-base mb-2">🌸 Nurture Every Phase</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Your body changes through each cycle phase — and so should your care. Explore rituals, empowering practices, body & food guidance, and time-tested Ayurvedic remedies tailored to support you through every phase of your menstrual cycle.
+          Phase-wise rituals, body care, food tips & Ayurvedic remedies — curated for your cycle.
         </p>
         <div className="flex flex-wrap gap-2 mt-3">
           {["🌿 Rituals", "✨ Empower", "🍽️ Food", "🕉️ Ayurveda"].map(tag => (
