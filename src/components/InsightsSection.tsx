@@ -198,7 +198,7 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
         <p className="text-xs text-muted-foreground mt-1">Tap any topic to learn more</p>
       </div>
 
-      <HealthKnowledgeSection />
+      <HealthKnowledgeSection searchQuery={searchQuery} />
 
       {/* Life Stages Section */}
       <div className="px-5 mt-6 mb-3">
@@ -206,7 +206,7 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
         <p className="text-xs text-muted-foreground mt-1">Understanding your body through every phase of life</p>
       </div>
 
-      <LifeStagesSection />
+      <LifeStagesSection searchQuery={searchQuery} />
     </div>
   );
 };
