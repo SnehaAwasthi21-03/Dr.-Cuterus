@@ -464,7 +464,7 @@ const HealthTipsSection = () => {
       >
         <h3 className="font-bold text-base mb-2">🌸 Nurture Every Phase</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Phase-wise rituals, body care, food tips & Ayurvedic remedies — curated for your cycle.
+          Simple daily routines, self-care habits & wellness practices to help you feel your best every day.
         </p>
         <div className="flex flex-wrap gap-2 mt-3">
           {["🌿 Rituals", "✨ Empower", "🍽️ Food", "🕉️ Ayurveda"].map(tag => (
