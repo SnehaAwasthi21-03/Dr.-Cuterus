@@ -27,9 +27,12 @@ const SettingsSection = () => {
   const [partnerSync, setPartnerSync] = useState({
     enabled: false,
     partnerName: "",
+    partnerEmail: "",
+    syncCode: "DC-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
     shareSymptoms: true,
     shareMood: true,
     shareCycle: true,
+    shareNotifications: false,
   });
 
   const [darkMode, setDarkMode] = useState(false);
