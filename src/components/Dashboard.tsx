@@ -17,6 +17,7 @@ import {
   ReferenceLine, ResponsiveContainer, Label
 } from "recharts";
 import { Avatar, AvatarFallback } from "./ui/avatar";
+import SettingsSection from "./SettingsSection";
 import { User } from "lucide-react";
 import DrCuterusLogo from "./DrCuterusLogo";
 import PeriodCalendar from "./PeriodCalendar";
