@@ -4,6 +4,11 @@ import {
   CalendarDays, Lightbulb, Heart, MessageCircle, Settings,
   Calendar, Info, Plus, CheckCircle
 } from "lucide-react";
+import insightYoga from "@/assets/insight-yoga.png";
+import insightNutrition from "@/assets/insight-nutrition.png";
+import insightSleep from "@/assets/insight-sleep.png";
+import insightMeditation from "@/assets/insight-meditation.png";
+import insightHydration from "@/assets/insight-hydration.png";
 import { isSameDay, differenceInCalendarDays, format } from "date-fns";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -115,19 +120,23 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
             </div>
           </motion.div>
 
-          {/* Insight cards */}
+          {/* Insight cards with images */}
           {[
-            { title: "Mood & Energy Tracker", bg: "from-dc-lavender to-dc-pink", emoji: "🌸" },
-            { title: "Relationships and Mood Swings", bg: "from-dc-coral/30 to-dc-peach", emoji: "💫" },
-            { title: "Let's talk about discharge", bg: "from-dc-teal-light to-dc-lavender", emoji: "🦋" },
-          ].map(({ title, bg, emoji }) => (
+            { title: "Mood & Energy", bg: "from-dc-lavender to-dc-pink", img: insightYoga },
+            { title: "Mood Swings", bg: "from-dc-coral/30 to-dc-peach", img: insightMeditation },
+            { title: "Discharge Guide", bg: "from-dc-teal-light to-dc-lavender", img: insightHydration },
+            { title: "Sleep Quality", bg: "from-purple-100 to-dc-lavender", img: insightSleep },
+            { title: "Nutrition Tips", bg: "from-dc-peach to-dc-coral/30", img: insightNutrition },
+            { title: "Hydration", bg: "from-blue-100 to-dc-teal-light", img: insightHydration },
+            { title: "Mindfulness", bg: "from-dc-lavender to-purple-100", img: insightMeditation },
+          ].map(({ title, bg, img }) => (
             <motion.div
               key={title}
-              className={`h-32 rounded-2xl p-3 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40`}
+              className={`h-32 rounded-2xl p-2.5 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40 overflow-hidden relative`}
               whileHover={{ scale: 1.03 }}
             >
-              <p className="text-[10px] font-bold text-foreground leading-tight">{title}</p>
-              <span className="text-2xl self-end">{emoji}</span>
+              <p className="text-[10px] font-bold text-foreground leading-tight z-10">{title}</p>
+              <img src={img} alt={title} loading="lazy" className="absolute bottom-0 right-0 w-16 h-16 object-contain opacity-80" />
             </motion.div>
           ))}
         </div>
