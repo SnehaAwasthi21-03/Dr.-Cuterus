@@ -12,6 +12,8 @@ import safeHygieneImg from "@/assets/health/safe-hygiene.jpg";
 import doctorAlertImg from "@/assets/health/doctor-alert.jpg";
 import fibroidsBacterialImg from "@/assets/health/fibroids-bacterial.jpg";
 import heavyAbsentImg from "@/assets/health/heavy-absent.jpg";
+import pcosPcodImg from "@/assets/health/pcos-pcod.jpg";
+import contraceptionBacterialImg from "@/assets/health/contraception-bacterial.jpg";
 
 interface TopicItem {
   emoji: string;
