@@ -34,7 +34,7 @@ interface HealthTopic {
 
 const topics: HealthTopic[] = [
   {
-    title: "PCOD / PCOS",
+    \n    category: "Conditions & Disorders",
     image: pcosImg,
     color: "bg-dc-lavender",
     border: "border-dc-lavender-medium",
@@ -51,7 +51,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Discharge & Types",
+    \n    category: "Infections & Discharge",
     image: dischargeImg,
     color: "bg-dc-peach",
     border: "border-dc-pink-medium",
@@ -68,7 +68,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Uterine Fibroids",
+    \n    category: "Conditions & Disorders",
     image: fibroidsImg,
     color: "bg-dc-pink",
     border: "border-dc-pink-medium",
@@ -83,7 +83,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Heavy Periods",
+    \n    category: "Conditions & Disorders",
     image: heavyImg,
     color: "bg-dc-pink",
     border: "border-dc-coral",
@@ -100,7 +100,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Absent Periods",
+    \n    category: "Conditions & Disorders",
     image: absentImg,
     color: "bg-dc-lavender",
     border: "border-dc-lavender-deep",
@@ -115,7 +115,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Contraception",
+    \n    category: "Sexual & Reproductive Health",
     image: contraceptionImg,
     color: "bg-dc-teal-light",
     border: "border-dc-teal",
@@ -132,7 +132,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Sexual Wellness",
+    \n    category: "Sexual & Reproductive Health",
     image: sexualImg,
     color: "bg-dc-peach",
     border: "border-dc-pink-medium",
@@ -148,7 +148,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Menstrual Hygiene",
+    \n    category: "Wellness & Self-Care",
     image: hygieneImg,
     color: "bg-dc-pink",
     border: "border-dc-pink-medium",
@@ -164,7 +164,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Nutrition & Lifestyle",
+    \n    category: "Wellness & Self-Care",
     image: nutritionImg,
     color: "bg-dc-teal-light",
     border: "border-dc-teal",
@@ -181,7 +181,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Menopause",
+    \n    category: "Life Stages & Medical",
     image: menopauseImg,
     color: "bg-dc-lavender",
     border: "border-dc-lavender-medium",
@@ -198,7 +198,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "When to See a Doctor",
+    \n    category: "Life Stages & Medical",
     image: doctorImg,
     color: "bg-dc-pink",
     border: "border-dc-coral",
@@ -215,7 +215,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Yeast Infections",
+    \n    category: "Infections & Discharge",
     image: yeastImg,
     color: "bg-dc-peach",
     border: "border-dc-pink-medium",
@@ -232,7 +232,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Urinary Tract Infections (UTIs)",
+    \n    category: "Infections & Discharge",
     image: utisImg,
     color: "bg-dc-teal-light",
     border: "border-dc-teal",
@@ -249,7 +249,7 @@ const topics: HealthTopic[] = [
     ],
   },
   {
-    title: "Bacterial Vaginosis (BV)",
+    \n    category: "Infections & Discharge",
     image: bvImg,
     color: "bg-dc-lavender",
     border: "border-dc-lavender-deep",
