@@ -285,10 +285,18 @@ const phases: PhaseData[] = [
   },
 ];
 
-const practicalTips: PracticalTip[] = [
+import painReliefImg from "@/assets/tips/pain-relief.jpg";
+import hygieneEssImg from "@/assets/tips/hygiene-essentials.jpg";
+import nutritionPhasesImg from "@/assets/tips/nutrition-phases.jpg";
+import skinExMindImg from "@/assets/tips/skin-exercise-mind.jpg";
+import irregularImg from "@/assets/tips/irregular-periods.jpg";
+import seeDoctorImg from "@/assets/tips/see-doctor.jpg";
+
+const practicalTips: (PracticalTip & { image: string })[] = [
   {
     title: "Period Pain Relief",
     emoji: "🔥",
+    image: painReliefImg,
     tips: [
       { emoji: "🌡️", text: "Hot water bottle or heating pad on lower abdomen" },
       { emoji: "🚶‍♀️", text: "Gentle exercise — walking or light yoga" },
@@ -301,6 +309,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "Hygiene Essentials",
     emoji: "🧼",
+    image: hygieneEssImg,
     tips: [
       { emoji: "🩹", text: "Use pads, tampons, cups, or period underwear — whatever suits you" },
       { emoji: "🧴", text: "Always wash hands before & after changing products" },
@@ -312,6 +321,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "Nutrition Across Phases",
     emoji: "🥗",
+    image: nutritionPhasesImg,
     tips: [
       { emoji: "🍳", text: "Eat seasonal, home-cooked meals as much as possible" },
       { emoji: "💧", text: "Stay hydrated — at least 8 glasses of water daily" },
@@ -324,6 +334,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "Skin, Exercise & Mind",
     emoji: "🧠",
+    image: skinExMindImg,
     tips: [
       { emoji: "💧", text: "Skin: Hydrate internally & externally; use gentle products" },
       { emoji: "🏃‍♀️", text: "Exercise: Light → moderate → intense → gentle across phases" },
@@ -335,6 +346,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "Irregular Periods",
     emoji: "📅",
+    image: irregularImg,
     tips: [
       { emoji: "📊", text: "Track your cycle consistently — apps or a simple diary" },
       { emoji: "😰", text: "Common causes: stress, diet changes, hormonal shifts" },
@@ -346,6 +358,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "When to See a Doctor",
     emoji: "🩺",
+    image: seeDoctorImg,
     tips: [
       { emoji: "😖", text: "Periods are very painful and disrupt daily life" },
       { emoji: "📅", text: "Cycles shorter than 21 or longer than 35 days consistently" },
