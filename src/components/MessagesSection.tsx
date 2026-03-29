@@ -10,16 +10,18 @@ interface Message {
   time: string;
 }
 
-const QUICK_QUESTIONS = [
-  "Why is my period late?",
-  "How to reduce cramps?",
-  "What does discharge mean?",
-  "Tips for PMS relief",
-  "Foods to eat during period",
-  "How to track ovulation?",
-  "Is irregular cycle normal?",
-  "Best exercises for cramps",
-];
+const QA: Record<string, string> = {
+  "Why is my period late?": "Periods can be late due to stress, weight changes, hormonal imbalances, excessive exercise, or changes in routine. If you miss more than 3 cycles, it's best to consult a doctor. 💗",
+  "How to reduce cramps?": "Try a heating pad on your lower abdomen, gentle stretching or yoga, staying hydrated, and anti-inflammatory foods like ginger tea. Over-the-counter pain relief can also help. 🌸",
+  "What does discharge mean?": "Vaginal discharge is completely normal! Clear or white discharge is healthy. Changes in color, smell, or consistency may indicate an infection — consult your doctor if concerned. 🦋",
+  "Tips for PMS relief": "Stay active with light exercise, eat balanced meals rich in iron & magnesium, get enough sleep, reduce caffeine & salt, and practice mindfulness or deep breathing. 💆‍♀️",
+  "Foods to eat during period": "Iron-rich foods (spinach, lentils), omega-3s (salmon, walnuts), dark chocolate, bananas, ginger tea, and plenty of water help ease symptoms and replenish nutrients. 🥗",
+  "How to track ovulation?": "Track your basal body temperature each morning, monitor cervical mucus changes (clear & stretchy = fertile), or use ovulation test strips. Ovulation typically occurs 12-16 days before your next period. 📊",
+  "Is irregular cycle normal?": "Some irregularity is normal, especially during puberty, postpartum, or perimenopause. Cycles between 21-35 days are considered normal. Consistently irregular cycles should be discussed with a doctor. ✅",
+  "Best exercises for cramps": "Walking, gentle yoga (child's pose, cat-cow), swimming, and light stretching help increase blood flow and reduce cramp pain. Avoid intense workouts during heavy flow days. 🧘‍♀️",
+};
+
+const QUICK_QUESTIONS = Object.keys(QA);
 
 const MessagesSection = () => {
   const [messages, setMessages] = useState<Message[]>([
@@ -34,17 +36,19 @@ const MessagesSection = () => {
 
   const sendMessage = (text: string) => {
     if (!text.trim()) return;
+    const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     const userMsg: Message = {
       id: Date.now().toString(),
       role: "user",
       content: text.trim(),
-      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      time: now,
     };
+    const answer = QA[text.trim()] || "Great question! I'd recommend discussing this with your healthcare provider for personalized advice. In the meantime, keep tracking your symptoms — it really helps! 💕";
     const botMsg: Message = {
       id: (Date.now() + 1).toString(),
       role: "assistant",
-      content: "Thanks for your question! This feature will be connected to an AI assistant soon. Stay tuned! 💕",
-      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      content: answer,
+      time: now,
     };
     setMessages((prev) => [...prev, userMsg, botMsg]);
     setInput("");
