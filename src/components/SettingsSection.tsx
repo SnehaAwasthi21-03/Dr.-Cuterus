@@ -220,13 +220,43 @@ const SettingsSection = () => {
               />
             </div>
 
-            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">What to share</p>
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Partner's Email</label>
+              <input
+                type="email"
+                value={partnerSync.partnerEmail}
+                onChange={(e) => setPartnerSync((p) => ({ ...p, partnerEmail: e.target.value }))}
+                placeholder="partner@email.com"
+                className="w-full mt-1 bg-white/50 rounded-xl px-3 py-2 text-xs outline-none border border-white/30 focus:border-dc-pink-deep transition-colors placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Sync Code</label>
+              <div className="flex items-center gap-2 mt-1">
+                <div className="flex-1 bg-white/50 rounded-xl px-3 py-2 text-xs border border-white/30 font-mono tracking-widest text-center text-dc-pink-deep font-bold">
+                  {partnerSync.syncCode}
+                </div>
+                <button
+                  onClick={() => navigator.clipboard.writeText(partnerSync.syncCode)}
+                  className="px-3 py-2 rounded-xl bg-dc-pink/20 text-[10px] font-semibold text-dc-pink-deep"
+                >
+                  Copy
+                </button>
+              </div>
+              <p className="text-[9px] text-muted-foreground mt-1">Share this code with your partner to connect</p>
+            </div>
+
+            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider pt-1">What to share</p>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Calendar size={14} className="text-muted-foreground" />
-                  <p className="text-xs font-medium">Cycle Dates</p>
+                  <div>
+                    <p className="text-xs font-medium">Cycle Dates</p>
+                    <p className="text-[9px] text-muted-foreground">Period start, end & predictions</p>
+                  </div>
                 </div>
                 <Switch checked={partnerSync.shareCycle} onCheckedChange={(v) => setPartnerSync((p) => ({ ...p, shareCycle: v }))} />
               </div>
@@ -234,7 +264,10 @@ const SettingsSection = () => {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Heart size={14} className="text-muted-foreground" />
-                  <p className="text-xs font-medium">Mood Updates</p>
+                  <div>
+                    <p className="text-xs font-medium">Mood Updates</p>
+                    <p className="text-[9px] text-muted-foreground">Daily mood & energy levels</p>
+                  </div>
                 </div>
                 <Switch checked={partnerSync.shareMood} onCheckedChange={(v) => setPartnerSync((p) => ({ ...p, shareMood: v }))} />
               </div>
@@ -242,15 +275,38 @@ const SettingsSection = () => {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Shield size={14} className="text-muted-foreground" />
-                  <p className="text-xs font-medium">Symptoms</p>
+                  <div>
+                    <p className="text-xs font-medium">Symptoms</p>
+                    <p className="text-[9px] text-muted-foreground">Cramps, headaches & more</p>
+                  </div>
                 </div>
                 <Switch checked={partnerSync.shareSymptoms} onCheckedChange={(v) => setPartnerSync((p) => ({ ...p, shareSymptoms: v }))} />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Bell size={14} className="text-muted-foreground" />
+                  <div>
+                    <p className="text-xs font-medium">Notifications</p>
+                    <p className="text-[9px] text-muted-foreground">Alert partner about key dates</p>
+                  </div>
+                </div>
+                <Switch checked={partnerSync.shareNotifications} onCheckedChange={(v) => setPartnerSync((p) => ({ ...p, shareNotifications: v }))} />
               </div>
             </div>
 
             <button className="w-full mt-2 dc-btn-primary !rounded-xl !py-2.5 text-xs">
               Invite Partner
             </button>
+
+            {partnerSync.partnerName && (
+              <div className="flex items-center gap-2 pt-1">
+                <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                <p className="text-[10px] text-muted-foreground">
+                  Syncing with <span className="font-semibold text-foreground">{partnerSync.partnerName}</span>
+                </p>
+              </div>
+            )}
           </motion.div>
         )}
       </motion.div>
