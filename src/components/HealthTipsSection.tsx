@@ -462,17 +462,10 @@ const HealthTipsSection = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <h3 className="font-bold text-base mb-2">🌸 Nurture Every Phase</h3>
-        <p className="text-xs text-muted-foreground leading-relaxed">
+        <h3 className="text-lg font-extrabold tracking-tight dc-text-gradient">🌸 Nurture Every Phase</h3>
+        <p className="text-xs text-muted-foreground leading-relaxed mt-1">
           Simple daily routines, self-care habits & wellness practices to help you feel your best every day.
         </p>
-        <div className="flex flex-wrap gap-2 mt-3">
-          {["🌿 Rituals", "✨ Empower", "🍽️ Food", "🕉️ Ayurveda"].map(tag => (
-            <span key={tag} className="text-[9px] font-semibold px-2.5 py-1 rounded-full bg-dc-pink/30 text-dc-pink-deep">
-              {tag}
-            </span>
-          ))}
-        </div>
       </motion.div>
 
       {/* Phase Cards */}
