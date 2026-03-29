@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, User } from "lucide-react";
+import { Avatar, AvatarFallback } from "./ui/avatar";
 
 import menstrualImg from "@/assets/phases/menstrual.jpg";
 import follicularImg from "@/assets/phases/follicular.jpg";
@@ -440,12 +441,41 @@ const HealthTipsSection = () => {
 
   return (
     <div className="flex-1 overflow-y-auto pb-24">
-      <div className="px-5 pt-6 pb-2">
-        <h2 className="dc-heading text-lg font-semibold">Health Tips</h2>
-        <p className="text-xs text-muted-foreground mt-1">
-          Phase-wise rituals, body care, food tips & Ayurvedic remedies for your cycle
-        </p>
+      {/* Header with profile icon */}
+      <div className="flex items-center gap-3 px-5 pt-6 pb-4">
+        <Avatar className="w-10 h-10 border-2 border-dc-pink flex-shrink-0">
+          <AvatarFallback className="bg-dc-lavender">
+            <User size={18} className="text-dc-pink-deep" />
+          </AvatarFallback>
+        </Avatar>
+        <div className="flex-1">
+          <h2 className="dc-heading text-lg font-semibold leading-tight">Health Tips</h2>
+          <p className="text-[11px] text-muted-foreground mt-0.5">
+            Your personalised wellness guide
+          </p>
+        </div>
       </div>
+
+      {/* Intro card */}
+      <motion.div
+        className="mx-5 mb-5 dc-glass-strong rounded-2xl p-5 relative overflow-hidden"
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-dc-pink/20 blur-2xl" />
+        <div className="absolute -bottom-4 -left-4 w-16 h-16 rounded-full bg-dc-lavender/30 blur-xl" />
+        <h3 className="font-bold text-base mb-1.5 relative z-10">🌸 Nurture Every Phase</h3>
+        <p className="text-xs text-muted-foreground leading-relaxed relative z-10">
+          Discover phase-wise rituals, body care, nourishing food tips & ancient Ayurvedic remedies — curated just for your cycle.
+        </p>
+        <div className="flex gap-2 mt-3 relative z-10">
+          {["🌿 Rituals", "✨ Empower", "🍽️ Food", "🕉️ Ayurveda"].map(tag => (
+            <span key={tag} className="text-[9px] font-semibold px-2.5 py-1 rounded-full bg-dc-pink/30 text-dc-pink-deep">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </motion.div>
 
       {/* Phase Cards */}
       <div className="px-4 space-y-3 pb-4 mt-2">
