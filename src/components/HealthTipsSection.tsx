@@ -456,19 +456,17 @@ const HealthTipsSection = () => {
         </div>
       </div>
 
-      {/* Intro card */}
+      {/* Intro text */}
       <motion.div
-        className="mx-5 mb-5 dc-glass-strong rounded-2xl p-5 relative overflow-hidden"
-        initial={{ opacity: 0, y: 15 }}
+        className="mx-5 mb-5"
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-dc-pink/20 blur-2xl" />
-        <div className="absolute -bottom-4 -left-4 w-16 h-16 rounded-full bg-dc-lavender/30 blur-xl" />
-        <h3 className="font-bold text-base mb-1.5 relative z-10">🌸 Nurture Every Phase</h3>
-        <p className="text-xs text-muted-foreground leading-relaxed relative z-10">
-          Discover phase-wise rituals, body care, nourishing food tips & ancient Ayurvedic remedies — curated just for your cycle.
+        <h3 className="font-bold text-base mb-2">🌸 Nurture Every Phase</h3>
+        <p className="text-xs text-muted-foreground leading-relaxed">
+          Your body changes through each cycle phase — and so should your care. Explore rituals, empowering practices, body & food guidance, and time-tested Ayurvedic remedies tailored to support you through every phase of your menstrual cycle.
         </p>
-        <div className="flex gap-2 mt-3 relative z-10">
+        <div className="flex flex-wrap gap-2 mt-3">
           {["🌿 Rituals", "✨ Empower", "🍽️ Food", "🕉️ Ayurveda"].map(tag => (
             <span key={tag} className="text-[9px] font-semibold px-2.5 py-1 rounded-full bg-dc-pink/30 text-dc-pink-deep">
               {tag}
