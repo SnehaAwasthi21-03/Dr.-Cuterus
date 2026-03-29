@@ -449,9 +449,9 @@ const HealthTipsSection = () => {
           </AvatarFallback>
         </Avatar>
         <div className="flex-1">
-          <h2 className="dc-heading text-lg font-semibold leading-tight">Health Tips</h2>
-          <p className="text-[11px] text-muted-foreground mt-0.5">
-            Your personalised wellness guide
+          <h2 className="text-xl font-extrabold tracking-tight dc-text-gradient leading-tight">Health Tips</h2>
+          <p className="text-[11px] text-muted-foreground mt-0.5 italic">
+            Your personalised wellness guide ✨
           </p>
         </div>
       </div>
