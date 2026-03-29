@@ -356,7 +356,6 @@ const SettingsSection = () => {
 
         <div className="space-y-1">
           {[
-            { icon: Globe, label: "Language", value: "English" },
             { icon: Lock, label: "Privacy & Security", value: "" },
             { icon: HelpCircle, label: "Help & Support", value: "" },
           ].map(({ icon: Icon, label, value }) => (
