@@ -64,7 +64,7 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
             <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary/80 to-accent/60 flex items-center justify-center shadow-md">
               <User size={18} className="text-primary-foreground" />
             </div>
-            <h2 className="dc-heading text-lg font-semibold">Insights</h2>
+            
           </div>
           <button
             onClick={() => { setSearchOpen(!searchOpen); if (searchOpen) setSearchQuery(""); }}
@@ -193,10 +193,6 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
       )}
 
       {/* Health Knowledge Section */}
-      <div className="px-5 mt-6 mb-3">
-        <h3 className="dc-heading text-base font-semibold">Health Knowledge 💡</h3>
-        <p className="text-xs text-muted-foreground mt-1">Tap any topic to learn more</p>
-      </div>
 
       <HealthKnowledgeSection searchQuery={searchQuery} />
 
