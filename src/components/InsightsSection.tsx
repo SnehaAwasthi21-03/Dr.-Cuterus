@@ -7,6 +7,7 @@ import {
   ReferenceLine, ResponsiveContainer, Label
 } from "recharts";
 import HealthKnowledgeSection from "./HealthKnowledgeSection";
+import LifeStagesSection from "./LifeStagesSection";
 
 interface InsightsSectionProps {
   periodDates: Date[];
@@ -163,6 +164,14 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
       </div>
 
       <HealthKnowledgeSection />
+
+      {/* Life Stages Section */}
+      <div className="px-5 mt-6 mb-3">
+        <h3 className="dc-heading text-base font-semibold">Life Stages 🌿</h3>
+        <p className="text-xs text-muted-foreground mt-1">Understanding your body through every phase of life</p>
+      </div>
+
+      <LifeStagesSection />
     </div>
   );
 };
