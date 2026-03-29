@@ -353,6 +353,56 @@ const practicalTips: PracticalTip[] = [
   },
 ];
 
+const TipCard = ({ tip, index }: { tip: Tip; index: number }) => (
+  <motion.div
+    className="flex items-start gap-2.5 bg-background/40 rounded-xl p-3"
+    initial={{ opacity: 0, y: 8 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: index * 0.03 }}
+  >
+    <span className="text-lg shrink-0 mt-0.5">{tip.emoji}</span>
+    <p className="text-xs text-foreground/80 leading-relaxed">{tip.text}</p>
+  </motion.div>
+);
+
+const AyurvedicCard = ({ phase }: { phase: PhaseData }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between p-3">
+        <div className="flex items-center gap-2">
+          <span className="text-lg">🕉️</span>
+          <h4 className="font-bold text-[11px] text-foreground">Ayurvedic Remedies</h4>
+          <span className="text-[9px] text-muted-foreground">({phase.ayurvedicRemedies.length})</span>
+        </div>
+        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+          <ChevronDown size={16} className="text-muted-foreground" />
+        </motion.div>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <div className="px-3 pb-3 space-y-1.5">
+              <div className="rounded-xl overflow-hidden h-24 mb-2">
+                <img src={phase.ayurvedicImage} alt="Ayurvedic" className="w-full h-full object-cover" loading="lazy" />
+              </div>
+              {phase.ayurvedicRemedies.map((tip, j) => (
+                <TipCard key={j} tip={tip} index={j} />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
 const CategoryCard = ({ title, emoji, tips, bgClass }: { title: string; emoji: string; tips: Tip[]; bgClass: string }) => {
   const [open, setOpen] = useState(false);
   return (
