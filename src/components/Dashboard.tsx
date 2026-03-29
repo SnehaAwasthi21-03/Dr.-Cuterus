@@ -4,6 +4,11 @@ import {
   CalendarDays, Lightbulb, Heart, MessageCircle, Settings,
   Calendar, Info, Plus, CheckCircle
 } from "lucide-react";
+import insightYoga from "@/assets/insight-yoga.png";
+import insightNutrition from "@/assets/insight-nutrition.png";
+import insightSleep from "@/assets/insight-sleep.png";
+import insightMeditation from "@/assets/insight-meditation.png";
+import insightHydration from "@/assets/insight-hydration.png";
 import { isSameDay, differenceInCalendarDays, format } from "date-fns";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
