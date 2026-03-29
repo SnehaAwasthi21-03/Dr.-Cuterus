@@ -436,7 +436,7 @@ const ImageCategoryCard = ({ title, image, tips, extraImage }: { title: string; 
 
 const HealthTipsSection = () => {
   const [expandedPhase, setExpandedPhase] = useState<number | null>(0);
-  const [expandedPractical, setExpandedPractical] = useState<number | null>(null);
+  
 
   return (
     <div className="flex-1 overflow-y-auto pb-24">
