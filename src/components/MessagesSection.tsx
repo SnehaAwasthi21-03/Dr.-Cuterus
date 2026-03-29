@@ -99,7 +99,7 @@ const MessagesSection = () => {
       </div>
 
       {/* Quick Questions */}
-      {messages.length <= 2 && (
+      {true && (
         <div className="px-5 py-3">
           <p className="text-[10px] font-semibold text-muted-foreground mb-2">Quick questions</p>
           <div className="flex flex-wrap gap-2">
