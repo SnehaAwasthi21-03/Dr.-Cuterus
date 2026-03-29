@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle, Search, User, X } from "lucide-react";
+import { CheckCircle, Search, User } from "lucide-react";
 import { differenceInCalendarDays, format } from "date-fns";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -53,7 +53,7 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
 
   const hasData = sorted.length >= 2 && cycles.length > 0;
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
+  
 
   return (
     <div className="flex-1 overflow-y-auto pb-24">
