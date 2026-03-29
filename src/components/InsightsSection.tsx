@@ -8,6 +8,7 @@ import {
 } from "recharts";
 import HealthKnowledgeSection from "./HealthKnowledgeSection";
 import LifeStagesSection from "./LifeStagesSection";
+import DischargeDecoderSection from "./DischargeDecoderSection";
 
 interface InsightsSectionProps {
   periodDates: Date[];
