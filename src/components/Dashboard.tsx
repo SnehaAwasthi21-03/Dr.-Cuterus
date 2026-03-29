@@ -366,7 +366,8 @@ const Dashboard = () => {
           {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} periodDates={periodDates} />}
           {activeTab === "Insights" && <InsightsSection periodDates={periodDates} />}
           {activeTab === "Health Tips" && <HealthTipsSection />}
-          {activeTab !== "Today" && activeTab !== "Insights" && activeTab !== "Health Tips" && <PlaceholderSection title={activeTab} />}
+          {activeTab === "Messages" && <MessagesSection />}
+          {activeTab !== "Today" && activeTab !== "Insights" && activeTab !== "Health Tips" && activeTab !== "Messages" && <PlaceholderSection title={activeTab} />}
         </motion.div>
       </AnimatePresence>
 
