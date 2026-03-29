@@ -7,6 +7,7 @@ import {
   ReferenceLine, ResponsiveContainer, Label
 } from "recharts";
 import HealthKnowledgeSection from "./HealthKnowledgeSection";
+import BacterialHealthSection from "./BacterialHealthSection";
 import LifeStagesSection from "./LifeStagesSection";
 import DischargeDecoderSection from "./DischargeDecoderSection";
 
@@ -178,6 +179,9 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
       {/* Health Knowledge Section */}
 
       <HealthKnowledgeSection searchQuery={searchQuery} />
+
+      {/* Bacterial & Intimate Health */}
+      <BacterialHealthSection searchQuery={searchQuery} />
 
       {/* Discharge Decoder */}
       <DischargeDecoderSection />
