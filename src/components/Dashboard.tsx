@@ -103,7 +103,7 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
       {/* My Daily Insights */}
       <div className="mt-8 px-5">
         <h3 className="font-semibold text-base mb-4">My daily insights</h3>
-        <div className="flex gap-2.5 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
+        <div className="grid grid-cols-4 gap-2.5">
           {/* Log symptoms card */}
           <motion.div
             className="flex-shrink-0 w-28 h-32 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2"
