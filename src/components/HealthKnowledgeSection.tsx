@@ -280,14 +280,14 @@ const HealthKnowledgeSection = ({ searchQuery = "" }: { searchQuery?: string }) 
         <p className="text-xs text-muted-foreground text-center py-4">No health topics match "{searchQuery}"</p>
       )}
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3.5">
         {filtered.map((topic, i) => {
           const origIndex = topics.indexOf(topic);
           const isExpanded = expandedIndex === origIndex;
           return (
             <motion.div
               key={topic.title}
-              className={`rounded-2xl overflow-hidden ${isExpanded ? "col-span-3" : ""}`}
+              className={`rounded-2xl overflow-hidden ${isExpanded ? "col-span-2" : ""}`}
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.03 }}
