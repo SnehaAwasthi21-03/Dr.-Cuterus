@@ -4,11 +4,13 @@ import {
   CalendarDays, Lightbulb, Heart, MessageCircle, Settings,
   Calendar, Info, Plus, CheckCircle
 } from "lucide-react";
-import insightYoga from "@/assets/insight-yoga.png";
-import insightNutrition from "@/assets/insight-nutrition.png";
-import insightSleep from "@/assets/insight-sleep.png";
-import insightMeditation from "@/assets/insight-meditation.png";
-import insightHydration from "@/assets/insight-hydration.png";
+import cardMoodEnergy from "@/assets/card-mood-energy.jpg";
+import cardMoodSwings from "@/assets/card-mood-swings.jpg";
+import cardDischarge from "@/assets/card-discharge.jpg";
+import cardSleep from "@/assets/card-sleep.jpg";
+import cardNutrition from "@/assets/card-nutrition.jpg";
+import cardHydration from "@/assets/card-hydration.jpg";
+import cardMindfulness from "@/assets/card-mindfulness.jpg";
 import { isSameDay, differenceInCalendarDays, format } from "date-fns";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
