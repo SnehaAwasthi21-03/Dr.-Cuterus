@@ -10,6 +10,10 @@ import ayurMenstrualImg from "@/assets/phases/ayurveda-menstrual.jpg";
 import ayurFollicularImg from "@/assets/phases/ayurveda-follicular.jpg";
 import ayurOvulationImg from "@/assets/phases/ayurveda-ovulation.jpg";
 import ayurLutealImg from "@/assets/phases/ayurveda-luteal.jpg";
+import ritualsImg from "@/assets/tips/rituals.jpg";
+import empoweringImg from "@/assets/tips/empowering.jpg";
+import bodyfoodImg from "@/assets/tips/bodyfood.jpg";
+import ayurvedicImg from "@/assets/tips/ayurvedic.jpg";
 
 interface Tip {
   emoji: string;
