@@ -179,6 +179,9 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
 
       <HealthKnowledgeSection searchQuery={searchQuery} />
 
+      {/* Discharge Decoder */}
+      <DischargeDecoderSection />
+
       {/* Life Stages Section */}
       <div className="px-5 mt-6 mb-3">
         <h3 className="dc-heading text-base font-semibold">Life Stages 🌿</h3>
