@@ -396,7 +396,7 @@ const BacterialHealthSection = ({ searchQuery = "" }: { searchQuery?: string }) 
         <p className="text-xs text-muted-foreground text-center py-4">No topics match "{searchQuery}"</p>
       )}
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3.5">
         {filtered.map((topic, i) => {
           const origIndex = topics.indexOf(topic);
           const isExpanded = expandedIndex === origIndex;
