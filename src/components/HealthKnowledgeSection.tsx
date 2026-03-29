@@ -28,6 +28,7 @@ interface HealthTopic {
   color: string;
   border: string;
   headerEmoji: string;
+  category: string;
   items: TopicItem[];
 }
 
