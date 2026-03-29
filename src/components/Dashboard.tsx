@@ -4,11 +4,13 @@ import {
   CalendarDays, Lightbulb, Heart, MessageCircle, Settings,
   Calendar, Info, Plus, CheckCircle
 } from "lucide-react";
-import insightYoga from "@/assets/insight-yoga.png";
-import insightNutrition from "@/assets/insight-nutrition.png";
-import insightSleep from "@/assets/insight-sleep.png";
-import insightMeditation from "@/assets/insight-meditation.png";
-import insightHydration from "@/assets/insight-hydration.png";
+import cardMoodEnergy from "@/assets/card-mood-energy.jpg";
+import cardMoodSwings from "@/assets/card-mood-swings.jpg";
+import cardDischarge from "@/assets/card-discharge.jpg";
+import cardSleep from "@/assets/card-sleep.jpg";
+import cardNutrition from "@/assets/card-nutrition.jpg";
+import cardHydration from "@/assets/card-hydration.jpg";
+import cardMindfulness from "@/assets/card-mindfulness.jpg";
 import { isSameDay, differenceInCalendarDays, format } from "date-fns";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -122,21 +124,22 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
 
           {/* Insight cards with images */}
           {[
-            { title: "Mood & Energy", bg: "from-rose-100 to-pink-200", img: insightYoga },
-            { title: "Mood Swings", bg: "from-amber-100 to-orange-200", img: insightMeditation },
-            { title: "Discharge Guide", bg: "from-emerald-100 to-teal-200", img: insightHydration },
-            { title: "Sleep Quality", bg: "from-violet-100 to-purple-200", img: insightSleep },
-            { title: "Nutrition Tips", bg: "from-yellow-100 to-amber-200", img: insightNutrition },
-            { title: "Hydration", bg: "from-sky-100 to-blue-200", img: insightHydration },
-            { title: "Mindfulness", bg: "from-fuchsia-100 to-pink-200", img: insightMeditation },
-          ].map(({ title, bg, img }) => (
+            { title: "Mood & Energy", img: cardMoodEnergy },
+            { title: "Mood Swings", img: cardMoodSwings },
+            { title: "Discharge Guide", img: cardDischarge },
+            { title: "Sleep Quality", img: cardSleep },
+            { title: "Nutrition Tips", img: cardNutrition },
+            { title: "Hydration", img: cardHydration },
+            { title: "Mindfulness", img: cardMindfulness },
+          ].map(({ title, img }) => (
             <motion.div
               key={title}
-              className={`flex-shrink-0 w-32 h-32 rounded-2xl p-2.5 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40 overflow-hidden relative`}
+              className="flex-shrink-0 w-32 h-32 rounded-2xl overflow-hidden relative"
               whileHover={{ scale: 1.03 }}
             >
-              <p className="text-[10px] font-bold text-foreground leading-tight z-10">{title}</p>
-              <img src={img} alt={title} loading="lazy" className="absolute bottom-0 right-0 w-16 h-16 object-contain opacity-80" />
+              <img src={img} alt={title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+              <p className="absolute bottom-2 left-2.5 right-2 text-[10px] font-bold text-white leading-tight z-10">{title}</p>
             </motion.div>
           ))}
         </div>
