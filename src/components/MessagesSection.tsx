@@ -15,6 +15,10 @@ const QUICK_QUESTIONS = [
   "How to reduce cramps?",
   "What does discharge mean?",
   "Tips for PMS relief",
+  "Foods to eat during period",
+  "How to track ovulation?",
+  "Is irregular cycle normal?",
+  "Best exercises for cramps",
 ];
 
 const MessagesSection = () => {
