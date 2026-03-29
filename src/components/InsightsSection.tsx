@@ -8,6 +8,7 @@ import {
 } from "recharts";
 import HealthKnowledgeSection from "./HealthKnowledgeSection";
 import LifeStagesSection from "./LifeStagesSection";
+import DischargeDecoderSection from "./DischargeDecoderSection";
 
 interface InsightsSectionProps {
   periodDates: Date[];
@@ -177,6 +178,9 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
       {/* Health Knowledge Section */}
 
       <HealthKnowledgeSection searchQuery={searchQuery} />
+
+      {/* Discharge Decoder */}
+      <DischargeDecoderSection />
 
       {/* Life Stages Section */}
       <div className="px-5 mt-6 mb-3">
