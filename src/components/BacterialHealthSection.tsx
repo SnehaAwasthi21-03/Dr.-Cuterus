@@ -403,7 +403,7 @@ const BacterialHealthSection = ({ searchQuery = "" }: { searchQuery?: string }) 
           return (
             <motion.div
               key={topic.title}
-              className={`rounded-2xl overflow-hidden ${isExpanded ? "col-span-3" : ""}`}
+              className={`rounded-2xl overflow-hidden ${isExpanded ? "col-span-2" : ""}`}
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.03 }}
