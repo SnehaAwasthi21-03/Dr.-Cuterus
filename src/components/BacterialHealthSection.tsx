@@ -29,6 +29,8 @@ interface BacterialTopic {
   dos?: string[];
   donts?: string[];
   doctorAlert?: string;
+  treatments?: TopicItem[];
+  homeRemedies?: TopicItem[];
 }
 
 const topics: BacterialTopic[] = [
@@ -44,6 +46,17 @@ const topics: BacterialTopic[] = [
     ],
     dos: ["Maintain good intimate hygiene", "Stay hydrated daily", "Wear breathable cotton underwear"],
     donts: ["Don't use scented products on intimate areas", "Don't ignore unusual symptoms"],
+    treatments: [
+      { emoji: "💊", text: "Antibiotics or antifungals depending on the infection type" },
+      { emoji: "🧬", text: "Probiotic supplements to restore healthy vaginal flora" },
+      { emoji: "🩺", text: "Regular screening & early detection prevent complications" },
+    ],
+    homeRemedies: [
+      { emoji: "🥛", text: "Eat probiotic-rich foods like yogurt, kefir & kimchi daily" },
+      { emoji: "💧", text: "Drink 8+ glasses of water to flush bacteria naturally" },
+      { emoji: "🧄", text: "Include garlic in your diet — natural antimicrobial properties" },
+      { emoji: "🩲", text: "Switch to 100% cotton underwear & avoid tight clothing" },
+    ],
   },
   {
     title: "Discharge & Yeast Infections",
@@ -58,6 +71,18 @@ const topics: BacterialTopic[] = [
     dos: ["Track discharge changes throughout your cycle", "Wear cotton underwear", "Use unscented products"],
     donts: ["Don't douche", "Don't self-diagnose — confirm with a doctor"],
     doctorAlert: "See a doctor if discharge is green/gray, has a strong odor, or is accompanied by pain",
+    treatments: [
+      { emoji: "💊", text: "OTC antifungal creams (clotrimazole, miconazole) for yeast infections" },
+      { emoji: "💉", text: "Oral fluconazole (single dose) for persistent yeast infections" },
+      { emoji: "🧴", text: "Prescription vaginal suppositories for severe cases" },
+    ],
+    homeRemedies: [
+      { emoji: "🥥", text: "Coconut oil — natural antifungal, apply externally for itch relief" },
+      { emoji: "🥛", text: "Plain unsweetened yogurt — contains Lactobacillus to restore balance" },
+      { emoji: "🛁", text: "Baking soda bath — add 1/4 cup to warm bath for pH relief" },
+      { emoji: "🍎", text: "Apple cider vinegar bath — diluted, helps restore vaginal pH" },
+      { emoji: "🚫", text: "Reduce sugar intake — yeast feeds on sugar" },
+    ],
   },
   {
     title: "Bacterial Vaginosis (BV)",
@@ -73,6 +98,19 @@ const topics: BacterialTopic[] = [
     dos: ["Let your vagina self-clean naturally", "Use condoms to reduce risk", "Complete full course of antibiotics"],
     donts: ["Don't douche — it disrupts bacterial balance", "Don't use scented soaps or sprays"],
     doctorAlert: "See a doctor if you notice fishy odor or unusual discharge color",
+    treatments: [
+      { emoji: "💊", text: "Metronidazole (oral or gel) — 7-day course, most common treatment" },
+      { emoji: "🧴", text: "Clindamycin cream — applied intravaginally for 7 days" },
+      { emoji: "🔄", text: "Probiotic supplements (Lactobacillus) to prevent recurrence" },
+      { emoji: "⚠️", text: "Avoid alcohol during metronidazole treatment (serious side effects)" },
+    ],
+    homeRemedies: [
+      { emoji: "🥛", text: "Probiotic yogurt daily — helps restore Lactobacillus balance" },
+      { emoji: "🧄", text: "Garlic supplements — natural antibacterial properties" },
+      { emoji: "🌿", text: "Tea tree oil — diluted in carrier oil, apply externally only" },
+      { emoji: "💧", text: "Hydrogen peroxide douche (1% solution) — short-term pH correction (consult doctor first)" },
+      { emoji: "🐟", text: "Omega-3 rich foods — reduce inflammation & support immune response" },
+    ],
   },
   {
     title: "Urinary Tract Infection (UTI)",
@@ -88,6 +126,20 @@ const topics: BacterialTopic[] = [
     dos: ["Wipe front to back", "Urinate after sexual activity", "Stay well hydrated"],
     donts: ["Don't hold urine for long periods", "Don't use irritating feminine products"],
     doctorAlert: "See a doctor if you have blood in urine, fever, or back pain with UTI symptoms",
+    treatments: [
+      { emoji: "💊", text: "Antibiotics (Nitrofurantoin, Trimethoprim) — 3-7 day course" },
+      { emoji: "💉", text: "IV antibiotics for severe/kidney infections requiring hospitalization" },
+      { emoji: "💧", text: "Urinary alkalinizers (sodium citrate) for symptom relief" },
+      { emoji: "🔄", text: "Low-dose preventive antibiotics for recurrent UTIs" },
+    ],
+    homeRemedies: [
+      { emoji: "🫐", text: "Cranberry juice (unsweetened) or supplements — prevents bacteria adhesion" },
+      { emoji: "💧", text: "Drink 2-3 liters of water daily to flush bacteria out" },
+      { emoji: "🌿", text: "D-Mannose supplement — natural sugar that prevents E. coli from sticking" },
+      { emoji: "🍵", text: "Green tea — contains antioxidants with antimicrobial properties" },
+      { emoji: "🧡", text: "Vitamin C — acidifies urine, making it hostile to bacteria" },
+      { emoji: "🌡️", text: "Heating pad on lower abdomen for pain & pressure relief" },
+    ],
   },
   {
     title: "Pelvic Inflammatory Disease",
@@ -103,6 +155,18 @@ const topics: BacterialTopic[] = [
     dos: ["Get regular STI screenings", "Use protection during sex", "Seek immediate treatment for symptoms"],
     donts: ["Don't ignore pelvic pain", "Don't skip STI tests after unprotected sex"],
     doctorAlert: "See a doctor immediately for pelvic pain with fever, unusual discharge, or bleeding between periods",
+    treatments: [
+      { emoji: "💊", text: "Combination antibiotics — typically doxycycline + metronidazole for 14 days" },
+      { emoji: "💉", text: "IV antibiotics if symptoms are severe or you're pregnant" },
+      { emoji: "🏥", text: "Hospitalization may be needed for abscess drainage or severe cases" },
+      { emoji: "👫", text: "Partner(s) must also be treated to prevent reinfection" },
+    ],
+    homeRemedies: [
+      { emoji: "🌡️", text: "Warm compress on lower abdomen for pain relief" },
+      { emoji: "🧘", text: "Rest & avoid strenuous activity during treatment" },
+      { emoji: "🌿", text: "Turmeric & ginger tea — natural anti-inflammatory support" },
+      { emoji: "⚠️", text: "Home remedies are NOT a substitute — PID requires medical treatment" },
+    ],
   },
   {
     title: "Bacteria & Your Period",
@@ -117,6 +181,17 @@ const topics: BacterialTopic[] = [
     ],
     dos: ["Change menstrual products frequently", "Maintain good hygiene during periods", "Stay hydrated"],
     donts: ["Don't wear a pad or tampon too long", "Don't use scented products during periods"],
+    treatments: [
+      { emoji: "🧬", text: "Vaginal probiotic suppositories during & after periods" },
+      { emoji: "💊", text: "Preventive antifungal if prone to post-period yeast infections" },
+      { emoji: "🩺", text: "Consult your doctor about prophylactic treatment if recurrent" },
+    ],
+    homeRemedies: [
+      { emoji: "🥛", text: "Increase probiotic intake during your period (yogurt, kefir)" },
+      { emoji: "💧", text: "Drink extra water to maintain body's natural defenses" },
+      { emoji: "🌿", text: "Chamomile tea — soothes inflammation & supports immunity" },
+      { emoji: "🩲", text: "Use menstrual cups (medical-grade silicone) — less pH disruption than pads" },
+    ],
   },
   {
     title: "Safe Hygiene During Periods",
@@ -132,6 +207,16 @@ const topics: BacterialTopic[] = [
     ],
     dos: ["Shower daily during your period", "Use unscented period products", "Dispose of products hygienically"],
     donts: ["Don't use vaginal deodorants", "Don't wear a tampon overnight for more than 8 hours"],
+    treatments: [
+      { emoji: "🧴", text: "pH-balanced intimate wash (fragrance-free) for external use only" },
+      { emoji: "🧬", text: "Probiotic supplements to maintain healthy flora during periods" },
+    ],
+    homeRemedies: [
+      { emoji: "🌿", text: "Neem water rinse — gentle natural antibacterial for external washing" },
+      { emoji: "🛁", text: "Warm salt water sitz bath — soothes irritation & prevents infection" },
+      { emoji: "🥥", text: "Coconut oil externally — natural moisturizer & mild antimicrobial" },
+      { emoji: "☀️", text: "Sun-dry cloth pads if reusable — UV kills residual bacteria" },
+    ],
   },
   {
     title: "Doctor Alerts",
@@ -146,6 +231,18 @@ const topics: BacterialTopic[] = [
       { emoji: "❤️", text: "Any symptoms that worry you — early check-up prevents complications" },
     ],
     doctorAlert: "Don't wait — early medical attention prevents complications and protects your reproductive health",
+    treatments: [
+      { emoji: "🧪", text: "Lab tests: Vaginal swab, urine culture, blood work for diagnosis" },
+      { emoji: "📷", text: "Ultrasound or imaging to check for fibroids, cysts, or PID" },
+      { emoji: "🩺", text: "Pap smear & STI screening as part of routine checkup" },
+      { emoji: "📋", text: "Treatment plan tailored to your specific condition & history" },
+    ],
+    homeRemedies: [
+      { emoji: "📓", text: "Keep a symptom diary — record dates, severity & patterns" },
+      { emoji: "📸", text: "Photo-document unusual discharge to show your doctor" },
+      { emoji: "📋", text: "List all medications & supplements you're taking before your visit" },
+      { emoji: "🗣️", text: "Be honest & detailed with your doctor — no question is embarrassing" },
+    ],
   },
   {
     title: "Uterine Fibroids",
@@ -161,6 +258,20 @@ const topics: BacterialTopic[] = [
     dos: ["Track your symptoms carefully", "Maintain a healthy weight", "Get regular pelvic exams"],
     donts: ["Don't ignore progressively heavier periods", "Don't self-diagnose — get an ultrasound"],
     doctorAlert: "See a doctor if you experience heavy bleeding, pelvic pressure, or frequent urination",
+    treatments: [
+      { emoji: "💊", text: "Hormonal therapy (GnRH agonists) to shrink fibroids temporarily" },
+      { emoji: "🩺", text: "IUD with levonorgestrel to reduce heavy bleeding" },
+      { emoji: "🔪", text: "Myomectomy — surgical removal of fibroids while preserving uterus" },
+      { emoji: "🏥", text: "Uterine artery embolization — cuts blood supply to shrink fibroids" },
+      { emoji: "💊", text: "Tranexamic acid for heavy bleeding management" },
+    ],
+    homeRemedies: [
+      { emoji: "🥬", text: "Green leafy vegetables — rich in vitamin K, helps with clotting" },
+      { emoji: "🌿", text: "Green tea extract — studies show it may help shrink fibroids" },
+      { emoji: "🐟", text: "Omega-3 fatty acids — reduce inflammation around fibroids" },
+      { emoji: "🏋️‍♀️", text: "Regular exercise — helps manage weight & reduce estrogen levels" },
+      { emoji: "🚫", text: "Limit red meat & alcohol — both linked to fibroid growth" },
+    ],
   },
   {
     title: "Heavy & Absent Periods",
@@ -176,6 +287,20 @@ const topics: BacterialTopic[] = [
     dos: ["Keep a detailed period diary", "Note flow intensity each day", "Seek medical advice for changes"],
     donts: ["Don't assume heavy periods are 'normal for you'", "Don't ignore missing 3+ periods"],
     doctorAlert: "See a doctor for soaking through a pad/tampon every hour, or missing periods for 3+ months",
+    treatments: [
+      { emoji: "💊", text: "Hormonal birth control to regulate cycle & reduce flow" },
+      { emoji: "💊", text: "Tranexamic acid — reduces heavy bleeding by 30-50%" },
+      { emoji: "🩺", text: "Iron supplements for anemia caused by heavy periods" },
+      { emoji: "🔬", text: "Endometrial ablation for severe cases unresponsive to medication" },
+      { emoji: "🧪", text: "Thyroid function tests — thyroid issues are a common cause" },
+    ],
+    homeRemedies: [
+      { emoji: "🌿", text: "Ginger tea — studies show it can reduce menstrual bleeding" },
+      { emoji: "🍋", text: "Vitamin C-rich foods — strengthen blood vessels & improve iron absorption" },
+      { emoji: "🫘", text: "Iron-rich foods (lentils, spinach, beans) to combat period-related anemia" },
+      { emoji: "🧘", text: "Stress reduction (yoga, meditation) — stress affects cycle regularity" },
+      { emoji: "🍌", text: "Cinnamon — traditional remedy that may help regulate periods" },
+    ],
   },
   {
     title: "PCOS & PCOD",
@@ -195,6 +320,23 @@ const topics: BacterialTopic[] = [
     dos: ["Exercise regularly — even 30 min/day helps", "Eat a balanced, low-glycemic diet", "Track your cycle and symptoms", "Get hormonal blood tests done"],
     donts: ["Don't ignore irregular periods", "Don't rely on internet diagnosis", "Don't skip follow-up appointments"],
     doctorAlert: "See a doctor if you have irregular periods, unexplained weight gain, excess facial hair, or difficulty conceiving",
+    treatments: [
+      { emoji: "💊", text: "Metformin — improves insulin resistance & can restore ovulation" },
+      { emoji: "💊", text: "Birth control pills — regulate periods & reduce androgen levels" },
+      { emoji: "🧬", text: "Anti-androgen medications (spironolactone) for acne & hair growth" },
+      { emoji: "🥚", text: "Clomiphene or Letrozole for fertility/ovulation induction" },
+      { emoji: "🔪", text: "Laparoscopic ovarian drilling — for medication-resistant cases" },
+      { emoji: "🩺", text: "Regular monitoring: Blood sugar, cholesterol, hormone levels" },
+    ],
+    homeRemedies: [
+      { emoji: "🌿", text: "Spearmint tea (2 cups/day) — studies show it reduces androgen levels" },
+      { emoji: "🍎", text: "Apple cider vinegar — may improve insulin sensitivity (1 tbsp in water)" },
+      { emoji: "🫘", text: "Inositol supplement — improves ovarian function & insulin sensitivity" },
+      { emoji: "🥬", text: "Anti-inflammatory diet: Leafy greens, berries, turmeric, fatty fish" },
+      { emoji: "🏃‍♀️", text: "30 min moderate exercise daily — helps regulate hormones & weight" },
+      { emoji: "😴", text: "7-9 hours sleep — poor sleep worsens insulin resistance" },
+      { emoji: "🍫", text: "Reduce refined carbs & sugar — they spike insulin and worsen PCOS" },
+    ],
   },
   {
     title: "Contraception Guide",
@@ -214,6 +356,21 @@ const topics: BacterialTopic[] = [
     dos: ["Discuss options with your healthcare provider", "Use condoms for STI protection regardless of other methods", "Take pills at the same time daily", "Know about emergency contraception"],
     donts: ["Don't stop contraception without a plan", "Don't share prescription contraceptives", "Don't rely solely on withdrawal method"],
     doctorAlert: "See a doctor if you experience severe side effects like chest pain, vision changes, or persistent headaches on hormonal contraception",
+    treatments: [
+      { emoji: "💊", text: "Combined pill (estrogen + progestin) — most commonly prescribed" },
+      { emoji: "💊", text: "Progestin-only pill (mini-pill) — safer for smokers & breastfeeding" },
+      { emoji: "🔗", text: "Hormonal IUD (Mirena/Kyleena) — lasts 3-7 years, lightens periods" },
+      { emoji: "🔗", text: "Copper IUD (Paragard) — hormone-free, lasts up to 10 years" },
+      { emoji: "💉", text: "Depo-Provera shot — every 3 months, no daily commitment" },
+      { emoji: "📎", text: "Implant (Nexplanon) — inserted in arm, effective for 3 years" },
+    ],
+    homeRemedies: [
+      { emoji: "📅", text: "Fertility awareness: Track BBT, cervical mucus & cycle length" },
+      { emoji: "📱", text: "Use period tracking apps to identify your fertile window" },
+      { emoji: "🌿", text: "Neem oil — studied as natural spermicide (consult doctor, not standalone)" },
+      { emoji: "⚠️", text: "Natural methods alone are less effective — combine with barrier methods" },
+      { emoji: "📓", text: "Keep a side-effects journal when starting new contraception" },
+    ],
   },
 ];
 
@@ -299,6 +456,7 @@ const BacterialHealthSection = ({ searchQuery = "" }: { searchQuery?: string }) 
                     <div className="p-3 space-y-2 bg-muted/30 rounded-b-2xl">
                       <p className="text-[11px] text-muted-foreground italic mb-2">{topic.subtitle}</p>
 
+                      {/* Key Points */}
                       {topic.items.map((item, j) => (
                         <motion.div
                           key={j}
@@ -312,6 +470,53 @@ const BacterialHealthSection = ({ searchQuery = "" }: { searchQuery?: string }) 
                         </motion.div>
                       ))}
 
+                      {/* Treatment Options */}
+                      {topic.treatments && topic.treatments.length > 0 && (
+                        <div className="mt-3">
+                          <p className="text-[10px] font-bold text-primary mb-2 flex items-center gap-1.5">
+                            <span className="text-sm">💊</span> Treatment Options
+                          </p>
+                          <div className="space-y-1.5">
+                            {topic.treatments.map((t, j) => (
+                              <motion.div
+                                key={j}
+                                className="flex items-start gap-2 bg-blue-50 dark:bg-blue-950/30 rounded-xl p-2.5"
+                                initial={{ opacity: 0, x: -10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: (topic.items.length + j) * 0.03 }}
+                              >
+                                <span className="text-sm shrink-0">{t.emoji}</span>
+                                <p className="text-[10px] text-blue-800 dark:text-blue-300 leading-relaxed">{t.text}</p>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Home Remedies */}
+                      {topic.homeRemedies && topic.homeRemedies.length > 0 && (
+                        <div className="mt-3">
+                          <p className="text-[10px] font-bold text-primary mb-2 flex items-center gap-1.5">
+                            <span className="text-sm">🏡</span> Home Remedies
+                          </p>
+                          <div className="space-y-1.5">
+                            {topic.homeRemedies.map((r, j) => (
+                              <motion.div
+                                key={j}
+                                className="flex items-start gap-2 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl p-2.5"
+                                initial={{ opacity: 0, x: -10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: (topic.items.length + (topic.treatments?.length || 0) + j) * 0.03 }}
+                              >
+                                <span className="text-sm shrink-0">{r.emoji}</span>
+                                <p className="text-[10px] text-emerald-800 dark:text-emerald-300 leading-relaxed">{r.text}</p>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Do's & Don'ts */}
                       {(topic.dos || topic.donts) && (
                         <div className="grid grid-cols-2 gap-2 mt-3">
                           {topic.dos && (
@@ -333,6 +538,7 @@ const BacterialHealthSection = ({ searchQuery = "" }: { searchQuery?: string }) 
                         </div>
                       )}
 
+                      {/* Doctor Alert */}
                       {topic.doctorAlert && (
                         <div className="bg-amber-50 dark:bg-amber-950/30 rounded-xl p-2.5 mt-2">
                           <p className="text-[10px] font-bold text-amber-700 dark:text-amber-400 mb-1">🩺 When to See a Doctor</p>
