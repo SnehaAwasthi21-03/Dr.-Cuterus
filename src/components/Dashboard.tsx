@@ -108,10 +108,10 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
       {/* My Daily Insights */}
       <div className="mt-8 px-5">
         <h3 className="font-semibold text-base mb-4">My daily insights</h3>
-        <div className="grid grid-cols-4 gap-2.5">
+        <div className="flex gap-3 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
           {/* Log symptoms card */}
           <motion.div
-            className="h-32 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2"
+            className="flex-shrink-0 w-28 h-32 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2"
             whileHover={{ scale: 1.03 }}
           >
             <p className="text-[10px] font-semibold text-center leading-tight">Log your symptoms</p>
@@ -122,17 +122,17 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
 
           {/* Insight cards with images */}
           {[
-            { title: "Mood & Energy", bg: "from-dc-lavender to-dc-pink", img: insightYoga },
-            { title: "Mood Swings", bg: "from-dc-coral/30 to-dc-peach", img: insightMeditation },
-            { title: "Discharge Guide", bg: "from-dc-teal-light to-dc-lavender", img: insightHydration },
-            { title: "Sleep Quality", bg: "from-purple-100 to-dc-lavender", img: insightSleep },
-            { title: "Nutrition Tips", bg: "from-dc-peach to-dc-coral/30", img: insightNutrition },
-            { title: "Hydration", bg: "from-blue-100 to-dc-teal-light", img: insightHydration },
-            { title: "Mindfulness", bg: "from-dc-lavender to-purple-100", img: insightMeditation },
+            { title: "Mood & Energy", bg: "from-rose-100 to-pink-200", img: insightYoga },
+            { title: "Mood Swings", bg: "from-amber-100 to-orange-200", img: insightMeditation },
+            { title: "Discharge Guide", bg: "from-emerald-100 to-teal-200", img: insightHydration },
+            { title: "Sleep Quality", bg: "from-violet-100 to-purple-200", img: insightSleep },
+            { title: "Nutrition Tips", bg: "from-yellow-100 to-amber-200", img: insightNutrition },
+            { title: "Hydration", bg: "from-sky-100 to-blue-200", img: insightHydration },
+            { title: "Mindfulness", bg: "from-fuchsia-100 to-pink-200", img: insightMeditation },
           ].map(({ title, bg, img }) => (
             <motion.div
               key={title}
-              className={`h-32 rounded-2xl p-2.5 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40 overflow-hidden relative`}
+              className={`flex-shrink-0 w-32 h-32 rounded-2xl p-2.5 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40 overflow-hidden relative`}
               whileHover={{ scale: 1.03 }}
             >
               <p className="text-[10px] font-bold text-foreground leading-tight z-10">{title}</p>
