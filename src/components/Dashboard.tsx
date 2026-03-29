@@ -103,15 +103,15 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
       {/* My Daily Insights */}
       <div className="mt-8 px-5">
         <h3 className="font-semibold text-base mb-4">My daily insights</h3>
-        <div className="flex gap-3 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
+        <div className="flex gap-2.5 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
           {/* Log symptoms card */}
           <motion.div
-            className="flex-shrink-0 w-36 h-44 dc-glass-strong rounded-2xl p-4 flex flex-col items-center justify-center gap-3"
+            className="flex-shrink-0 w-28 h-32 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2"
             whileHover={{ scale: 1.03 }}
           >
-            <p className="text-xs font-semibold text-center">Log your symptoms</p>
-            <div className="w-10 h-10 rounded-full bg-dc-pink flex items-center justify-center">
-              <Plus size={20} className="text-dc-pink-deep" />
+            <p className="text-[10px] font-semibold text-center leading-tight">Log your symptoms</p>
+            <div className="w-8 h-8 rounded-full bg-dc-pink flex items-center justify-center">
+              <Plus size={16} className="text-dc-pink-deep" />
             </div>
           </motion.div>
 
@@ -123,11 +123,11 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
           ].map(({ title, bg, emoji }) => (
             <motion.div
               key={title}
-              className={`flex-shrink-0 w-40 h-44 rounded-2xl p-4 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40`}
+              className={`flex-shrink-0 w-32 h-32 rounded-2xl p-3 flex flex-col justify-between bg-gradient-to-br ${bg} border border-white/40`}
               whileHover={{ scale: 1.03 }}
             >
-              <p className="text-xs font-bold text-foreground leading-tight">{title}</p>
-              <span className="text-3xl self-end">{emoji}</span>
+              <p className="text-[10px] font-bold text-foreground leading-tight">{title}</p>
+              <span className="text-2xl self-end">{emoji}</span>
             </motion.div>
           ))}
         </div>
