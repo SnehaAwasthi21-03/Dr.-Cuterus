@@ -14,6 +14,12 @@ import ritualsImg from "@/assets/tips/rituals.jpg";
 import empoweringImg from "@/assets/tips/empowering.jpg";
 import bodyfoodImg from "@/assets/tips/bodyfood.jpg";
 import ayurvedicImg from "@/assets/tips/ayurvedic.jpg";
+import painReliefImg from "@/assets/tips/pain-relief.jpg";
+import hygieneEssImg from "@/assets/tips/hygiene-essentials.jpg";
+import nutritionPhasesImg from "@/assets/tips/nutrition-phases.jpg";
+import skinExMindImg from "@/assets/tips/skin-exercise-mind.jpg";
+import irregularImg from "@/assets/tips/irregular-periods.jpg";
+import seeDoctorImg from "@/assets/tips/see-doctor.jpg";
 
 interface Tip {
   emoji: string;
@@ -285,10 +291,12 @@ const phases: PhaseData[] = [
   },
 ];
 
-const practicalTips: PracticalTip[] = [
+
+const practicalTips: (PracticalTip & { image: string })[] = [
   {
     title: "Period Pain Relief",
     emoji: "🔥",
+    image: painReliefImg,
     tips: [
       { emoji: "🌡️", text: "Hot water bottle or heating pad on lower abdomen" },
       { emoji: "🚶‍♀️", text: "Gentle exercise — walking or light yoga" },
@@ -301,6 +309,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "Hygiene Essentials",
     emoji: "🧼",
+    image: hygieneEssImg,
     tips: [
       { emoji: "🩹", text: "Use pads, tampons, cups, or period underwear — whatever suits you" },
       { emoji: "🧴", text: "Always wash hands before & after changing products" },
@@ -312,6 +321,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "Nutrition Across Phases",
     emoji: "🥗",
+    image: nutritionPhasesImg,
     tips: [
       { emoji: "🍳", text: "Eat seasonal, home-cooked meals as much as possible" },
       { emoji: "💧", text: "Stay hydrated — at least 8 glasses of water daily" },
@@ -324,6 +334,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "Skin, Exercise & Mind",
     emoji: "🧠",
+    image: skinExMindImg,
     tips: [
       { emoji: "💧", text: "Skin: Hydrate internally & externally; use gentle products" },
       { emoji: "🏃‍♀️", text: "Exercise: Light → moderate → intense → gentle across phases" },
@@ -335,6 +346,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "Irregular Periods",
     emoji: "📅",
+    image: irregularImg,
     tips: [
       { emoji: "📊", text: "Track your cycle consistently — apps or a simple diary" },
       { emoji: "😰", text: "Common causes: stress, diet changes, hormonal shifts" },
@@ -346,6 +358,7 @@ const practicalTips: PracticalTip[] = [
   {
     title: "When to See a Doctor",
     emoji: "🩺",
+    image: seeDoctorImg,
     tips: [
       { emoji: "😖", text: "Periods are very painful and disrupt daily life" },
       { emoji: "📅", text: "Cycles shorter than 21 or longer than 35 days consistently" },
@@ -423,7 +436,7 @@ const ImageCategoryCard = ({ title, image, tips, extraImage }: { title: string; 
 
 const HealthTipsSection = () => {
   const [expandedPhase, setExpandedPhase] = useState<number | null>(0);
-  const [expandedPractical, setExpandedPractical] = useState<number | null>(null);
+  
 
   return (
     <div className="flex-1 overflow-y-auto pb-24">
@@ -528,9 +541,9 @@ const HealthTipsSection = () => {
 
 
       {/* Practical Tips Section */}
-      <div className="px-5 pt-2 pb-2">
+      <div className="px-5 pt-4 pb-2">
         <div className="flex items-center gap-2 mb-1">
-          <span className="text-lg">💡</span>
+          <span className="text-lg">🌷</span>
           <h3 className="font-bold text-base text-foreground">Practical Tips</h3>
         </div>
         <p className="text-xs text-muted-foreground mb-3">
@@ -538,53 +551,15 @@ const HealthTipsSection = () => {
         </p>
       </div>
 
-      <div className="px-4 space-y-2.5 pb-4">
-        {practicalTips.map((section, i) => {
-          const isOpen = expandedPractical === i;
-          return (
-            <motion.div
-              key={section.title}
-              className="dc-glass-strong rounded-2xl overflow-hidden"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-            >
-              <button
-                onClick={() => setExpandedPractical(isOpen ? null : i)}
-                className="w-full flex items-center justify-between p-4"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="text-xl">{section.emoji}</span>
-                  <h4 className="font-semibold text-sm text-foreground">{section.title}</h4>
-                </div>
-                <motion.div
-                  animate={{ rotate: isOpen ? 180 : 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <ChevronDown size={18} className="text-muted-foreground" />
-                </motion.div>
-              </button>
-
-              <AnimatePresence>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-4 pb-4 space-y-2">
-                      {section.tips.map((tip, j) => (
-                        <TipCard key={j} tip={tip} index={j} />
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
+      <div className="px-4 pb-6 grid grid-cols-2 gap-3">
+        {practicalTips.map((section, i) => (
+          <ImageCategoryCard
+            key={section.title}
+            title={`${section.emoji} ${section.title}`}
+            image={section.image}
+            tips={section.tips}
+          />
+        ))}
       </div>
     </div>
   );
