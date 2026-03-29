@@ -409,19 +409,6 @@ const HealthTipsSection = () => {
       <div className="px-4 space-y-3 pb-4 mt-2">
         {phases.map((phase, i) => {
           const isExpanded = expandedPhase === i;
-          const currentSection = getSection(i);
-
-          const tips =
-            currentSection === "basic"
-              ? phase.basicRituals
-              : currentSection === "empowering"
-              ? phase.empoweringRituals
-              : currentSection === "ayurvedic"
-              ? phase.ayurvedicRemedies
-              : null; // bodycare handled separately
-
-          const sectionImage =
-            currentSection === "ayurvedic" ? phase.ayurvedicImage : phase.heroImage;
 
           return (
             <motion.div
@@ -438,7 +425,7 @@ const HealthTipsSection = () => {
               >
                 <div className="relative h-36 overflow-hidden rounded-t-2xl">
                   <img
-                    src={sectionImage}
+                    src={phase.heroImage}
                     alt={phase.name}
                     className="w-full h-full object-cover"
                     loading="lazy"
@@ -468,7 +455,7 @@ const HealthTipsSection = () => {
                 </div>
               </button>
 
-              {/* Expandable Content */}
+              {/* Expandable Content — All 4 categories as cards */}
               <AnimatePresence>
                 {isExpanded && (
                   <motion.div
@@ -478,71 +465,38 @@ const HealthTipsSection = () => {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <div className="p-4 space-y-3">
-                      <SectionToggle
-                        active={currentSection}
-                        onChange={(s) =>
-                          setSectionType((prev) => ({ ...prev, [i]: s }))
-                        }
+                    <div className="p-3 space-y-2.5">
+                      <CategoryCard
+                        title="Rituals"
+                        emoji="🌿"
+                        tips={phase.basicRituals}
+                        bgClass="bg-background/30"
+                      />
+                      <CategoryCard
+                        title="Empowering"
+                        emoji="✨"
+                        tips={phase.empoweringRituals}
+                        bgClass="bg-background/30"
+                      />
+                      <CategoryCard
+                        title="Body Care, Hygiene & Food"
+                        emoji="🍽️"
+                        tips={[
+                          ...phase.bodyCareTips,
+                          ...phase.hygieneTips,
+                          ...phase.foodTips,
+                        ]}
+                        bgClass="bg-background/30"
                       />
 
-                      {currentSection === "ayurvedic" && (
-                        <div className="rounded-xl overflow-hidden h-28">
-                          <img
-                            src={phase.ayurvedicImage}
-                            alt="Ayurvedic remedies"
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                          />
-                        </div>
-                      )}
-
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={currentSection}
-                          className="space-y-2"
-                          initial={{ opacity: 0, x: 10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -10 }}
-                          transition={{ duration: 0.2 }}
-                        >
-                          {currentSection === "bodycare" ? (
-                            <>
-                              {/* Body Care */}
-                              <div className="mb-3">
-                                <p className="text-[10px] font-bold text-foreground/70 mb-2 flex items-center gap-1.5">
-                                  <span className="text-sm">💆</span> Body Care
-                                </p>
-                                {phase.bodyCareTips.map((tip, j) => (
-                                  <TipCard key={`bc-${j}`} tip={tip} index={j} />
-                                ))}
-                              </div>
-                              {/* Hygiene */}
-                              <div className="mb-3">
-                                <p className="text-[10px] font-bold text-foreground/70 mb-2 flex items-center gap-1.5">
-                                  <span className="text-sm">🧼</span> Hygiene
-                                </p>
-                                {phase.hygieneTips.map((tip, j) => (
-                                  <TipCard key={`hy-${j}`} tip={tip} index={j} />
-                                ))}
-                              </div>
-                              {/* Food Tips */}
-                              <div>
-                                <p className="text-[10px] font-bold text-foreground/70 mb-2 flex items-center gap-1.5">
-                                  <span className="text-sm">🍽️</span> Food Tips
-                                </p>
-                                {phase.foodTips.map((tip, j) => (
-                                  <TipCard key={`fd-${j}`} tip={tip} index={j} />
-                                ))}
-                              </div>
-                            </>
-                          ) : (
-                            tips?.map((tip, j) => (
-                              <TipCard key={j} tip={tip} index={j} />
-                            ))
-                          )}
-                        </motion.div>
-                      </AnimatePresence>
+                      {/* Ayurvedic with image */}
+                      <motion.div
+                        className="bg-background/30 rounded-2xl overflow-hidden"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                      >
+                        <AyurvedicCard phase={phase} />
+                      </motion.div>
                     </div>
                   </motion.div>
                 )}
