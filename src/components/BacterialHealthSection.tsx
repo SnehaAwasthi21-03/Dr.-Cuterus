@@ -12,6 +12,8 @@ import safeHygieneImg from "@/assets/health/safe-hygiene.jpg";
 import doctorAlertImg from "@/assets/health/doctor-alert.jpg";
 import fibroidsBacterialImg from "@/assets/health/fibroids-bacterial.jpg";
 import heavyAbsentImg from "@/assets/health/heavy-absent.jpg";
+import pcosPcodImg from "@/assets/health/pcos-pcod.jpg";
+import contraceptionBacterialImg from "@/assets/health/contraception-bacterial.jpg";
 
 interface TopicItem {
   emoji: string;
@@ -174,6 +176,44 @@ const topics: BacterialTopic[] = [
     dos: ["Keep a detailed period diary", "Note flow intensity each day", "Seek medical advice for changes"],
     donts: ["Don't assume heavy periods are 'normal for you'", "Don't ignore missing 3+ periods"],
     doctorAlert: "See a doctor for soaking through a pad/tampon every hour, or missing periods for 3+ months",
+  },
+  {
+    title: "PCOS & PCOD",
+    subtitle: "Hormonal disorders explained",
+    image: pcosPcodImg,
+    headerEmoji: "🔬",
+    items: [
+      { emoji: "⚖️", text: "PCOD: Ovaries produce many immature eggs due to hormonal imbalance" },
+      { emoji: "🔬", text: "PCOS: A metabolic disorder — more severe, affects whole body" },
+      { emoji: "📅", text: "Irregular or missed periods are the most common sign" },
+      { emoji: "🧬", text: "Excess androgens cause acne, facial hair, hair thinning" },
+      { emoji: "⚡", text: "Insulin resistance is common in PCOS — increases diabetes risk" },
+      { emoji: "🏋️‍♀️", text: "Weight gain, especially around the belly, is a key symptom" },
+      { emoji: "🥚", text: "Can affect fertility — but treatment options are available" },
+      { emoji: "🩸", text: "Heavy or prolonged periods may occur when periods do come" },
+    ],
+    dos: ["Exercise regularly — even 30 min/day helps", "Eat a balanced, low-glycemic diet", "Track your cycle and symptoms", "Get hormonal blood tests done"],
+    donts: ["Don't ignore irregular periods", "Don't rely on internet diagnosis", "Don't skip follow-up appointments"],
+    doctorAlert: "See a doctor if you have irregular periods, unexplained weight gain, excess facial hair, or difficulty conceiving",
+  },
+  {
+    title: "Contraception Guide",
+    subtitle: "Safe & informed choices",
+    image: contraceptionBacterialImg,
+    headerEmoji: "💊",
+    items: [
+      { emoji: "💊", text: "Oral pills: Daily hormone pills — 91% effective with typical use" },
+      { emoji: "🔗", text: "IUD (Copper/Hormonal): Long-term, 99% effective, lasts 3-10 years" },
+      { emoji: "🛡️", text: "Condoms: Only method that also prevents STIs" },
+      { emoji: "💉", text: "Injections: Hormonal shot every 3 months — 94% effective" },
+      { emoji: "🩹", text: "Patches & rings: Weekly/monthly hormone delivery options" },
+      { emoji: "📅", text: "Natural methods: Fertility awareness — requires careful tracking" },
+      { emoji: "🚫", text: "Emergency contraception: Available up to 72 hours after unprotected sex" },
+      { emoji: "🗣️", text: "Consult a doctor to find the best method for your body & lifestyle" },
+    ],
+    dos: ["Discuss options with your healthcare provider", "Use condoms for STI protection regardless of other methods", "Take pills at the same time daily", "Know about emergency contraception"],
+    donts: ["Don't stop contraception without a plan", "Don't share prescription contraceptives", "Don't rely solely on withdrawal method"],
+    doctorAlert: "See a doctor if you experience severe side effects like chest pain, vision changes, or persistent headaches on hormonal contraception",
   },
 ];
 
