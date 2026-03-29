@@ -353,49 +353,48 @@ const practicalTips: PracticalTip[] = [
   },
 ];
 
-type SectionType = "basic" | "empowering" | "bodycare" | "ayurvedic";
-
-const SectionToggle = ({ active, onChange }: { active: SectionType; onChange: (s: SectionType) => void }) => (
-  <div className="flex gap-1 p-1 bg-background/30 rounded-xl">
-    {([
-      { key: "basic" as SectionType, label: "🌿 Rituals" },
-      { key: "empowering" as SectionType, label: "✨ Empower" },
-      { key: "bodycare" as SectionType, label: "🍽️ Body & Food" },
-      { key: "ayurvedic" as SectionType, label: "🕉️ Ayurveda" },
-    ]).map(({ key, label }) => (
-      <button
-        key={key}
-        onClick={() => onChange(key)}
-        className={`flex-1 text-[9px] font-semibold py-2 px-1.5 rounded-lg transition-all ${
-          active === key
-            ? "bg-background shadow-sm text-foreground"
-            : "text-foreground/50"
-        }`}
-      >
-        {label}
+const CategoryCard = ({ title, emoji, tips, bgClass }: { title: string; emoji: string; tips: Tip[]; bgClass: string }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <motion.div
+      className={`${bgClass} rounded-2xl overflow-hidden`}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between p-3">
+        <div className="flex items-center gap-2">
+          <span className="text-lg">{emoji}</span>
+          <h4 className="font-bold text-[11px] text-foreground">{title}</h4>
+          <span className="text-[9px] text-muted-foreground">({tips.length})</span>
+        </div>
+        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
+          <ChevronDown size={16} className="text-muted-foreground" />
+        </motion.div>
       </button>
-    ))}
-  </div>
-);
-
-const TipCard = ({ tip, index }: { tip: Tip; index: number }) => (
-  <motion.div
-    className="flex items-start gap-2.5 bg-background/40 rounded-xl p-3"
-    initial={{ opacity: 0, y: 8 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: index * 0.03 }}
-  >
-    <span className="text-lg shrink-0 mt-0.5">{tip.emoji}</span>
-    <p className="text-xs text-foreground/80 leading-relaxed">{tip.text}</p>
-  </motion.div>
-);
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <div className="px-3 pb-3 space-y-1.5">
+              {tips.map((tip, j) => (
+                <TipCard key={j} tip={tip} index={j} />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
 
 const HealthTipsSection = () => {
   const [expandedPhase, setExpandedPhase] = useState<number | null>(0);
-  const [sectionType, setSectionType] = useState<Record<number, SectionType>>({});
   const [expandedPractical, setExpandedPractical] = useState<number | null>(null);
-
-  const getSection = (idx: number) => sectionType[idx] || "basic";
 
   return (
     <div className="flex-1 overflow-y-auto pb-24">
