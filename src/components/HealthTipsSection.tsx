@@ -369,61 +369,31 @@ const TipCard = ({ tip, index }: { tip: Tip; index: number }) => (
   </motion.div>
 );
 
-const AyurvedicCard = ({ phase }: { phase: PhaseData }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between p-3">
-        <div className="flex items-center gap-2">
-          <span className="text-lg">🕉️</span>
-          <h4 className="font-bold text-[11px] text-foreground">Ayurvedic Remedies</h4>
-          <span className="text-[9px] text-muted-foreground">({phase.ayurvedicRemedies.length})</span>
-        </div>
-        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
-          <ChevronDown size={16} className="text-muted-foreground" />
-        </motion.div>
-      </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden"
-          >
-            <div className="px-3 pb-3 space-y-1.5">
-              <div className="rounded-xl overflow-hidden h-24 mb-2">
-                <img src={phase.ayurvedicImage} alt="Ayurvedic" className="w-full h-full object-cover" loading="lazy" />
-              </div>
-              {phase.ayurvedicRemedies.map((tip, j) => (
-                <TipCard key={j} tip={tip} index={j} />
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
-  );
-};
-
-const CategoryCard = ({ title, emoji, tips, bgClass }: { title: string; emoji: string; tips: Tip[]; bgClass: string }) => {
+const ImageCategoryCard = ({ title, image, tips, extraImage }: { title: string; image: string; tips: Tip[]; extraImage?: string }) => {
   const [open, setOpen] = useState(false);
   return (
     <motion.div
-      className={`${bgClass} rounded-2xl overflow-hidden`}
+      className={`rounded-2xl overflow-hidden ${open ? "col-span-2" : ""}`}
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
+      layout
     >
-      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between p-3">
-        <div className="flex items-center gap-2">
-          <span className="text-lg">{emoji}</span>
-          <h4 className="font-bold text-[11px] text-foreground">{title}</h4>
-          <span className="text-[9px] text-muted-foreground">({tips.length})</span>
+      <button onClick={() => setOpen(!open)} className="w-full text-left">
+        <div className={`relative ${open ? "h-32" : "aspect-square"} overflow-hidden rounded-2xl`}>
+          <img src={image} alt={title} className="w-full h-full object-cover" loading="lazy" width={512} height={512} />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-2.5">
+            <h4 className="font-bold text-white text-[11px] leading-tight drop-shadow-md">{title}</h4>
+            <p className="text-[9px] text-white/70 mt-0.5 drop-shadow-md">{tips.length} tips</p>
+          </div>
+          {open && (
+            <div className="absolute top-2 right-2">
+              <motion.div animate={{ rotate: 180 }} transition={{ duration: 0.2 }}>
+                <ChevronDown size={16} className="text-white drop-shadow-md" />
+              </motion.div>
+            </div>
+          )}
         </div>
-        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
-          <ChevronDown size={16} className="text-muted-foreground" />
-        </motion.div>
       </button>
       <AnimatePresence>
         {open && (
@@ -431,10 +401,15 @@ const CategoryCard = ({ title, emoji, tips, bgClass }: { title: string; emoji: s
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.25 }}
             className="overflow-hidden"
           >
-            <div className="px-3 pb-3 space-y-1.5">
+            <div className="p-3 space-y-1.5 bg-muted/30 rounded-b-2xl">
+              {extraImage && (
+                <div className="rounded-xl overflow-hidden h-24 mb-2">
+                  <img src={extraImage} alt={title} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              )}
               {tips.map((tip, j) => (
                 <TipCard key={j} tip={tip} index={j} />
               ))}
@@ -509,7 +484,7 @@ const HealthTipsSection = () => {
                 </div>
               </button>
 
-              {/* Expandable Content — All 4 categories as cards */}
+              {/* Expandable Content — 2x2 Image Card Grid */}
               <AnimatePresence>
                 {isExpanded && (
                   <motion.div
@@ -519,39 +494,36 @@ const HealthTipsSection = () => {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <div className="p-3 space-y-2.5">
-                      <CategoryCard
-                        title="Rituals"
-                        emoji="🌿"
+                    <div className="p-3 grid grid-cols-2 gap-2.5">
+                      <ImageCategoryCard
+                        title="🌿 Rituals"
+                        image={ritualsImg}
                         tips={phase.basicRituals}
-                        bgClass="bg-background/30"
                       />
-                      <CategoryCard
-                        title="Empowering"
-                        emoji="✨"
+                      <ImageCategoryCard
+                        title="✨ Empowering"
+                        image={empoweringImg}
                         tips={phase.empoweringRituals}
-                        bgClass="bg-background/30"
                       />
-                      <CategoryCard
-                        title="Body Care, Hygiene & Food"
-                        emoji="🍽️"
-                        tips={[
-                          ...phase.bodyCareTips,
-                          ...phase.hygieneTips,
-                          ...phase.foodTips,
-                        ]}
-                        bgClass="bg-background/30"
+                      <ImageCategoryCard
+                        title="🍽️ Body & Food"
+                        image={bodyfoodImg}
+                        tips={[...phase.bodyCareTips, ...phase.hygieneTips, ...phase.foodTips]}
                       />
-
-                      {/* Ayurvedic with image */}
-                      <motion.div
-                        className="bg-background/30 rounded-2xl overflow-hidden"
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                      >
-                        <AyurvedicCard phase={phase} />
-                      </motion.div>
+                      <ImageCategoryCard
+                        title="🕉️ Ayurvedic"
+                        image={ayurvedicImg}
+                        tips={phase.ayurvedicRemedies}
+                        extraImage={phase.ayurvedicImage}
+                      />
                     </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          );
+        })}
+      </div>
                   </motion.div>
                 )}
               </AnimatePresence>
