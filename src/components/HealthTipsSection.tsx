@@ -524,13 +524,8 @@ const HealthTipsSection = () => {
           );
         })}
       </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
-      </div>
+
+
 
       {/* Practical Tips Section */}
       <div className="px-5 pt-2 pb-2">
