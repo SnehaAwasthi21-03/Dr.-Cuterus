@@ -130,7 +130,7 @@ const LifeStagesSection = ({ searchQuery = "" }: { searchQuery?: string }) => {
             transition={{ delay: i * 0.05 }}
           >
             <button
-              onClick={() => setExpandedIndex(isExpanded ? null : i)}
+              onClick={() => setExpandedIndex(isExpanded ? null : origIndex)}
               className="w-full text-left"
             >
               <div className="relative h-36 overflow-hidden rounded-t-2xl">
