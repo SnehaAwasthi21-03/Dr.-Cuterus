@@ -462,7 +462,7 @@ const HealthTipsSection = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <h3 className="text-lg font-extrabold tracking-tight dc-text-gradient">🌸 Nurture Every Phase</h3>
+        <h3 className="text-base font-semibold text-foreground">🌸 Nurture Every Phase</h3>
         <p className="text-xs text-muted-foreground leading-relaxed mt-1">
           Simple daily routines, self-care habits & wellness practices to help you feel your best every day.
         </p>
