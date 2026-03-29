@@ -541,9 +541,9 @@ const HealthTipsSection = () => {
 
 
       {/* Practical Tips Section */}
-      <div className="px-5 pt-2 pb-2">
+      <div className="px-5 pt-4 pb-2">
         <div className="flex items-center gap-2 mb-1">
-          <span className="text-lg">💡</span>
+          <span className="text-lg">🌷</span>
           <h3 className="font-bold text-base text-foreground">Practical Tips</h3>
         </div>
         <p className="text-xs text-muted-foreground mb-3">
@@ -551,53 +551,15 @@ const HealthTipsSection = () => {
         </p>
       </div>
 
-      <div className="px-4 space-y-2.5 pb-4">
-        {practicalTips.map((section, i) => {
-          const isOpen = expandedPractical === i;
-          return (
-            <motion.div
-              key={section.title}
-              className="dc-glass-strong rounded-2xl overflow-hidden"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-            >
-              <button
-                onClick={() => setExpandedPractical(isOpen ? null : i)}
-                className="w-full flex items-center justify-between p-4"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="text-xl">{section.emoji}</span>
-                  <h4 className="font-semibold text-sm text-foreground">{section.title}</h4>
-                </div>
-                <motion.div
-                  animate={{ rotate: isOpen ? 180 : 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <ChevronDown size={18} className="text-muted-foreground" />
-                </motion.div>
-              </button>
-
-              <AnimatePresence>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-4 pb-4 space-y-2">
-                      {section.tips.map((tip, j) => (
-                        <TipCard key={j} tip={tip} index={j} />
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
+      <div className="px-4 pb-6 grid grid-cols-2 gap-3">
+        {practicalTips.map((section, i) => (
+          <ImageCategoryCard
+            key={section.title}
+            title={`${section.emoji} ${section.title}`}
+            image={section.image}
+            tips={section.tips}
+          />
+        ))}
       </div>
     </div>
   );
