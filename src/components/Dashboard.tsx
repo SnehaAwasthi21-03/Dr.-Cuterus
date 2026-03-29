@@ -17,6 +17,7 @@ import {
   ReferenceLine, ResponsiveContainer, Label
 } from "recharts";
 import { Avatar, AvatarFallback } from "./ui/avatar";
+import SettingsSection from "./SettingsSection";
 import { User } from "lucide-react";
 import DrCuterusLogo from "./DrCuterusLogo";
 import PeriodCalendar from "./PeriodCalendar";
@@ -367,7 +368,7 @@ const Dashboard = () => {
           {activeTab === "Insights" && <InsightsSection periodDates={periodDates} />}
           {activeTab === "Health Tips" && <HealthTipsSection />}
           {activeTab === "Messages" && <MessagesSection />}
-          {activeTab !== "Today" && activeTab !== "Insights" && activeTab !== "Health Tips" && activeTab !== "Messages" && <PlaceholderSection title={activeTab} />}
+          {activeTab === "Settings" && <SettingsSection />}
         </motion.div>
       </AnimatePresence>
 

@@ -1,0 +1,334 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  User, Bell, Pill, Heart, Moon, Globe, Lock, HelpCircle,
+  ChevronRight, LogOut, Smartphone, Mail, Shield, Palette,
+  Clock, Calendar, Volume2, VolumeX, Users
+} from "lucide-react";
+import { Avatar, AvatarFallback } from "./ui/avatar";
+import { Switch } from "./ui/switch";
+
+const SettingsSection = () => {
+  const [notifications, setNotifications] = useState({
+    periodReminder: true,
+    fertileWindow: true,
+    pillReminder: false,
+    dailyInsights: true,
+    weeklyReport: false,
+    soundEnabled: true,
+  });
+
+  const [pillReminder, setPillReminder] = useState({
+    enabled: false,
+    time: "09:00",
+    pillName: "Birth Control",
+  });
+
+  const [partnerSync, setPartnerSync] = useState({
+    enabled: false,
+    partnerName: "",
+    shareSymptoms: true,
+    shareMood: true,
+    shareCycle: true,
+  });
+
+  const [darkMode, setDarkMode] = useState(false);
+
+  return (
+    <div className="flex-1 overflow-y-auto pb-24">
+      {/* Header */}
+      <div className="px-5 pt-6 pb-4">
+        <h2 className="font-semibold text-lg">Settings</h2>
+        <p className="text-xs text-muted-foreground">Manage your preferences</p>
+      </div>
+
+      {/* Profile Card */}
+      <motion.div
+        className="mx-5 dc-glass-strong rounded-2xl p-4 flex items-center gap-4"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        <Avatar className="w-14 h-14 border-2 border-dc-pink">
+          <AvatarFallback className="bg-dc-lavender">
+            <User size={24} className="text-dc-pink-deep" />
+          </AvatarFallback>
+        </Avatar>
+        <div className="flex-1">
+          <h3 className="font-bold text-sm">Your Profile</h3>
+          <p className="text-[11px] text-muted-foreground">Edit personal details</p>
+        </div>
+        <ChevronRight size={18} className="text-muted-foreground" />
+      </motion.div>
+
+      {/* Notifications Section */}
+      <motion.div
+        className="mx-5 mt-4 dc-glass-strong rounded-2xl p-4"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.05 }}
+      >
+        <div className="flex items-center gap-2.5 mb-4">
+          <div className="w-8 h-8 rounded-xl bg-rose-100 flex items-center justify-center">
+            <Bell size={16} className="text-dc-pink-deep" />
+          </div>
+          <h3 className="font-bold text-sm">Notifications</h3>
+        </div>
+
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Calendar size={15} className="text-muted-foreground" />
+              <div>
+                <p className="text-xs font-semibold">Period Reminder</p>
+                <p className="text-[10px] text-muted-foreground">Get notified before your period</p>
+              </div>
+            </div>
+            <Switch checked={notifications.periodReminder} onCheckedChange={(v) => setNotifications((p) => ({ ...p, periodReminder: v }))} />
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Heart size={15} className="text-muted-foreground" />
+              <div>
+                <p className="text-xs font-semibold">Fertile Window</p>
+                <p className="text-[10px] text-muted-foreground">Ovulation & fertility alerts</p>
+              </div>
+            </div>
+            <Switch checked={notifications.fertileWindow} onCheckedChange={(v) => setNotifications((p) => ({ ...p, fertileWindow: v }))} />
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Smartphone size={15} className="text-muted-foreground" />
+              <div>
+                <p className="text-xs font-semibold">Daily Insights</p>
+                <p className="text-[10px] text-muted-foreground">Daily health tips & cycle info</p>
+              </div>
+            </div>
+            <Switch checked={notifications.dailyInsights} onCheckedChange={(v) => setNotifications((p) => ({ ...p, dailyInsights: v }))} />
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Mail size={15} className="text-muted-foreground" />
+              <div>
+                <p className="text-xs font-semibold">Weekly Report</p>
+                <p className="text-[10px] text-muted-foreground">Summary of your weekly health</p>
+              </div>
+            </div>
+            <Switch checked={notifications.weeklyReport} onCheckedChange={(v) => setNotifications((p) => ({ ...p, weeklyReport: v }))} />
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              {notifications.soundEnabled ? <Volume2 size={15} className="text-muted-foreground" /> : <VolumeX size={15} className="text-muted-foreground" />}
+              <div>
+                <p className="text-xs font-semibold">Notification Sound</p>
+                <p className="text-[10px] text-muted-foreground">Enable or mute alert sounds</p>
+              </div>
+            </div>
+            <Switch checked={notifications.soundEnabled} onCheckedChange={(v) => setNotifications((p) => ({ ...p, soundEnabled: v }))} />
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Pill Reminder Section */}
+      <motion.div
+        className="mx-5 mt-4 dc-glass-strong rounded-2xl p-4"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+      >
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-violet-100 flex items-center justify-center">
+              <Pill size={16} className="text-purple-600" />
+            </div>
+            <h3 className="font-bold text-sm">Pill Reminder</h3>
+          </div>
+          <Switch checked={pillReminder.enabled} onCheckedChange={(v) => setPillReminder((p) => ({ ...p, enabled: v }))} />
+        </div>
+
+        {pillReminder.enabled && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            className="space-y-3 pt-1"
+          >
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Pill Name</label>
+              <input
+                type="text"
+                value={pillReminder.pillName}
+                onChange={(e) => setPillReminder((p) => ({ ...p, pillName: e.target.value }))}
+                className="w-full mt-1 bg-white/50 rounded-xl px-3 py-2 text-xs outline-none border border-white/30 focus:border-dc-pink-deep transition-colors"
+              />
+            </div>
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Reminder Time</label>
+              <div className="flex items-center gap-2 mt-1">
+                <Clock size={14} className="text-muted-foreground" />
+                <input
+                  type="time"
+                  value={pillReminder.time}
+                  onChange={(e) => setPillReminder((p) => ({ ...p, time: e.target.value }))}
+                  className="bg-white/50 rounded-xl px-3 py-2 text-xs outline-none border border-white/30 focus:border-dc-pink-deep transition-colors"
+                />
+              </div>
+            </div>
+            <div className="flex items-center gap-2 pt-1">
+              <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+              <p className="text-[10px] text-muted-foreground">
+                Reminder set for <span className="font-semibold text-foreground">{pillReminder.time}</span> daily
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </motion.div>
+
+      {/* Partner Sync Section */}
+      <motion.div
+        className="mx-5 mt-4 dc-glass-strong rounded-2xl p-4"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.15 }}
+      >
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-pink-100 flex items-center justify-center">
+              <Users size={16} className="text-dc-pink-deep" />
+            </div>
+            <h3 className="font-bold text-sm">Partner Sync</h3>
+          </div>
+          <Switch checked={partnerSync.enabled} onCheckedChange={(v) => setPartnerSync((p) => ({ ...p, enabled: v }))} />
+        </div>
+
+        {partnerSync.enabled && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            className="space-y-3 pt-1"
+          >
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Partner's Name</label>
+              <input
+                type="text"
+                value={partnerSync.partnerName}
+                onChange={(e) => setPartnerSync((p) => ({ ...p, partnerName: e.target.value }))}
+                placeholder="Enter partner's name"
+                className="w-full mt-1 bg-white/50 rounded-xl px-3 py-2 text-xs outline-none border border-white/30 focus:border-dc-pink-deep transition-colors placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">What to share</p>
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Calendar size={14} className="text-muted-foreground" />
+                  <p className="text-xs font-medium">Cycle Dates</p>
+                </div>
+                <Switch checked={partnerSync.shareCycle} onCheckedChange={(v) => setPartnerSync((p) => ({ ...p, shareCycle: v }))} />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Heart size={14} className="text-muted-foreground" />
+                  <p className="text-xs font-medium">Mood Updates</p>
+                </div>
+                <Switch checked={partnerSync.shareMood} onCheckedChange={(v) => setPartnerSync((p) => ({ ...p, shareMood: v }))} />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Shield size={14} className="text-muted-foreground" />
+                  <p className="text-xs font-medium">Symptoms</p>
+                </div>
+                <Switch checked={partnerSync.shareSymptoms} onCheckedChange={(v) => setPartnerSync((p) => ({ ...p, shareSymptoms: v }))} />
+              </div>
+            </div>
+
+            <button className="w-full mt-2 dc-btn-primary !rounded-xl !py-2.5 text-xs">
+              Invite Partner
+            </button>
+          </motion.div>
+        )}
+      </motion.div>
+
+      {/* Appearance */}
+      <motion.div
+        className="mx-5 mt-4 dc-glass-strong rounded-2xl p-4"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+      >
+        <div className="flex items-center gap-2.5 mb-4">
+          <div className="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center">
+            <Palette size={16} className="text-amber-600" />
+          </div>
+          <h3 className="font-bold text-sm">Appearance</h3>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Moon size={15} className="text-muted-foreground" />
+            <div>
+              <p className="text-xs font-semibold">Dark Mode</p>
+              <p className="text-[10px] text-muted-foreground">Switch to dark theme</p>
+            </div>
+          </div>
+          <Switch checked={darkMode} onCheckedChange={setDarkMode} />
+        </div>
+      </motion.div>
+
+      {/* General */}
+      <motion.div
+        className="mx-5 mt-4 dc-glass-strong rounded-2xl p-4"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25 }}
+      >
+        <div className="flex items-center gap-2.5 mb-4">
+          <div className="w-8 h-8 rounded-xl bg-teal-100 flex items-center justify-center">
+            <Globe size={16} className="text-teal-600" />
+          </div>
+          <h3 className="font-bold text-sm">General</h3>
+        </div>
+
+        <div className="space-y-1">
+          {[
+            { icon: Globe, label: "Language", value: "English" },
+            { icon: Lock, label: "Privacy & Security", value: "" },
+            { icon: HelpCircle, label: "Help & Support", value: "" },
+          ].map(({ icon: Icon, label, value }) => (
+            <button key={label} className="w-full flex items-center justify-between py-3 border-b border-border/20 last:border-0">
+              <div className="flex items-center gap-3">
+                <Icon size={15} className="text-muted-foreground" />
+                <p className="text-xs font-semibold">{label}</p>
+              </div>
+              <div className="flex items-center gap-1">
+                {value && <span className="text-[10px] text-muted-foreground">{value}</span>}
+                <ChevronRight size={14} className="text-muted-foreground" />
+              </div>
+            </button>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* Log Out */}
+      <motion.div
+        className="mx-5 mt-4 mb-4"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+      >
+        <button className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl dc-glass-strong text-red-500 font-semibold text-sm">
+          <LogOut size={16} />
+          Log Out
+        </button>
+      </motion.div>
+    </div>
+  );
+};
+
+export default SettingsSection;
