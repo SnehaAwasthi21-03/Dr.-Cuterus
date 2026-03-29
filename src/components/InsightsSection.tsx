@@ -180,6 +180,9 @@ const InsightsSection = ({ periodDates }: InsightsSectionProps) => {
 
       <HealthKnowledgeSection searchQuery={searchQuery} />
 
+      {/* Bacterial & Intimate Health */}
+      <BacterialHealthSection searchQuery={searchQuery} />
+
       {/* Discharge Decoder */}
       <DischargeDecoderSection />
 
