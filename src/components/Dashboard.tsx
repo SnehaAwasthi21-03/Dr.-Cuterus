@@ -106,7 +106,7 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
         <div className="grid grid-cols-4 gap-2.5">
           {/* Log symptoms card */}
           <motion.div
-            className="flex-shrink-0 w-28 h-32 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2"
+            className="h-32 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2"
             whileHover={{ scale: 1.03 }}
           >
             <p className="text-[10px] font-semibold text-center leading-tight">Log your symptoms</p>
