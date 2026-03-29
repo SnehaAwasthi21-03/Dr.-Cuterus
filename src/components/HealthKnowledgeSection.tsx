@@ -267,85 +267,116 @@ const topics: HealthTopic[] = [
   },
 ];
 
+const CATEGORY_EMOJIS: Record<string, string> = {
+  "Conditions & Disorders": "🩺",
+  "Infections & Discharge": "🔬",
+  "Sexual & Reproductive Health": "💕",
+  "Wellness & Self-Care": "🧘",
+  "Life Stages & Medical": "🌸",
+};
+
+const CATEGORY_ORDER = [
+  "Conditions & Disorders",
+  "Infections & Discharge",
+  "Sexual & Reproductive Health",
+  "Wellness & Self-Care",
+  "Life Stages & Medical",
+];
+
 const HealthKnowledgeSection = ({ searchQuery = "" }: { searchQuery?: string }) => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   const filtered = searchQuery
     ? topics.filter(t =>
         t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        t.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
         t.items.some(item => item.text.toLowerCase().includes(searchQuery.toLowerCase()))
       )
     : topics;
+
+  const grouped = CATEGORY_ORDER.map(cat => ({
+    category: cat,
+    emoji: CATEGORY_EMOJIS[cat],
+    items: filtered.filter(t => t.category === cat),
+  })).filter(g => g.items.length > 0);
 
   return (
     <div className="px-5 pb-4">
       {filtered.length === 0 && searchQuery && (
         <p className="text-xs text-muted-foreground text-center py-4">No health topics match "{searchQuery}"</p>
       )}
-      <div className="grid grid-cols-3 gap-3">
-        {filtered.map((topic, i) => {
-          const origIndex = topics.indexOf(topic);
-          const isExpanded = expandedIndex === origIndex;
-          return (
-            <motion.div
-              key={topic.title}
-              className={`rounded-2xl overflow-hidden ${isExpanded ? "col-span-3" : ""}`}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.03 }}
-              layout
-            >
-              <button
-                onClick={() => setExpandedIndex(isExpanded ? null : origIndex)}
-                className="w-full text-left"
-              >
-                <div className={`relative ${isExpanded ? "h-36" : "aspect-square"} overflow-hidden rounded-2xl`}>
-                  <img
-                    src={topic.image}
-                    alt={topic.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-2.5">
-                    <span className="text-lg">{topic.headerEmoji}</span>
-                    <h4 className="font-bold text-white text-[11px] leading-tight drop-shadow-md mt-0.5">
-                      {topic.title}
-                    </h4>
-                  </div>
-                </div>
-              </button>
-
-              <AnimatePresence>
-                {isExpanded && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="overflow-hidden"
+      {grouped.map((group) => (
+        <div key={group.category} className="mb-5">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-base">{group.emoji}</span>
+            <h3 className="font-bold text-sm text-foreground">{group.category}</h3>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            {group.items.map((topic, i) => {
+              const origIndex = topics.indexOf(topic);
+              const isExpanded = expandedIndex === origIndex;
+              return (
+                <motion.div
+                  key={topic.title}
+                  className={`rounded-2xl overflow-hidden ${isExpanded ? "col-span-3" : ""}`}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.03 }}
+                  layout
+                >
+                  <button
+                    onClick={() => setExpandedIndex(isExpanded ? null : origIndex)}
+                    className="w-full text-left"
                   >
-                    <div className={`p-3 space-y-2 ${topic.color} rounded-b-2xl`}>
-                      {topic.items.map((item, j) => (
-                        <motion.div
-                          key={j}
-                          className="flex items-start gap-2 bg-background/40 rounded-xl p-2.5"
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: j * 0.03 }}
-                        >
-                          <span className="text-base shrink-0">{item.emoji}</span>
-                          <p className="text-[11px] text-foreground/80 leading-relaxed">{item.text}</p>
-                        </motion.div>
-                      ))}
+                    <div className={`relative ${isExpanded ? "h-36" : "aspect-square"} overflow-hidden rounded-2xl`}>
+                      <img
+                        src={topic.image}
+                        alt={topic.title}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                      <div className="absolute bottom-0 left-0 right-0 p-2.5">
+                        <span className="text-lg">{topic.headerEmoji}</span>
+                        <h4 className="font-bold text-white text-[11px] leading-tight drop-shadow-md mt-0.5">
+                          {topic.title}
+                        </h4>
+                      </div>
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
-      </div>
+                  </button>
+
+                  <AnimatePresence>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
+                      >
+                        <div className={`p-3 space-y-2 ${topic.color} rounded-b-2xl`}>
+                          {topic.items.map((item, j) => (
+                            <motion.div
+                              key={j}
+                              className="flex items-start gap-2 bg-background/40 rounded-xl p-2.5"
+                              initial={{ opacity: 0, x: -10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: j * 0.03 }}
+                            >
+                              <span className="text-base shrink-0">{item.emoji}</span>
+                              <p className="text-[11px] text-foreground/80 leading-relaxed">{item.text}</p>
+                            </motion.div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </div>
   );
 };
