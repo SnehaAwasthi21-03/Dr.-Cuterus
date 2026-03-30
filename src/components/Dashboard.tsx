@@ -24,6 +24,9 @@ import PeriodCalendar from "./PeriodCalendar";
 import InsightsSection from "./InsightsSection";
 import MessagesSection from "./MessagesSection";
 import HealthTipsSection from "./HealthTipsSection";
+import CycleSummaryCard from "./CycleSummaryCard";
+import InlineCalendar from "./InlineCalendar";
+import SymptomsMoodTracker from "./SymptomsMoodTracker";
 
 const CYCLE_LENGTH_DEFAULT = 28;
 
