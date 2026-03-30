@@ -17,6 +17,8 @@ import {
   ReferenceLine, ResponsiveContainer, Label
 } from "recharts";
 import { Avatar, AvatarFallback } from "./ui/avatar";
+import { Calendar as ShadcnCalendar } from "./ui/calendar";
+import { cn } from "@/lib/utils";
 import SettingsSection from "./SettingsSection";
 import { User } from "lucide-react";
 import DrCuterusLogo from "./DrCuterusLogo";
@@ -116,7 +118,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
       {/* Cycle Summary Card */}
       <CycleSummaryCard periodDates={periodDates} />
 
-      {/* Inline Calendar - shown when Log period is clicked */}
+      {/* Period Log Calendar - shown when Log period is clicked */}
       <AnimatePresence>
         {showLogCalendar && (
           <motion.div
@@ -124,9 +126,36 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden"
+            className="overflow-hidden mx-5 mt-4"
           >
-            <InlineCalendar periodDates={periodDates} onDateTap={onTogglePeriodDate} />
+            <div className="dc-glass-strong rounded-2xl p-4">
+              <p className="text-xs font-semibold text-center mb-2">Tap dates to log your period days</p>
+              <ShadcnCalendar
+                mode="multiple"
+                selected={periodDates}
+                onSelect={(dates) => {
+                  if (!dates) return;
+                  // Find added or removed date
+                  const added = dates.find((d) => !periodDates.some((p) => isSameDay(p, d)));
+                  const removed = periodDates.find((p) => !dates.some((d) => isSameDay(d, p)));
+                  if (added) onTogglePeriodDate(added);
+                  else if (removed) onTogglePeriodDate(removed);
+                }}
+                className={cn("p-3 pointer-events-auto w-full")}
+                classNames={{
+                  months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
+                  month: "space-y-4 w-full",
+                  table: "w-full border-collapse space-y-1",
+                  head_row: "flex w-full",
+                  head_cell: "text-muted-foreground rounded-md w-full font-normal text-[0.8rem]",
+                  row: "flex w-full mt-2",
+                  cell: "h-9 w-full text-center text-sm p-0 relative",
+                  day: "h-9 w-9 p-0 font-normal mx-auto aria-selected:opacity-100 hover:bg-primary/10 rounded-full flex items-center justify-center transition-colors",
+                  day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
+                  day_today: "ring-1 ring-primary",
+                }}
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
