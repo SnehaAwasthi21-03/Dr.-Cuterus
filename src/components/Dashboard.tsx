@@ -112,6 +112,15 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
         </button>
       </motion.div>
 
+      {/* Cycle Summary Card */}
+      <CycleSummaryCard periodDates={periodDates} />
+
+      {/* Inline Calendar */}
+      <InlineCalendar periodDates={periodDates} onDateTap={() => {}} />
+
+      {/* Symptoms & Mood Tracker */}
+      <SymptomsMoodTracker />
+
       {/* My Daily Insights */}
       <div className="mt-8 px-5">
         <h3 className="font-semibold text-base mb-4">My daily insights</h3>
