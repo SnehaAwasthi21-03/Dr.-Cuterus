@@ -24,6 +24,9 @@ import PeriodCalendar from "./PeriodCalendar";
 import InsightsSection from "./InsightsSection";
 import MessagesSection from "./MessagesSection";
 import HealthTipsSection from "./HealthTipsSection";
+import CycleSummaryCard from "./CycleSummaryCard";
+import InlineCalendar from "./InlineCalendar";
+import SymptomsMoodTracker from "./SymptomsMoodTracker";
 
 const CYCLE_LENGTH_DEFAULT = 28;
 
@@ -108,6 +111,15 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
           Log period
         </button>
       </motion.div>
+
+      {/* Cycle Summary Card */}
+      <CycleSummaryCard periodDates={periodDates} />
+
+      {/* Inline Calendar */}
+      <InlineCalendar periodDates={periodDates} onDateTap={() => {}} />
+
+      {/* Symptoms & Mood Tracker */}
+      <SymptomsMoodTracker />
 
       {/* My Daily Insights */}
       <div className="mt-8 px-5">
