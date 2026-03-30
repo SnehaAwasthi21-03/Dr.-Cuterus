@@ -30,7 +30,8 @@ import SymptomsMoodTracker from "./SymptomsMoodTracker";
 
 const CYCLE_LENGTH_DEFAULT = 28;
 
-const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => void; periodDates: Date[] }) => {
+const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onOpenCalendar: () => void; periodDates: Date[]; onTogglePeriodDate: (date: Date) => void }) => {
+  const [showLogCalendar, setShowLogCalendar] = useState(false);
   const today = new Date();
   const periodInDays = 10;
   const todayDate = today.getDate();
@@ -107,16 +108,28 @@ const TodaySection = ({ onOpenCalendar, periodDates }: { onOpenCalendar: () => v
           <p className="text-sm text-muted-foreground">Low chances of getting pregnant</p>
           <Info size={14} className="text-muted-foreground" />
         </div>
-        <button className="dc-btn-primary !rounded-full !px-8 !py-3 text-sm">
-          Log period
+        <button onClick={() => setShowLogCalendar((v) => !v)} className="dc-btn-primary !rounded-full !px-8 !py-3 text-sm">
+          {showLogCalendar ? "Done" : "Log period"}
         </button>
       </motion.div>
 
       {/* Cycle Summary Card */}
       <CycleSummaryCard periodDates={periodDates} />
 
-      {/* Inline Calendar */}
-      <InlineCalendar periodDates={periodDates} onDateTap={() => {}} />
+      {/* Inline Calendar - shown when Log period is clicked */}
+      <AnimatePresence>
+        {showLogCalendar && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="overflow-hidden"
+          >
+            <InlineCalendar periodDates={periodDates} onDateTap={onTogglePeriodDate} />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Symptoms & Mood Tracker */}
       <SymptomsMoodTracker />
@@ -376,7 +389,7 @@ const Dashboard = () => {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.2 }}
         >
-          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} periodDates={periodDates} />}
+          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} periodDates={periodDates} onTogglePeriodDate={togglePeriodDate} />}
           {activeTab === "Insights" && <InsightsSection periodDates={periodDates} />}
           {activeTab === "Health Tips" && <HealthTipsSection />}
           {activeTab === "Messages" && <MessagesSection />}
