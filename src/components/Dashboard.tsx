@@ -389,7 +389,7 @@ const Dashboard = () => {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.2 }}
         >
-          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} periodDates={periodDates} />}
+          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} periodDates={periodDates} onTogglePeriodDate={togglePeriodDate} />}
           {activeTab === "Insights" && <InsightsSection periodDates={periodDates} />}
           {activeTab === "Health Tips" && <HealthTipsSection />}
           {activeTab === "Messages" && <MessagesSection />}
