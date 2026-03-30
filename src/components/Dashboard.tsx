@@ -180,22 +180,25 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
 
           {/* Insight cards with images */}
           {[
-            { title: "Mood & Energy", img: cardMoodEnergy },
-            { title: "Mood Swings", img: cardMoodSwings },
-            { title: "Discharge Guide", img: cardDischarge },
-            { title: "Sleep Quality", img: cardSleep },
-            { title: "Nutrition Tips", img: cardNutrition },
-            { title: "Hydration", img: cardHydration },
-            { title: "Mindfulness", img: cardMindfulness },
-          ].map(({ title, img }) => (
+            { title: "Mood & Energy", img: cardMoodEnergy, thought: "Your energy peaks mid-cycle — plan big tasks then!" },
+            { title: "Mood Swings", img: cardMoodSwings, thought: "Hormonal shifts are normal. Be gentle with yourself 💛" },
+            { title: "Discharge Guide", img: cardDischarge, thought: "Discharge changes throughout your cycle — it's healthy!" },
+            { title: "Sleep Quality", img: cardSleep, thought: "Progesterone rises before your period, affecting sleep 🌙" },
+            { title: "Nutrition Tips", img: cardNutrition, thought: "Iron-rich foods help replenish what you lose during periods 🥬" },
+            { title: "Hydration", img: cardHydration, thought: "Staying hydrated eases bloating and cramps 💧" },
+            { title: "Mindfulness", img: cardMindfulness, thought: "5 min of deep breathing can reduce PMS anxiety 🧘" },
+          ].map(({ title, img, thought }) => (
             <motion.div
               key={title}
-              className="flex-shrink-0 w-32 h-32 rounded-2xl overflow-hidden relative"
+              className="flex-shrink-0 w-36 h-40 rounded-2xl overflow-hidden relative"
               whileHover={{ scale: 1.03 }}
             >
               <img src={img} alt={title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-              <p className="absolute bottom-2 left-2.5 right-2 text-[10px] font-bold text-white leading-tight z-10">{title}</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+              <div className="absolute bottom-2 left-2.5 right-2 z-10">
+                <p className="text-[10px] font-bold text-white leading-tight">{title}</p>
+                <p className="text-[8px] text-white/80 leading-snug mt-0.5">{thought}</p>
+              </div>
             </motion.div>
           ))}
         </div>
