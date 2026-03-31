@@ -102,7 +102,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        <p className="text-sm font-semibold text-foreground mb-1">Period in</p>
+        <p className="text-sm text-foreground font-semibold mb-1">Period in</p>
         <h1 className="text-6xl font-black dc-text-gradient leading-tight">
           {periodInDays} days
         </h1>
