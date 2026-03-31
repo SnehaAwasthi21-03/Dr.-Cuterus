@@ -426,7 +426,7 @@ const Dashboard = () => {
           {activeTab === "Insights" && <InsightsSection periodDates={periodDates} />}
           {activeTab === "Health Tips" && <HealthTipsSection />}
           {activeTab === "Messages" && <MessagesSection />}
-          {activeTab === "Settings" && <SettingsSection />}
+          {activeTab === "Settings" && <SettingsSection darkMode={darkMode} onDarkModeChange={setDarkMode} />}
         </motion.div>
       </AnimatePresence>
 
