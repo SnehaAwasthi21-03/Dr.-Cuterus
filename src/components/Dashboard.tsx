@@ -277,11 +277,11 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
               { emoji: "💆", title: "Headache", desc: "Mild tension headache" },
             ].map(({ emoji, title, desc }) => (
               <div key={title} className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center`}>
+                <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center">
                   <span className="text-lg">{emoji}</span>
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold">{title}</p>
+                  <p className="text-sm font-semibold text-foreground">{title}</p>
                   <p className="text-[10px] text-muted-foreground">{desc}</p>
                 </div>
               </div>
