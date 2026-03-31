@@ -102,7 +102,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        <p className="text-sm font-semibold text-foreground mb-1">Period in</p>
+        <p className="text-sm text-foreground font-semibold mb-1">Period in</p>
         <h1 className="text-6xl font-black dc-text-gradient leading-tight">
           {periodInDays} days
         </h1>
@@ -165,15 +165,15 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
 
       {/* My Daily Insights */}
       <div className="mt-8 px-5">
-        <h3 className="font-semibold text-base mb-4">My daily insights</h3>
+        <h3 className="font-semibold text-base mb-4 text-foreground">My daily insights</h3>
         <div className="flex gap-3 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
           {/* Log symptoms card */}
           <motion.div
             className="flex-shrink-0 w-28 h-32 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2"
             whileHover={{ scale: 1.03 }}
           >
-            <p className="text-[10px] font-semibold text-center leading-tight">Log your symptoms</p>
-            <div className="w-8 h-8 rounded-full bg-dc-pink flex items-center justify-center">
+            <p className="text-[10px] font-semibold text-center leading-tight text-foreground">Log your symptoms</p>
+            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">
               <Plus size={16} className="text-dc-pink-deep" />
             </div>
           </motion.div>
@@ -212,7 +212,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
         >
-          <h3 className="font-bold text-base mb-4">Upcoming Predictions</h3>
+          <h3 className="font-bold text-base mb-4 text-foreground">Upcoming Predictions</h3>
           <div className="flex items-center gap-4">
             {/* Donut Chart */}
             <div className="relative w-32 h-32 flex-shrink-0">
@@ -242,14 +242,14 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
                 Your cycle is expected to transition into the Follicular phase in 4 days.
               </p>
               {[
-                { name: "Follicular", color: "bg-pink-200", info: "In 4 Days" },
-                { name: "Ovulatory", color: "bg-pink-400", info: "In 12 Days" },
-                { name: "Luteal", color: "bg-orange-400", info: "In 15 Days" },
-                { name: "Menstrual", color: "bg-gray-800", info: "Current", isCurrent: true },
+                { name: "Follicular", color: "bg-dc-pink-medium", info: "In 4 Days" },
+                { name: "Ovulatory", color: "bg-primary", info: "In 12 Days" },
+                { name: "Luteal", color: "bg-dc-gold", info: "In 15 Days" },
+                { name: "Menstrual", color: "bg-foreground", info: "Current", isCurrent: true },
               ].map(({ name, color, info, isCurrent }) => (
                 <div key={name} className="flex items-center gap-2">
                   <div className={`w-2.5 h-2.5 rounded-full ${color}`} />
-                  <span className="text-xs font-semibold flex-1">{name}</span>
+                  <span className="text-xs font-semibold flex-1 text-foreground">{name}</span>
                   <span className={`text-[10px] font-medium ${isCurrent ? "text-dc-pink-deep" : "text-muted-foreground"}`}>{info}</span>
                 </div>
               ))}
@@ -266,22 +266,22 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <h3 className="font-bold text-base mb-4">Daily Routine Symptoms</h3>
+          <h3 className="font-bold text-base mb-4 text-foreground">Daily Routine Symptoms</h3>
           <div className="space-y-3">
             {[
-              { emoji: "💧", title: "Light Spotting", desc: "Typical for early luteal", bg: "bg-pink-100" },
-              { emoji: "😐", title: "Mild Mood Swings", desc: "Hormonal shift detected", bg: "bg-blue-100" },
-              { emoji: "🤕", title: "Cramps", desc: "Lower abdomen discomfort", bg: "bg-orange-100" },
-              { emoji: "😴", title: "Fatigue", desc: "Low energy throughout the day", bg: "bg-purple-100" },
-              { emoji: "🍫", title: "Cravings", desc: "Sugar & comfort food urges", bg: "bg-amber-100" },
-              { emoji: "💆", title: "Headache", desc: "Mild tension headache", bg: "bg-teal-100" },
-            ].map(({ emoji, title, desc, bg }) => (
+              { emoji: "💧", title: "Light Spotting", desc: "Typical for early luteal" },
+              { emoji: "😐", title: "Mild Mood Swings", desc: "Hormonal shift detected" },
+              { emoji: "🤕", title: "Cramps", desc: "Lower abdomen discomfort" },
+              { emoji: "😴", title: "Fatigue", desc: "Low energy throughout the day" },
+              { emoji: "🍫", title: "Cravings", desc: "Sugar & comfort food urges" },
+              { emoji: "💆", title: "Headache", desc: "Mild tension headache" },
+            ].map(({ emoji, title, desc }) => (
               <div key={title} className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center`}>
+                <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center">
                   <span className="text-lg">{emoji}</span>
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold">{title}</p>
+                  <p className="text-sm font-semibold text-foreground">{title}</p>
                   <p className="text-[10px] text-muted-foreground">{desc}</p>
                 </div>
               </div>
@@ -299,12 +299,12 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <h3 className="font-bold text-base mb-4">My cycles</h3>
+            <h3 className="font-bold text-base mb-4 text-foreground">My cycles</h3>
             <div className="space-y-0">
               <div className="flex items-center justify-between py-4 border-b border-border/30">
                 <div>
                   <p className="text-xs text-muted-foreground">Previous cycle length</p>
-                  <p className="text-xl font-bold mt-0.5">{cycles[cycles.length - 1].length} days</p>
+                  <p className="text-xl font-bold mt-0.5 text-foreground">{cycles[cycles.length - 1].length} days</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle size={20} className="text-green-500 fill-green-500" />
@@ -316,7 +316,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
               <div className="flex items-center justify-between py-4 border-b border-border/30">
                 <div>
                   <p className="text-xs text-muted-foreground">Average cycle length</p>
-                  <p className="text-xl font-bold mt-0.5">{avgCycleLength} days</p>
+                  <p className="text-xl font-bold mt-0.5 text-foreground">{avgCycleLength} days</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle size={20} className="text-green-500 fill-green-500" />
@@ -329,7 +329,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
                 <div className="flex items-center justify-between py-4">
                   <div>
                     <p className="text-xs text-muted-foreground">Cycle length variation</p>
-                    <p className="text-xl font-bold mt-0.5">{cycleVariation.min}-{cycleVariation.max} days</p>
+                    <p className="text-xl font-bold mt-0.5 text-foreground">{cycleVariation.min}-{cycleVariation.max} days</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle size={20} className="text-green-500 fill-green-500" />
@@ -348,7 +348,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
           >
-            <h3 className="font-bold text-base mb-2">Cycle trends</h3>
+            <h3 className="font-bold text-base mb-2 text-foreground">Cycle trends</h3>
             <p className="text-xs text-muted-foreground leading-relaxed mb-4">
               Your last {cycles.length} cycle{cycles.length > 1 ? "s" : ""} tracked below.
             </p>
