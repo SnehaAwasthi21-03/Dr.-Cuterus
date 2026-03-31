@@ -212,7 +212,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
         >
-          <h3 className="font-bold text-base mb-4">Upcoming Predictions</h3>
+          <h3 className="font-bold text-base mb-4 text-foreground">Upcoming Predictions</h3>
           <div className="flex items-center gap-4">
             {/* Donut Chart */}
             <div className="relative w-32 h-32 flex-shrink-0">
