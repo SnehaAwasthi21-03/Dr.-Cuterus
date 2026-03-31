@@ -401,6 +401,7 @@ const Dashboard = () => {
   const [activeTab, setActiveTab] = useState("Today");
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [periodDates, setPeriodDates] = useState<Date[]>([]);
+  const [darkMode, setDarkMode] = useState(false);
 
   const togglePeriodDate = (date: Date) => {
     setPeriodDates((prev) =>
@@ -411,7 +412,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen dc-gradient-warm flex flex-col">
+    <div className={`min-h-screen dc-gradient-warm flex flex-col ${darkMode ? "dark" : ""}`}>
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}
