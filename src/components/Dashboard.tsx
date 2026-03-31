@@ -165,7 +165,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
 
       {/* My Daily Insights */}
       <div className="mt-8 px-5">
-        <h3 className="font-semibold text-base mb-4">My daily insights</h3>
+        <h3 className="font-semibold text-base mb-4 text-foreground">My daily insights</h3>
         <div className="flex gap-3 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
           {/* Log symptoms card */}
           <motion.div
