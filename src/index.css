@@ -71,6 +71,67 @@
     --font-display: 'Playfair Display', Georgia, serif;
     --font-body: 'Inter', system-ui, sans-serif;
   }
+
+  .dark {
+    --background: 260 20% 10%;
+    --foreground: 300 10% 90%;
+
+    --card: 260 20% 14%;
+    --card-foreground: 300 10% 90%;
+
+    --popover: 260 20% 14%;
+    --popover-foreground: 300 10% 90%;
+
+    --primary: 330 80% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 30% 22%;
+    --secondary-foreground: 270 30% 85%;
+
+    --muted: 260 20% 18%;
+    --muted-foreground: 280 10% 60%;
+
+    --accent: 270 30% 25%;
+    --accent-foreground: 270 30% 85%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 260 20% 22%;
+    --input: 260 20% 20%;
+    --ring: 330 70% 70%;
+
+    --sidebar-background: 260 20% 12%;
+    --sidebar-foreground: 280 10% 80%;
+    --sidebar-primary: 330 70% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 20% 20%;
+    --sidebar-accent-foreground: 280 15% 80%;
+    --sidebar-border: 260 20% 22%;
+    --sidebar-ring: 330 70% 70%;
+
+    --dc-pink: 330 60% 20%;
+    --dc-pink-medium: 330 60% 50%;
+    --dc-pink-deep: 330 70% 70%;
+    --dc-lavender: 270 40% 20%;
+    --dc-lavender-medium: 270 40% 50%;
+    --dc-lavender-deep: 270 50% 70%;
+    --dc-teal: 175 50% 45%;
+    --dc-teal-light: 175 30% 25%;
+    --dc-gold: 40 70% 55%;
+    --dc-peach: 15 50% 25%;
+    --dc-coral: 0 50% 55%;
+
+    --dc-gradient-main: linear-gradient(135deg, #1a0f15 0%, #150f1a 100%);
+    --dc-gradient-warm: linear-gradient(135deg, #1a0f15 0%, #180d14 50%, #150f1a 100%);
+    --dc-gradient-button: linear-gradient(135deg, #c4507a 0%, #9560b0 100%);
+    --dc-gradient-button-hover: linear-gradient(135deg, #b0446c 0%, #8050a0 100%);
+    --dc-gradient-card: linear-gradient(135deg, rgba(30,25,35,0.6) 0%, rgba(35,20,30,0.4) 100%);
+
+    --dc-glass-bg: rgba(30, 25, 40, 0.5);
+    --dc-glass-border: rgba(60, 50, 80, 0.5);
+    --dc-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
 }
 
 @layer base {
