@@ -339,7 +339,7 @@ const SettingsSection = ({ darkMode, onDarkModeChange }: SettingsSectionProps) =
               <p className="text-[10px] text-muted-foreground">Switch to dark theme</p>
             </div>
           </div>
-          <Switch checked={darkMode} onCheckedChange={setDarkMode} />
+          <Switch checked={darkMode} onCheckedChange={onDarkModeChange} />
         </div>
       </motion.div>
 
