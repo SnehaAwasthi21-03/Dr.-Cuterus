@@ -242,14 +242,14 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
                 Your cycle is expected to transition into the Follicular phase in 4 days.
               </p>
               {[
-                { name: "Follicular", color: "bg-pink-200", info: "In 4 Days" },
-                { name: "Ovulatory", color: "bg-pink-400", info: "In 12 Days" },
-                { name: "Luteal", color: "bg-orange-400", info: "In 15 Days" },
-                { name: "Menstrual", color: "bg-gray-800", info: "Current", isCurrent: true },
+                { name: "Follicular", color: "bg-dc-pink-medium", info: "In 4 Days" },
+                { name: "Ovulatory", color: "bg-primary", info: "In 12 Days" },
+                { name: "Luteal", color: "bg-dc-gold", info: "In 15 Days" },
+                { name: "Menstrual", color: "bg-foreground", info: "Current", isCurrent: true },
               ].map(({ name, color, info, isCurrent }) => (
                 <div key={name} className="flex items-center gap-2">
                   <div className={`w-2.5 h-2.5 rounded-full ${color}`} />
-                  <span className="text-xs font-semibold flex-1">{name}</span>
+                  <span className="text-xs font-semibold flex-1 text-foreground">{name}</span>
                   <span className={`text-[10px] font-medium ${isCurrent ? "text-dc-pink-deep" : "text-muted-foreground"}`}>{info}</span>
                 </div>
               ))}
