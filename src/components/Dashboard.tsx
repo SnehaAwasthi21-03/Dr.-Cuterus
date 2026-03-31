@@ -348,7 +348,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
           >
-            <h3 className="font-bold text-base mb-2">Cycle trends</h3>
+            <h3 className="font-bold text-base mb-2 text-foreground">Cycle trends</h3>
             <p className="text-xs text-muted-foreground leading-relaxed mb-4">
               Your last {cycles.length} cycle{cycles.length > 1 ? "s" : ""} tracked below.
             </p>
