@@ -329,7 +329,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
                 <div className="flex items-center justify-between py-4">
                   <div>
                     <p className="text-xs text-muted-foreground">Cycle length variation</p>
-                    <p className="text-xl font-bold mt-0.5">{cycleVariation.min}-{cycleVariation.max} days</p>
+                    <p className="text-xl font-bold mt-0.5 text-foreground">{cycleVariation.min}-{cycleVariation.max} days</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle size={20} className="text-green-500 fill-green-500" />
