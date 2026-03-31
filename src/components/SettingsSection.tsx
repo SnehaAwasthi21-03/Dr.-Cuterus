@@ -8,7 +8,12 @@ import {
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { Switch } from "./ui/switch";
 
-const SettingsSection = () => {
+interface SettingsSectionProps {
+  darkMode: boolean;
+  onDarkModeChange: (value: boolean) => void;
+}
+
+const SettingsSection = ({ darkMode, onDarkModeChange }: SettingsSectionProps) => {
   const [notifications, setNotifications] = useState({
     periodReminder: true,
     fertileWindow: true,
@@ -34,8 +39,6 @@ const SettingsSection = () => {
     shareCycle: true,
     shareNotifications: false,
   });
-
-  const [darkMode, setDarkMode] = useState(false);
 
   return (
     <div className="flex-1 overflow-y-auto pb-24">
