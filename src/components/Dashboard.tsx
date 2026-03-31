@@ -299,7 +299,7 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <h3 className="font-bold text-base mb-4">My cycles</h3>
+            <h3 className="font-bold text-base mb-4 text-foreground">My cycles</h3>
             <div className="space-y-0">
               <div className="flex items-center justify-between py-4 border-b border-border/30">
                 <div>
