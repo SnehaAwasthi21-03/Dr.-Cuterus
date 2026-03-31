@@ -172,8 +172,8 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
             className="flex-shrink-0 w-28 h-32 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2"
             whileHover={{ scale: 1.03 }}
           >
-            <p className="text-[10px] font-semibold text-center leading-tight">Log your symptoms</p>
-            <div className="w-8 h-8 rounded-full bg-dc-pink flex items-center justify-center">
+            <p className="text-[10px] font-semibold text-center leading-tight text-foreground">Log your symptoms</p>
+            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">
               <Plus size={16} className="text-dc-pink-deep" />
             </div>
           </motion.div>
