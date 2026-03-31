@@ -266,16 +266,16 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <h3 className="font-bold text-base mb-4">Daily Routine Symptoms</h3>
+          <h3 className="font-bold text-base mb-4 text-foreground">Daily Routine Symptoms</h3>
           <div className="space-y-3">
             {[
-              { emoji: "💧", title: "Light Spotting", desc: "Typical for early luteal", bg: "bg-pink-100" },
-              { emoji: "😐", title: "Mild Mood Swings", desc: "Hormonal shift detected", bg: "bg-blue-100" },
-              { emoji: "🤕", title: "Cramps", desc: "Lower abdomen discomfort", bg: "bg-orange-100" },
-              { emoji: "😴", title: "Fatigue", desc: "Low energy throughout the day", bg: "bg-purple-100" },
-              { emoji: "🍫", title: "Cravings", desc: "Sugar & comfort food urges", bg: "bg-amber-100" },
-              { emoji: "💆", title: "Headache", desc: "Mild tension headache", bg: "bg-teal-100" },
-            ].map(({ emoji, title, desc, bg }) => (
+              { emoji: "💧", title: "Light Spotting", desc: "Typical for early luteal" },
+              { emoji: "😐", title: "Mild Mood Swings", desc: "Hormonal shift detected" },
+              { emoji: "🤕", title: "Cramps", desc: "Lower abdomen discomfort" },
+              { emoji: "😴", title: "Fatigue", desc: "Low energy throughout the day" },
+              { emoji: "🍫", title: "Cravings", desc: "Sugar & comfort food urges" },
+              { emoji: "💆", title: "Headache", desc: "Mild tension headache" },
+            ].map(({ emoji, title, desc }) => (
               <div key={title} className="flex items-center gap-3">
                 <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center`}>
                   <span className="text-lg">{emoji}</span>
