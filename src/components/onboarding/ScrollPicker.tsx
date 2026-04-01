@@ -24,8 +24,11 @@ const ScrollPicker = ({ items, selected, onSelect, suffix, itemHeight = 56, visi
   }, [items, itemHeight]);
 
   useEffect(() => {
-    requestAnimationFrame(() => scrollToItem(selected));
-  }, []);
+    // Double rAF ensures layout is complete before scrolling
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => scrollToItem(selected));
+    });
+  }, [selected, scrollToItem]);
 
   const handleScroll = () => {
     if (!scrollRef.current) return;
