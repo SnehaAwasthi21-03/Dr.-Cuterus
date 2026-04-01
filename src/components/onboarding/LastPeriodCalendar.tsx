@@ -11,7 +11,7 @@ const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
 
   // Allow 12 months back and 2 months forward
   const minDate = new Date(today.getFullYear() - 1, today.getMonth(), 1);
-  const maxDate = new Date(today.getFullYear(), today.getMonth() + 2, 0);
+  const maxDate = new Date(today.getFullYear(), today.getMonth() + 6, 0);
 
   const monthNames = [
     "January", "February", "March", "April", "May", "June",
