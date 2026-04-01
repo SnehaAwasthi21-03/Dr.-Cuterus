@@ -161,7 +161,9 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
       </AnimatePresence>
 
       {/* Symptoms & Mood Tracker */}
-      <SymptomsMoodTracker />
+      <div id="symptoms-tracker">
+        <SymptomsMoodTracker />
+      </div>
 
       {/* My Daily Insights */}
       <div className="mt-8 px-5">
