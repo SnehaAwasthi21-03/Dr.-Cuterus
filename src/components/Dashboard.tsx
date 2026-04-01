@@ -79,11 +79,13 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate, onNavig
     <div className="flex-1 overflow-y-auto pb-24">
       {/* Header */}
       <div className="flex items-center justify-between px-5 pt-6 pb-3">
-        <Avatar className="w-10 h-10 border-2 border-dc-pink">
-          <AvatarFallback className="bg-dc-lavender">
-            <User size={18} className="text-dc-pink-deep" />
-          </AvatarFallback>
-        </Avatar>
+        <button onClick={onNavigateToSettings}>
+          <Avatar className="w-10 h-10 border-2 border-dc-pink cursor-pointer hover:scale-105 transition-transform">
+            <AvatarFallback className="bg-dc-lavender">
+              <User size={18} className="text-dc-pink-deep" />
+            </AvatarFallback>
+          </Avatar>
+        </button>
         <h2 className="dc-heading text-lg font-semibold">
           {todayDate} {monthName}
         </h2>
