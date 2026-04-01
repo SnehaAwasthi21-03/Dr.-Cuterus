@@ -56,7 +56,7 @@ const LastPeriodCalendar = ({ onNext }: { onNext: () => void }) => {
 
   const isFuture = (day: number) => {
     const d = new Date(viewYear, viewMonth, day);
-    return d > today;
+    return d > maxDate;
   };
 
   return (
