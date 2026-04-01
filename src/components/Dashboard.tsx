@@ -32,7 +32,7 @@ import SymptomsMoodTracker from "./SymptomsMoodTracker";
 
 const CYCLE_LENGTH_DEFAULT = 28;
 
-const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onOpenCalendar: () => void; periodDates: Date[]; onTogglePeriodDate: (date: Date) => void }) => {
+const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate, onNavigateToSettings }: { onOpenCalendar: () => void; periodDates: Date[]; onTogglePeriodDate: (date: Date) => void; onNavigateToSettings: () => void }) => {
   const [showLogCalendar, setShowLogCalendar] = useState(false);
   const today = new Date();
   const periodInDays = 10;
@@ -79,11 +79,13 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
     <div className="flex-1 overflow-y-auto pb-24">
       {/* Header */}
       <div className="flex items-center justify-between px-5 pt-6 pb-3">
-        <Avatar className="w-10 h-10 border-2 border-dc-pink">
-          <AvatarFallback className="bg-dc-lavender">
-            <User size={18} className="text-dc-pink-deep" />
-          </AvatarFallback>
-        </Avatar>
+        <button onClick={onNavigateToSettings}>
+          <Avatar className="w-10 h-10 border-2 border-dc-pink cursor-pointer hover:scale-105 transition-transform">
+            <AvatarFallback className="bg-dc-lavender">
+              <User size={18} className="text-dc-pink-deep" />
+            </AvatarFallback>
+          </Avatar>
+        </button>
         <h2 className="dc-heading text-lg font-semibold">
           {todayDate} {monthName}
         </h2>
@@ -425,7 +427,7 @@ const Dashboard = () => {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.2 }}
         >
-          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} periodDates={periodDates} onTogglePeriodDate={togglePeriodDate} />}
+          {activeTab === "Today" && <TodaySection onOpenCalendar={() => setCalendarOpen(true)} periodDates={periodDates} onTogglePeriodDate={togglePeriodDate} onNavigateToSettings={() => setActiveTab("Settings")} />}
           {activeTab === "Insights" && <InsightsSection periodDates={periodDates} />}
           {activeTab === "Health Tips" && <HealthTipsSection />}
           {activeTab === "Messages" && <MessagesSection />}
