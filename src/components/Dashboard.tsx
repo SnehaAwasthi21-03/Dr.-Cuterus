@@ -171,8 +171,9 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onO
         <div className="flex gap-3 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide">
           {/* Log symptoms card */}
           <motion.div
-            className="flex-shrink-0 w-28 h-32 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2"
+            className="flex-shrink-0 w-36 h-40 dc-glass-strong rounded-2xl p-3 flex flex-col items-center justify-center gap-2 cursor-pointer"
             whileHover={{ scale: 1.03 }}
+            onClick={() => document.getElementById('symptoms-tracker')?.scrollIntoView({ behavior: 'smooth' })}
           >
             <p className="text-[10px] font-semibold text-center leading-tight text-foreground">Log your symptoms</p>
             <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">
