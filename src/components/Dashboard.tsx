@@ -32,7 +32,7 @@ import SymptomsMoodTracker from "./SymptomsMoodTracker";
 
 const CYCLE_LENGTH_DEFAULT = 28;
 
-const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate }: { onOpenCalendar: () => void; periodDates: Date[]; onTogglePeriodDate: (date: Date) => void }) => {
+const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate, onNavigateToSettings }: { onOpenCalendar: () => void; periodDates: Date[]; onTogglePeriodDate: (date: Date) => void; onNavigateToSettings: () => void }) => {
   const [showLogCalendar, setShowLogCalendar] = useState(false);
   const today = new Date();
   const periodInDays = 10;
