@@ -29,6 +29,7 @@ import HealthTipsSection from "./HealthTipsSection";
 import CycleSummaryCard from "./CycleSummaryCard";
 import InlineCalendar from "./InlineCalendar";
 import SymptomsMoodTracker from "./SymptomsMoodTracker";
+import DailyWellnessLog from "./DailyWellnessLog";
 
 const CYCLE_LENGTH_DEFAULT = 28;
 
@@ -165,6 +166,11 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate, onNavig
       {/* Symptoms & Mood Tracker */}
       <div id="symptoms-tracker">
         <SymptomsMoodTracker />
+      </div>
+
+      {/* Daily Wellness Log */}
+      <div id="wellness-log">
+        <DailyWellnessLog />
       </div>
 
       {/* My Daily Insights */}
