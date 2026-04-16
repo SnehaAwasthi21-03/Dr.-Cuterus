@@ -1,6 +1,16 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Save, Pencil, Trash2, Hash, ChevronDown } from "lucide-react";
+import { Check, Save, Pencil, Trash2, Hash, ChevronDown, Clock, ChevronRight, ArrowLeft } from "lucide-react";
+
+interface WellnessEntry {
+  id: string;
+  date: Date;
+  mood: string | null;
+  symptoms: string[];
+  periodStatus: string;
+  thoughts: string;
+  hashtags: string;
+}
 
 const MOOD_OPTIONS = [
   { emoji: "😊", label: "Happy" },
@@ -20,6 +30,9 @@ const SYMPTOM_TAGS = [
 
 const PERIOD_OPTIONS = ["No Period", "Light", "Medium", "Heavy", "Spotting"];
 
+const getMoodEmoji = (label: string | null) =>
+  MOOD_OPTIONS.find((m) => m.label === label)?.emoji ?? "—";
+
 const DailyWellnessLog = () => {
   const [thoughts, setThoughts] = useState("");
   const [hashtags, setHashtags] = useState("");
@@ -29,6 +42,49 @@ const DailyWellnessLog = () => {
   const [showPeriodDropdown, setShowPeriodDropdown] = useState(false);
   const [saved, setSaved] = useState(false);
   const [logExists, setLogExists] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const [expandedEntry, setExpandedEntry] = useState<string | null>(null);
+
+  // History stored in local state (persists within session)
+  const [history, setHistory] = useState<WellnessEntry[]>([
+    // Sample past entries for demo
+    {
+      id: "demo-1",
+      date: new Date(Date.now() - 86400000),
+      mood: "Calm",
+      symptoms: ["Fatigue", "Bloating"],
+      periodStatus: "Light",
+      thoughts: "Feeling okay today, a bit tired but managing well.",
+      hashtags: "selfcare, rest",
+    },
+    {
+      id: "demo-2",
+      date: new Date(Date.now() - 86400000 * 2),
+      mood: "Happy",
+      symptoms: ["Cravings"],
+      periodStatus: "No Period",
+      thoughts: "Great energy today! Went for a walk 🌿",
+      hashtags: "wellness, goodday",
+    },
+    {
+      id: "demo-3",
+      date: new Date(Date.now() - 86400000 * 3),
+      mood: "Anxious",
+      symptoms: ["Headache", "Insomnia", "Mood Swings"],
+      periodStatus: "Heavy",
+      thoughts: "Rough day. Cramps were intense, tried a heating pad.",
+      hashtags: "periodday, cramps",
+    },
+    {
+      id: "demo-4",
+      date: new Date(Date.now() - 86400000 * 5),
+      mood: "Energetic",
+      symptoms: [],
+      periodStatus: "No Period",
+      thoughts: "Felt amazing! Productive morning and yoga in the evening.",
+      hashtags: "energy, yoga",
+    },
+  ]);
 
   const toggleSymptom = (tag: string) => {
     setSelectedSymptoms((prev) =>
@@ -38,6 +94,16 @@ const DailyWellnessLog = () => {
   };
 
   const handleSave = () => {
+    const newEntry: WellnessEntry = {
+      id: Date.now().toString(),
+      date: new Date(),
+      mood: selectedMood,
+      symptoms: [...selectedSymptoms],
+      periodStatus,
+      thoughts,
+      hashtags,
+    };
+    setHistory((prev) => [newEntry, ...prev]);
     setSaved(true);
     setLogExists(true);
     setTimeout(() => setSaved(false), 2000);
@@ -58,8 +124,155 @@ const DailyWellnessLog = () => {
     setSaved(false);
   };
 
+  const deleteHistoryEntry = (id: string) => {
+    setHistory((prev) => prev.filter((e) => e.id !== id));
+    if (expandedEntry === id) setExpandedEntry(null);
+  };
+
   const hasContent = thoughts || selectedMood || selectedSymptoms.length > 0 || hashtags;
 
+  const formatDate = (date: Date) =>
+    date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+
+  const getRelativeDay = (date: Date) => {
+    const diff = Math.floor((Date.now() - date.getTime()) / 86400000);
+    if (diff === 0) return "Today";
+    if (diff === 1) return "Yesterday";
+    return `${diff} days ago`;
+  };
+
+  // ─── History View ───
+  if (showHistory) {
+    return (
+      <motion.div
+        className="mx-5 mt-4 dc-glass-strong rounded-2xl p-5"
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: 20 }}
+      >
+        <div className="flex items-center gap-2 mb-4">
+          <button
+            onClick={() => setShowHistory(false)}
+            className="p-1.5 rounded-lg bg-background/50 hover:bg-accent/50 transition-colors"
+          >
+            <ArrowLeft size={16} />
+          </button>
+          <div>
+            <h3 className="font-bold text-base">Wellness History</h3>
+            <p className="text-[10px] text-muted-foreground">{history.length} past entries</p>
+          </div>
+        </div>
+
+        {history.length === 0 ? (
+          <div className="text-center py-8">
+            <Clock size={28} className="mx-auto text-muted-foreground/40 mb-2" />
+            <p className="text-xs text-muted-foreground">No logs yet. Start logging today!</p>
+          </div>
+        ) : (
+          <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1 scrollbar-hide">
+            {history.map((entry) => {
+              const isExpanded = expandedEntry === entry.id;
+              return (
+                <motion.div
+                  key={entry.id}
+                  layout
+                  className="rounded-xl bg-background/40 border border-border/20 overflow-hidden"
+                >
+                  {/* Summary row */}
+                  <button
+                    onClick={() => setExpandedEntry(isExpanded ? null : entry.id)}
+                    className="w-full flex items-center gap-3 p-3 text-left"
+                  >
+                    <span className="text-xl">{getMoodEmoji(entry.mood)}</span>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-semibold truncate">
+                        {entry.mood ?? "No mood"}{" "}
+                        {entry.symptoms.length > 0 && (
+                          <span className="text-muted-foreground font-normal">
+                            · {entry.symptoms.length} symptom{entry.symptoms.length > 1 ? "s" : ""}
+                          </span>
+                        )}
+                      </p>
+                      <p className="text-[10px] text-muted-foreground">
+                        {formatDate(entry.date)} · {getRelativeDay(entry.date)}
+                      </p>
+                    </div>
+                    <ChevronRight
+                      size={14}
+                      className={`text-muted-foreground transition-transform ${isExpanded ? "rotate-90" : ""}`}
+                    />
+                  </button>
+
+                  {/* Expanded detail */}
+                  <AnimatePresence>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-3 pb-3 space-y-2.5">
+                          {/* Period */}
+                          {entry.periodStatus !== "No Period" && (
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[10px] font-semibold text-muted-foreground">Period:</span>
+                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/15 text-primary font-medium">
+                                {entry.periodStatus}
+                              </span>
+                            </div>
+                          )}
+
+                          {/* Symptoms */}
+                          {entry.symptoms.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5">
+                              {entry.symptoms.map((s) => (
+                                <span
+                                  key={s}
+                                  className="px-2 py-0.5 rounded-full bg-primary/10 text-[10px] font-medium text-foreground"
+                                >
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Thoughts */}
+                          {entry.thoughts && (
+                            <p className="text-[11px] text-foreground/80 leading-relaxed bg-background/30 rounded-lg p-2.5">
+                              {entry.thoughts}
+                            </p>
+                          )}
+
+                          {/* Hashtags */}
+                          {entry.hashtags && (
+                            <p className="text-[10px] text-primary/70">
+                              {entry.hashtags.split(",").map((t) => `#${t.trim()}`).join(" ")}
+                            </p>
+                          )}
+
+                          {/* Delete */}
+                          <button
+                            onClick={() => deleteHistoryEntry(entry.id)}
+                            className="flex items-center gap-1 text-[10px] font-medium text-destructive hover:text-destructive/80 transition-colors mt-1"
+                          >
+                            <Trash2 size={11} /> Remove entry
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
+          </div>
+        )}
+      </motion.div>
+    );
+  }
+
+  // ─── Main Log View ───
   return (
     <motion.div
       className="mx-5 mt-4 dc-glass-strong rounded-2xl p-5"
@@ -67,7 +280,15 @@ const DailyWellnessLog = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.4 }}
     >
-      <h3 className="font-bold text-base mb-1">Daily Wellness Log</h3>
+      <div className="flex items-center justify-between mb-1">
+        <h3 className="font-bold text-base">Daily Wellness Log</h3>
+        <button
+          onClick={() => setShowHistory(true)}
+          className="flex items-center gap-1 text-[10px] font-semibold text-primary hover:text-primary/80 transition-colors"
+        >
+          <Clock size={12} /> History
+        </button>
+      </div>
       <p className="text-[10px] text-muted-foreground mb-4">
         {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
       </p>
