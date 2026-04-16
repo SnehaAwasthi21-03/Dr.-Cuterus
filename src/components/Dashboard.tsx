@@ -168,6 +168,11 @@ const TodaySection = ({ onOpenCalendar, periodDates, onTogglePeriodDate, onNavig
         <SymptomsMoodTracker />
       </div>
 
+      {/* Daily Wellness Log */}
+      <div id="wellness-log">
+        <DailyWellnessLog />
+      </div>
+
       {/* My Daily Insights */}
       <div className="mt-8 px-5">
         <h3 className="font-semibold text-base mb-4 text-foreground">My daily insights</h3>
