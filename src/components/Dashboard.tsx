@@ -29,6 +29,7 @@ import HealthTipsSection from "./HealthTipsSection";
 import CycleSummaryCard from "./CycleSummaryCard";
 import InlineCalendar from "./InlineCalendar";
 import SymptomsMoodTracker from "./SymptomsMoodTracker";
+import DailyWellnessLog from "./DailyWellnessLog";
 
 const CYCLE_LENGTH_DEFAULT = 28;
 
